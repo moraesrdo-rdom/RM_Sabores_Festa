@@ -44,18 +44,9 @@
       <p class="text-sm text-cafe/70 mt-1 mb-5">RM Sabores &amp; Festa</p>
 
       <form id="loginForm" class="space-y-3">
-        <input
-          id="pinInput"
-          type="password"
-          placeholder="Digite o PIN de acesso"
-          class="w-full px-4 py-2.5 rounded-xl border border-rosa/50 focus:outline-none focus:ring-2 focus:ring-dourado text-center tracking-widest"
-          required
-        />
+        <input id="pinInput" type="password" placeholder="Digite o PIN de acesso" class="w-full px-4 py-2.5 rounded-xl border border-rosa/50 focus:outline-none focus:ring-2 focus:ring-dourado text-center tracking-widest" required />
         <p id="loginError" class="text-xs text-red-600 hidden">PIN incorreto. Tente novamente.</p>
-        <button
-          type="submit"
-          class="w-full py-2.5 rounded-xl bg-cafe text-white font-medium hover:bg-cafeDark transition"
-        >
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-cafe text-white font-medium hover:bg-cafeDark transition">
           Entrar no Painel
         </button>
       </form>
@@ -83,114 +74,224 @@
       </div>
     </header>
 
-    <!-- KPIs Rápidos -->
-    <section class="grid grid-cols-2 md:grid-cols-4 gap-3 my-5">
-      <div class="bg-white rounded-2xl p-4 border border-rosa/30">
-        <p class="text-xs text-cafe/60">Total de Itens</p>
-        <p id="kpiTotal" class="text-2xl font-bold text-cafe mt-1">0</p>
+    <!-- Abas Principais -->
+    <div class="flex flex-wrap gap-2 my-5 border-b border-rosa/30 pb-3">
+      <button onclick="switchMainTab('vitrine')" id="tabBtn-vitrine" class="px-4 py-2 rounded-xl text-sm font-semibold bg-cafe text-white inline-flex items-center gap-2">
+        <i data-lucide="store" class="w-4 h-4"></i> Vitrine &amp; Produtos
+      </button>
+      <button onclick="switchMainTab('estoque')" id="tabBtn-estoque" class="px-4 py-2 rounded-xl text-sm font-semibold bg-white border border-rosa/40 text-cafe hover:bg-rosa/10 inline-flex items-center gap-2">
+        <i data-lucide="package" class="w-4 h-4"></i> Estoque &amp; Compras
+      </button>
+      <button onclick="switchMainTab('backup')" id="tabBtn-backup" class="px-4 py-2 rounded-xl text-sm font-semibold bg-white border border-rosa/40 text-cafe hover:bg-rosa/10 inline-flex items-center gap-2">
+        <i data-lucide="database-backup" class="w-4 h-4"></i> Backup
+      </button>
+    </div>
+
+    <!-- ================= ABA 1: VITRINE & PRODUTOS ================= -->
+    <section id="tab-vitrine">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-5">
+        <div class="bg-white rounded-2xl p-4 border border-rosa/30">
+          <p class="text-xs text-cafe/60">Total de Itens</p>
+          <p id="kpiTotal" class="text-2xl font-bold text-cafe mt-1">0</p>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-rosa/30">
+          <p class="text-xs text-cafe/60">RM Sabores</p>
+          <p id="kpiSabores" class="text-2xl font-bold text-dourado mt-1">0</p>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-rosa/30">
+          <p class="text-xs text-cafe/60">RM Festa</p>
+          <p id="kpiFesta" class="text-2xl font-bold text-rosaDark mt-1">0</p>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-rosa/30">
+          <p class="text-xs text-cafe/60">Em Destaque</p>
+          <p id="kpiDestaque" class="text-2xl font-bold text-emerald-700 mt-1">0</p>
+        </div>
       </div>
-      <div class="bg-white rounded-2xl p-4 border border-rosa/30">
-        <p class="text-xs text-cafe/60">RM Sabores</p>
-        <p id="kpiSabores" class="text-2xl font-bold text-dourado mt-1">0</p>
-      </div>
-      <div class="bg-white rounded-2xl p-4 border border-rosa/30">
-        <p class="text-xs text-cafe/60">RM Festa</p>
-        <p id="kpiFesta" class="text-2xl font-bold text-rosaDark mt-1">0</p>
-      </div>
-      <div class="bg-white rounded-2xl p-4 border border-rosa/30">
-        <p class="text-xs text-cafe/60">Em Destaque</p>
-        <p id="kpiDestaque" class="text-2xl font-bold text-emerald-700 mt-1">0</p>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <aside class="lg:col-span-4">
+          <div class="bg-white rounded-2xl p-5 border border-rosa/30 shadow-sm sticky top-4">
+            <div class="flex items-center justify-between mb-4">
+              <h2 id="formTitle" class="font-serif text-xl font-bold text-cafe">Novo Produto</h2>
+              <button id="cancelEditBtn" class="hidden text-xs text-red-600 hover:underline">Cancelar edição</button>
+            </div>
+            <form id="productForm" class="space-y-3">
+              <input type="hidden" id="prodId" />
+              <div>
+                <label class="block text-xs font-medium text-cafe/80 mb-1">Divisão</label>
+                <select id="prodDivisao" class="w-full px-3 py-2 rounded-xl border border-rosa/50 bg-creme/40 text-sm focus:outline-none focus:ring-2 focus:ring-dourado" required>
+                  <option value="sabores">RM Sabores (Comida &amp; Confeitaria)</option>
+                  <option value="festa">RM Festa (Decoração &amp; Eventos)</option>
+                </select>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="block text-xs font-medium text-cafe/80 mb-1">Categoria</label>
+                  <input id="prodCategoria" type="text" placeholder="Ex: Bolos, Kits..." class="w-full px-3 py-2 rounded-xl border border-rosa/50 text-sm" required />
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-cafe/80 mb-1">Preço</label>
+                  <input id="prodPreco" type="text" placeholder="Ex: R$ 85,00" class="w-full px-3 py-2 rounded-xl border border-rosa/50 text-sm" />
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-cafe/80 mb-1">Nome do produto / serviço</label>
+                <input id="prodNome" type="text" placeholder="Ex: Bolo de Cenoura com Brigadeiro" class="w-full px-3 py-2 rounded-xl border border-rosa/50 text-sm" required />
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-cafe/80 mb-1">Descrição curta</label>
+                <textarea id="prodDescricao" rows="2" placeholder="Detalhes para aparecer no card..." class="w-full px-3 py-2 rounded-xl border border-rosa/50 text-sm"></textarea>
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-cafe/80 mb-1">Status</label>
+                <select id="prodStatus" class="w-full px-3 py-2 rounded-xl border border-rosa/50 bg-creme/40 text-sm">
+                  <option value="ativo">Ativo (visível no site)</option>
+                  <option value="destaque">Destaque (topo da aba)</option>
+                  <option value="pausado">Pausado (oculto no site)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-cafe/80 mb-1">Foto do produto</label>
+                <input id="prodFile" type="file" accept="image/*" class="w-full text-xs text-cafe file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-rosa/30 file:text-cafe file:font-medium cursor-pointer" />
+                <input id="prodImageUrl" type="url" placeholder="Ou cole a URL da imagem (opcional)" class="w-full mt-2 px-3 py-2 rounded-xl border border-rosa/50 text-xs" />
+                <div id="imagePreviewBox" class="mt-2 hidden">
+                  <img id="imagePreview" src="" alt="Pré-visualização" class="w-full h-36 object-cover rounded-xl border border-rosa/40" />
+                </div>
+              </div>
+              <button id="saveBtn" type="submit" class="w-full py-2.5 rounded-xl bg-cafe text-white font-medium hover:bg-cafeDark transition inline-flex items-center justify-center gap-2">
+                <i data-lucide="save" class="w-4 h-4"></i> Salvar Produto
+              </button>
+            </form>
+          </div>
+        </aside>
+
+        <main class="lg:col-span-8">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div class="inline-flex bg-white p-1 rounded-xl border border-rosa/30">
+              <button data-filter="todos" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-cafe text-white">Todos</button>
+              <button data-filter="sabores" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium text-cafe hover:bg-rosa/10">RM Sabores</button>
+              <button data-filter="festa" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium text-cafe hover:bg-rosa/10">RM Festa</button>
+            </div>
+            <input id="searchInput" type="search" placeholder="Buscar produto..." class="px-3 py-1.5 rounded-xl border border-rosa/40 bg-white text-sm" />
+          </div>
+          <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+          <div id="emptyState" class="hidden text-center py-12 bg-white rounded-2xl border border-dashed border-rosa/50">
+            <p class="text-sm text-cafe/70">Nenhum item encontrado. Cadastre o primeiro produto ao lado!</p>
+          </div>
+        </main>
       </div>
     </section>
 
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-      <!-- Formulário de Cadastro / Edição -->
-      <aside class="lg:col-span-4">
-        <div class="bg-white rounded-2xl p-5 border border-rosa/30 shadow-sm sticky top-4">
-          <div class="flex items-center justify-between mb-4">
-            <h2 id="formTitle" class="font-serif text-xl font-bold text-cafe">Novo Produto</h2>
-            <button id="cancelEditBtn" class="hidden text-xs text-red-600 hover:underline">Cancelar edição</button>
+    <!-- ================= ABA 2: ESTOQUE & COMPRAS (Baseado no index (6).html) ================= -->
+    <section id="tab-estoque" class="hidden">
+      <!-- KPIs do Estoque -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-5">
+        <div class="bg-white rounded-2xl p-4 border border-rosa/30">
+          <p class="text-xs text-cafe/60">Itens em Estoque</p>
+          <p id="estKpiTotal" class="text-2xl font-bold text-cafe mt-1">0</p>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-rosa/30">
+          <p class="text-xs text-cafe/60">Esgotado / Baixo</p>
+          <p id="estKpiBaixo" class="text-2xl font-bold text-amber-600 mt-1">0</p>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-rosa/30">
+          <p class="text-xs text-cafe/60">Vence em ≤ 7d / Vencido</p>
+          <p id="estKpiVal" class="text-2xl font-bold text-red-600 mt-1">0</p>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-rosa/30">
+          <p class="text-xs text-cafe/60">Compras no Mês</p>
+          <p id="estKpiMes" class="text-xl font-bold text-dourado mt-1">R$ 0,00</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Coluna Esquerda: Cadastro & OCR Google Lens -->
+        <aside class="lg:col-span-5 space-y-4">
+          <!-- Novo Item -->
+          <div class="bg-white rounded-2xl p-5 border border-rosa/30">
+            <h2 class="font-serif text-xl font-bold text-cafe mb-3">+ Novo Item / Reposição</h2>
+            <p class="text-xs text-cafe/70 mb-3">Se o nome ou código EAN já existir, o sistema soma ao estoque automaticamente.</p>
+            <div class="space-y-2.5">
+              <input id="in" type="text" placeholder="Nome (Ex: Leite condensado)" class="w-full px-3 py-2 rounded-xl border border-rosa/50 text-sm" />
+              <div class="grid grid-cols-2 gap-2">
+                <input id="iq" type="number" step="any" inputmode="decimal" placeholder="Quantidade" class="w-full px-3 py-2 rounded-xl border border-rosa/50 text-sm" />
+                <input id="iu" type="text" placeholder="Unid (kg, un, L, g)" class="w-full px-3 py-2 rounded-xl border border-rosa/50 text-sm" />
+                <input id="ip" type="number" step="any" inputmode="decimal" placeholder="Preço unit. (R$)" class="w-full px-3 py-2 rounded-xl border border-rosa/50 text-sm" />
+                <input id="im" type="number" step="any" inputmode="decimal" placeholder="Estoque mínimo" class="w-full px-3 py-2 rounded-xl border border-rosa/50 text-sm" />
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="text-[11px] text-cafe/70">Validade</label>
+                  <input id="iv" type="date" class="w-full px-3 py-2 rounded-xl border border-rosa/50 text-sm" />
+                </div>
+                <div>
+                  <label class="text-[11px] text-cafe/70">Código de barras (EAN)</label>
+                  <input id="ic" type="text" inputmode="numeric" placeholder="Opcional" class="w-full px-3 py-2 rounded-xl border border-rosa/50 text-sm" />
+                </div>
+              </div>
+              <button onclick="addEstItem()" class="w-full py-2.5 rounded-xl bg-cafe text-white text-sm font-semibold hover:bg-cafeDark transition">
+                Salvar no Estoque
+              </button>
+            </div>
           </div>
 
-          <form id="productForm" class="space-y-3">
-            <input type="hidden" id="prodId" />
-
-            <div>
-              <label class="block text-xs font-medium text-cafe/80 mb-1">Divisão</label>
-              <select id="prodDivisao" class="w-full px-3 py-2 rounded-xl border border-rosa/50 bg-creme/40 text-sm focus:outline-none focus:ring-2 focus:ring-dourado" required>
-                <option value="sabores">RM Sabores (Comida &amp; Confeitaria)</option>
-                <option value="festa">RM Festa (Decoração &amp; Eventos)</option>
-              </select>
-            </div>
-
-            <div class="grid grid-cols-2 gap-2">
-              <div>
-                <label class="block text-xs font-medium text-cafe/80 mb-1">Categoria</label>
-                <input id="prodCategoria" type="text" placeholder="Ex: Bolos, Kits..." class="w-full px-3 py-2 rounded-xl border border-rosa/50 text-sm focus:outline-none focus:ring-2 focus:ring-dourado" required />
-              </div>
-              <div>
-                <label class="block text-xs font-medium text-cafe/80 mb-1">Preço</label>
-                <input id="prodPreco" type="text" placeholder="Ex: R$ 85,00" class="w-full px-3 py-2 rounded-xl border border-rosa/50 text-sm focus:outline-none focus:ring-2 focus:ring-dourado" />
-              </div>
-            </div>
-
-            <div>
-              <label class="block text-xs font-medium text-cafe/80 mb-1">Nome do produto / serviço</label>
-              <input id="prodNome" type="text" placeholder="Ex: Bolo de Cenoura com Brigadeiro" class="w-full px-3 py-2 rounded-xl border border-rosa/50 text-sm focus:outline-none focus:ring-2 focus:ring-dourado" required />
-            </div>
-
-            <div>
-              <label class="block text-xs font-medium text-cafe/80 mb-1">Descrição curta</label>
-              <textarea id="prodDescricao" rows="2" placeholder="Detalhes para aparecer no card..." class="w-full px-3 py-2 rounded-xl border border-rosa/50 text-sm focus:outline-none focus:ring-2 focus:ring-dourado"></textarea>
-            </div>
-
-            <div>
-              <label class="block text-xs font-medium text-cafe/80 mb-1">Status</label>
-              <select id="prodStatus" class="w-full px-3 py-2 rounded-xl border border-rosa/50 bg-creme/40 text-sm focus:outline-none focus:ring-2 focus:ring-dourado">
-                <option value="ativo">Ativo (visível no site)</option>
-                <option value="destaque">Destaque (topo da aba)</option>
-                <option value="pausado">Pausado (oculto no site)</option>
-              </select>
-            </div>
-
-            <!-- Upload de Imagem -->
-            <div>
-              <label class="block text-xs font-medium text-cafe/80 mb-1">Foto do produto</label>
-              <input id="prodFile" type="file" accept="image/*" class="w-full text-xs text-cafe file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-rosa/30 file:text-cafe file:font-medium hover:file:bg-rosa/40 cursor-pointer" />
-              <input id="prodImageUrl" type="url" placeholder="Ou cole a URL da imagem (opcional)" class="w-full mt-2 px-3 py-2 rounded-xl border border-rosa/50 text-xs focus:outline-none focus:ring-2 focus:ring-dourado" />
-              <div id="imagePreviewBox" class="mt-2 hidden">
-                <img id="imagePreview" src="" alt="Pré-visualização" class="w-full h-36 object-cover rounded-xl border border-rosa/40" />
-              </div>
-            </div>
-
-            <button
-              id="saveBtn"
-              type="submit"
-              class="w-full py-2.5 rounded-xl bg-cafe text-white font-medium hover:bg-cafeDark transition inline-flex items-center justify-center gap-2"
-            >
-              <i data-lucide="save" class="w-4 h-4"></i> Salvar Produto
+          <!-- Leitura OCR Google Lens -->
+          <div class="bg-white rounded-2xl p-5 border border-rosa/30">
+            <h2 class="font-serif text-lg font-bold text-cafe mb-1">📷 Ler Nota via OCR (Google Lens)</h2>
+            <p class="text-xs text-cafe/70 mb-2">1) Copie o texto da nota no Google Lens. 2) Cole abaixo para extrair itens, preços e EAN automaticamente.</p>
+            <a href="googleapp://lens" class="inline-flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-lg border border-rosa/50 text-cafe hover:bg-rosa/10 mb-2">
+              <i data-lucide="camera" class="w-3.5 h-3.5"></i> Abrir Google Lens
+            </a>
+            <textarea id="lt" rows="4" placeholder="Cole aqui o texto copiado da nota fiscal..." class="w-full px-3 py-2 rounded-xl border border-rosa/50 text-xs"></textarea>
+            <button onclick="lerTextoNota()" class="mt-2 w-full py-2 rounded-xl bg-dourado text-white text-sm font-semibold hover:opacity-90">
+              Ler texto da nota
             </button>
-          </form>
-        </div>
-      </aside>
-
-      <!-- Lista de Produtos -->
-      <main class="lg:col-span-8">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-          <div class="inline-flex bg-white p-1 rounded-xl border border-rosa/30">
-            <button data-filter="todos" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-cafe text-white">Todos</button>
-            <button data-filter="sabores" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium text-cafe hover:bg-rosa/10">RM Sabores</button>
-            <button data-filter="festa" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium text-cafe hover:bg-rosa/10">RM Festa</button>
+            <div id="scanArea" class="mt-3"></div>
           </div>
-          <input id="searchInput" type="search" placeholder="Buscar produto..." class="px-3 py-1.5 rounded-xl border border-rosa/40 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-dourado" />
-        </div>
+        </aside>
 
-        <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
-        <div id="emptyState" class="hidden text-center py-12 bg-white rounded-2xl border border-dashed border-rosa/50">
-          <p class="text-sm text-cafe/70">Nenhum item encontrado. Cadastre o primeiro produto ao lado!</p>
-        </div>
-      </main>
-    </div>
+        <!-- Coluna Direita: Lista de Estoque + Lista de Compras -->
+        <main class="lg:col-span-7 space-y-5">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <h2 class="font-serif text-xl font-bold text-cafe">Itens em Estoque</h2>
+              <input id="estSearch" type="search" oninput="renderEstoque()" placeholder="Buscar item ou EAN..." class="px-3 py-1.5 rounded-xl border border-rosa/40 bg-white text-sm" />
+            </div>
+            <div id="estoqueList" class="space-y-3"></div>
+          </div>
+
+          <!-- Lista de Compras Automática -->
+          <div class="bg-white rounded-2xl p-5 border border-rosa/30">
+            <div class="flex items-center justify-between mb-3">
+              <h2 class="font-serif text-xl font-bold text-cafe">🛒 Lista de Compras</h2>
+              <span class="text-xs text-cafe/60">Itens ≤ mínimo</span>
+            </div>
+            <div id="listaComprasBox"></div>
+          </div>
+
+          <!-- Últimas Compras -->
+          <div class="bg-white rounded-2xl p-5 border border-rosa/30">
+            <h2 class="font-serif text-lg font-bold text-cafe mb-3">Histórico de Compras</h2>
+            <div id="comprasHistBox" class="space-y-1.5 text-sm"></div>
+          </div>
+        </main>
+      </div>
+    </section>
+
+    <!-- ================= ABA 3: BACKUP ================= -->
+    <section id="tab-backup" class="hidden max-w-2xl">
+      <div class="bg-white rounded-2xl p-5 border border-rosa/30 space-y-3">
+        <h2 class="font-serif text-xl font-bold text-cafe">Backup dos Dados</h2>
+        <p class="text-sm text-cafe/70">Copie o backup completo (Produtos, Estoque e Compras) para guardar no WhatsApp ou restaurar em outro aparelho.</p>
+        <button onclick="copiarBackup()" class="px-4 py-2 rounded-xl bg-cafe text-white text-sm font-semibold hover:bg-cafeDark">
+          Copiar backup (JSON)
+        </button>
+        <textarea id="bkInput" rows="5" placeholder="Cole aqui o texto do backup para restaurar..." class="w-full px-3 py-2 rounded-xl border border-rosa/50 text-xs font-mono"></textarea>
+        <button onclick="restaurarBackup()" class="px-4 py-2 rounded-xl border border-red-400 text-red-600 text-sm font-semibold hover:bg-red-50">
+          Restaurar backup
+        </button>
+      </div>
+    </section>
   </div>
 
   <!-- Toast -->
@@ -199,18 +300,33 @@
   <script>
     const cfg = window.RM_CONFIG || {};
     const LOCAL_KEY = 'rm_sabores_festa_produtos_v1';
+    const EST_KEY = 'rm_sabores_festa_estoque_v1';
     const hasSupabase = Boolean(cfg.supabase && cfg.supabase.url && cfg.supabase.anonKey && window.supabase);
     const sb = hasSupabase ? window.supabase.createClient(cfg.supabase.url, cfg.supabase.anonKey) : null;
 
     let produtos = [];
     let currentFilter = 'todos';
+    let E = { items: [], compras: [], notas: [] };
+    let scan = { msg: '', lista: null, data: '', chave: '' };
 
-    // Utilidades
+    const $ = id => document.getElementById(id);
+    const uid = () => Math.random().toString(36).slice(2, 9);
+    const esc = s => String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const R = n => (Number(n) || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    const hoje = () => new Date().toISOString().slice(0, 10);
+    const mes = () => new Date().toISOString().slice(0, 7);
+    const N = id => parseFloat(String($(id) && $(id).value).replace(',', '.')) || 0;
+    const T = id => ($(id) && $(id).value || '').trim();
+    const dias = v => v ? Math.ceil((new Date(v + 'T00:00') - new Date(hoje() + 'T00:00')) / 864e5) : null;
+    const q2 = n => +(+n || 0).toFixed(2);
+    const fq = (q, u) => `${q2(q).toLocaleString('pt-BR')} ${u || 'un'}`;
+
     function showToast(msg) {
-      const t = document.getElementById('toast');
+      const t = $('toast');
       t.textContent = msg;
       t.classList.remove('hidden');
-      setTimeout(() => t.classList.add('hidden'), 2800);
+      clearTimeout(t._h);
+      t._h = setTimeout(() => t.classList.add('hidden'), 3000);
     }
 
     function fileToBase64(file) {
@@ -222,58 +338,57 @@
       });
     }
 
-    // Login simples por PIN
-    const loginScreen = document.getElementById('loginScreen');
-    const adminApp = document.getElementById('adminApp');
+    // Navegação de abas
+    function switchMainTab(tab) {
+      ['vitrine', 'estoque', 'backup'].forEach(t => {
+        $('tab-' + t).classList.toggle('hidden', t !== tab);
+        $('tabBtn-' + t).className = t === tab
+          ? 'px-4 py-2 rounded-xl text-sm font-semibold bg-cafe text-white inline-flex items-center gap-2'
+          : 'px-4 py-2 rounded-xl text-sm font-semibold bg-white border border-rosa/40 text-cafe hover:bg-rosa/10 inline-flex items-center gap-2';
+      });
+      if (tab === 'estoque') renderEstoque();
+      lucide.createIcons();
+    }
 
+    // Auth
     function checkAuth() {
       if (sessionStorage.getItem('rm_admin_auth') === 'ok') {
-        loginScreen.classList.add('hidden');
-        adminApp.classList.remove('hidden');
-        document.getElementById('storageBadge').innerHTML = hasSupabase
+        $('loginScreen').classList.add('hidden');
+        $('adminApp').classList.remove('hidden');
+        $('storageBadge').innerHTML = hasSupabase
           ? '<span class="w-2 h-2 rounded-full bg-emerald-500 inline-block"></span> Conectado ao Supabase (Nuvem)'
-          : '<span class="w-2 h-2 rounded-full bg-amber-500 inline-block"></span> Modo Local (localStorage — configure o config.js para nuvem)';
+          : '<span class="w-2 h-2 rounded-full bg-amber-500 inline-block"></span> Modo Local (localStorage)';
         loadProdutos();
+        loadEstoque();
       }
     }
 
-    document.getElementById('loginForm').addEventListener('submit', (e) => {
+    $('loginForm').addEventListener('submit', e => {
       e.preventDefault();
-      const pin = document.getElementById('pinInput').value.trim();
-      if (pin === String(cfg.adminPin || '2026')) {
+      if ($('pinInput').value.trim() === String(cfg.adminPin || '2026')) {
         sessionStorage.setItem('rm_admin_auth', 'ok');
-        document.getElementById('loginError').classList.add('hidden');
+        $('loginError').classList.add('hidden');
         checkAuth();
       } else {
-        document.getElementById('loginError').classList.remove('hidden');
+        $('loginError').classList.remove('hidden');
       }
     });
 
-    document.getElementById('logoutBtn').addEventListener('click', () => {
+    $('logoutBtn').addEventListener('click', () => {
       sessionStorage.removeItem('rm_admin_auth');
       location.reload();
     });
 
-    // CRUD
+    // ================= VITRINE CRUD =================
     async function loadProdutos() {
       if (hasSupabase) {
-        const { data, error } = await sb
-          .from(cfg.supabase.table)
-          .select('*')
-          .order('created_at', { ascending: false });
-        if (error) {
-          showToast('Erro ao carregar do Supabase: ' + error.message);
-          return;
-        }
+        const { data, error } = await sb.from(cfg.supabase.table).select('*').order('created_at', { ascending: false });
+        if (error) return showToast('Erro ao carregar do Supabase: ' + error.message);
         produtos = data || [];
       } else {
-        try {
-          produtos = JSON.parse(localStorage.getItem(LOCAL_KEY) || '[]');
-        } catch {
-          produtos = [];
-        }
+        try { produtos = JSON.parse(localStorage.getItem(LOCAL_KEY) || '[]'); } catch { produtos = []; }
       }
-      render();
+      renderVitrine();
     }
 
     async function uploadImage(file) {
@@ -282,74 +397,62 @@
         const ext = file.name.split('.').pop();
         const fileName = `prod_${Date.now()}.${ext}`;
         const { error } = await sb.storage.from(cfg.supabase.bucket).upload(fileName, file, { upsert: true });
-        if (error) throw new Error('Falha no upload da imagem: ' + error.message);
-        const { data } = sb.storage.from(cfg.supabase.bucket).getPublicUrl(fileName);
-        return data.publicUrl;
+        if (error) throw new Error('Falha no upload: ' + error.message);
+        return sb.storage.from(cfg.supabase.bucket).getPublicUrl(fileName).data.publicUrl;
       }
       return await fileToBase64(file);
     }
 
-    document.getElementById('prodFile').addEventListener('change', async (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const url = await fileToBase64(file);
-      document.getElementById('imagePreview').src = url;
-      document.getElementById('imagePreviewBox').classList.remove('hidden');
+    $('prodFile').addEventListener('change', async e => {
+      const f = e.target.files[0];
+      if (!f) return;
+      $('imagePreview').src = await fileToBase64(f);
+      $('imagePreviewBox').classList.remove('hidden');
     });
 
-    document.getElementById('prodImageUrl').addEventListener('input', (e) => {
+    $('prodImageUrl').addEventListener('input', e => {
       const val = e.target.value.trim();
       if (val) {
-        document.getElementById('imagePreview').src = val;
-        document.getElementById('imagePreviewBox').classList.remove('hidden');
+        $('imagePreview').src = val;
+        $('imagePreviewBox').classList.remove('hidden');
       }
     });
 
-    document.getElementById('productForm').addEventListener('submit', async (e) => {
+    $('productForm').addEventListener('submit', async e => {
       e.preventDefault();
-      const btn = document.getElementById('saveBtn');
+      const btn = $('saveBtn');
       btn.disabled = true;
       btn.textContent = 'Salvando...';
-
       try {
-        const id = document.getElementById('prodId').value;
-        const file = document.getElementById('prodFile').files[0];
-        let imagem_url = document.getElementById('prodImageUrl').value.trim();
-
-        if (file) {
-          imagem_url = await uploadImage(file);
-        }
+        const id = $('prodId').value;
+        const file = $('prodFile').files[0];
+        let imagem_url = $('prodImageUrl').value.trim();
+        if (file) imagem_url = await uploadImage(file);
 
         const payload = {
-          divisao: document.getElementById('prodDivisao').value,
-          categoria: document.getElementById('prodCategoria').value.trim(),
-          nome: document.getElementById('prodNome').value.trim(),
-          descricao: document.getElementById('prodDescricao').value.trim(),
-          preco: document.getElementById('prodPreco').value.trim() || 'Sob consulta',
-          status: document.getElementById('prodStatus').value,
+          divisao: $('prodDivisao').value,
+          categoria: $('prodCategoria').value.trim(),
+          nome: $('prodNome').value.trim(),
+          descricao: $('prodDescricao').value.trim(),
+          preco: $('prodPreco').value.trim() || 'Sob consulta',
+          status: $('prodStatus').value,
           imagem_url: imagem_url || ''
         };
 
         if (hasSupabase) {
-          if (id) {
-            const { error } = await sb.from(cfg.supabase.table).update(payload).eq('id', id);
-            if (error) throw error;
-          } else {
-            const { error } = await sb.from(cfg.supabase.table).insert([payload]);
-            if (error) throw error;
-          }
+          const res = id
+            ? await sb.from(cfg.supabase.table).update(payload).eq('id', id)
+            : await sb.from(cfg.supabase.table).insert([payload]);
+          if (res.error) throw res.error;
         } else {
-          if (id) {
-            produtos = produtos.map(p => (p.id === id ? { ...p, ...payload } : p));
-          } else {
-            produtos.unshift({ id: 'loc_' + Date.now(), ...payload });
-          }
+          if (id) produtos = produtos.map(p => p.id === id ? { ...p, ...payload } : p);
+          else produtos.unshift({ id: 'loc_' + Date.now(), ...payload });
           localStorage.setItem(LOCAL_KEY, JSON.stringify(produtos));
         }
 
         resetForm();
         await loadProdutos();
-        showToast(id ? 'Produto atualizado!' : 'Produto cadastrado com sucesso!');
+        showToast(id ? 'Produto atualizado!' : 'Produto cadastrado!');
       } catch (err) {
         showToast(err.message || 'Erro ao salvar.');
       } finally {
@@ -362,20 +465,20 @@
     function editProduto(id) {
       const p = produtos.find(x => x.id === id);
       if (!p) return;
-      document.getElementById('prodId').value = p.id;
-      document.getElementById('prodDivisao').value = p.divisao;
-      document.getElementById('prodCategoria').value = p.categoria;
-      document.getElementById('prodNome').value = p.nome;
-      document.getElementById('prodDescricao').value = p.descricao || '';
-      document.getElementById('prodPreco').value = p.preco || '';
-      document.getElementById('prodStatus').value = p.status || 'ativo';
-      document.getElementById('prodImageUrl').value = p.imagem_url || '';
+      $('prodId').value = p.id;
+      $('prodDivisao').value = p.divisao;
+      $('prodCategoria').value = p.categoria;
+      $('prodNome').value = p.nome;
+      $('prodDescricao').value = p.descricao || '';
+      $('prodPreco').value = p.preco || '';
+      $('prodStatus').value = p.status || 'ativo';
+      $('prodImageUrl').value = p.imagem_url || '';
       if (p.imagem_url) {
-        document.getElementById('imagePreview').src = p.imagem_url;
-        document.getElementById('imagePreviewBox').classList.remove('hidden');
+        $('imagePreview').src = p.imagem_url;
+        $('imagePreviewBox').classList.remove('hidden');
       }
-      document.getElementById('formTitle').textContent = 'Editar Produto';
-      document.getElementById('cancelEditBtn').classList.remove('hidden');
+      $('formTitle').textContent = 'Editar Produto';
+      $('cancelEditBtn').classList.remove('hidden');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -393,94 +496,322 @@
     }
 
     function resetForm() {
-      document.getElementById('productForm').reset();
-      document.getElementById('prodId').value = '';
-      document.getElementById('imagePreviewBox').classList.add('hidden');
-      document.getElementById('formTitle').textContent = 'Novo Produto';
-      document.getElementById('cancelEditBtn').classList.add('hidden');
+      $('productForm').reset();
+      $('prodId').value = '';
+      $('imagePreviewBox').classList.add('hidden');
+      $('formTitle').textContent = 'Novo Produto';
+      $('cancelEditBtn').classList.add('hidden');
     }
 
-    document.getElementById('cancelEditBtn').addEventListener('click', resetForm);
-
-    // Filtros e busca
+    $('cancelEditBtn').addEventListener('click', resetForm);
     document.querySelectorAll('.filter-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         currentFilter = btn.dataset.filter;
-        document.querySelectorAll('.filter-btn').forEach(b => {
-          b.className = 'filter-btn px-3 py-1.5 rounded-lg text-xs font-medium text-cafe hover:bg-rosa/10';
-        });
+        document.querySelectorAll('.filter-btn').forEach(b => b.className = 'filter-btn px-3 py-1.5 rounded-lg text-xs font-medium text-cafe hover:bg-rosa/10');
         btn.className = 'filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-cafe text-white';
-        render();
+        renderVitrine();
       });
     });
+    $('searchInput').addEventListener('input', renderVitrine);
 
-    document.getElementById('searchInput').addEventListener('input', render);
+    function renderVitrine() {
+      const q = $('searchInput').value.trim().toLowerCase();
+      $('kpiTotal').textContent = produtos.length;
+      $('kpiSabores').textContent = produtos.filter(p => p.divisao === 'sabores').length;
+      $('kpiFesta').textContent = produtos.filter(p => p.divisao === 'festa').length;
+      $('kpiDestaque').textContent = produtos.filter(p => p.status === 'destaque').length;
 
-    function render() {
-      const q = document.getElementById('searchInput').value.trim().toLowerCase();
-      document.getElementById('kpiTotal').textContent = produtos.length;
-      document.getElementById('kpiSabores').textContent = produtos.filter(p => p.divisao === 'sabores').length;
-      document.getElementById('kpiFesta').textContent = produtos.filter(p => p.divisao === 'festa').length;
-      document.getElementById('kpiDestaque').textContent = produtos.filter(p => p.status === 'destaque').length;
-
-      const list = produtos.filter(p => {
-        const matchDiv = currentFilter === 'todos' || p.divisao === currentFilter;
-        const matchQ = !q || `${p.nome} ${p.categoria} ${p.descricao}`.toLowerCase().includes(q);
-        return matchDiv && matchQ;
-      });
-
-      const grid = document.getElementById('productsGrid');
-      const empty = document.getElementById('emptyState');
-
-      if (!list.length) {
-        grid.innerHTML = '';
-        empty.classList.remove('hidden');
-        return;
-      }
-      empty.classList.add('hidden');
-
-      grid.innerHTML = list.map(p => {
-        const badgeDiv = p.divisao === 'sabores'
-          ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-dourado/20 text-cafeDark">RM Sabores</span>'
-          : '<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-rosa/30 text-cafeDark">RM Festa</span>';
-
-        const statusBadge = p.status === 'destaque'
-          ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-100 text-emerald-800">Destaque</span>'
-          : p.status === 'pausado'
-            ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-gray-200 text-gray-700">Pausado</span>'
-            : '<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-blue-50 text-blue-700">Ativo</span>';
-
-        const img = p.imagem_url
-          ? `<img src="${p.imagem_url}" alt="${p.nome}" class="w-full h-36 object-cover" />`
-          : `<div class="w-full h-36 bg-creme flex items-center justify-center text-cafe/40 text-xs">Sem imagem</div>`;
-
-        return `
-          <article class="bg-white rounded-2xl border border-rosa/30 overflow-hidden flex flex-col">
-            ${img}
-            <div class="p-4 flex-1 flex flex-col">
-              <div class="flex items-center gap-1.5 mb-2 flex-wrap">
-                ${badgeDiv} ${statusBadge}
-                <span class="text-[11px] text-cafe/60 ml-auto">${p.categoria}</span>
-              </div>
-              <h3 class="font-semibold text-cafe text-sm">${p.nome}</h3>
-              <p class="text-xs text-cafe/70 mt-1 line-clamp-2 flex-1">${p.descricao || ''}</p>
-              <div class="flex items-center justify-between mt-3 pt-3 border-t border-rosa/20">
-                <span class="text-sm font-bold text-dourado">${p.preco}</span>
-                <div class="flex items-center gap-1.5">
-                  <button onclick="editProduto('${p.id}')" class="p-1.5 rounded-lg bg-creme hover:bg-rosa/20 text-cafe" title="Editar">
-                    <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
-                  </button>
-                  <button onclick="deleteProduto('${p.id}')" class="p-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-600" title="Excluir">
-                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-                  </button>
-                </div>
+      const list = produtos.filter(p => (currentFilter === 'todos' || p.divisao === currentFilter) && (!q || `${p.nome} ${p.categoria} ${p.descricao}`.toLowerCase().includes(q)));
+      $('emptyState').classList.toggle('hidden', list.length > 0);
+      $('productsGrid').innerHTML = list.map(p => `
+        <article class="bg-white rounded-2xl border border-rosa/30 overflow-hidden flex flex-col">
+          ${p.imagem_url ? `<img src="${esc(p.imagem_url)}" class="w-full h-36 object-cover" />` : `<div class="w-full h-36 bg-creme flex items-center justify-center text-cafe/40 text-xs">Sem imagem</div>`}
+          <div class="p-4 flex-1 flex flex-col">
+            <div class="flex items-center gap-1.5 mb-2 flex-wrap">
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${p.divisao === 'sabores' ? 'bg-dourado/20' : 'bg-rosa/30'} text-cafeDark">${p.divisao === 'sabores' ? 'RM Sabores' : 'RM Festa'}</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${p.status === 'destaque' ? 'bg-emerald-100 text-emerald-800' : p.status === 'pausado' ? 'bg-gray-200 text-gray-700' : 'bg-blue-50 text-blue-700'}">${p.status}</span>
+              <span class="text-[11px] text-cafe/60 ml-auto">${esc(p.categoria)}</span>
+            </div>
+            <h3 class="font-semibold text-cafe text-sm">${esc(p.nome)}</h3>
+            <p class="text-xs text-cafe/70 mt-1 line-clamp-2 flex-1">${esc(p.descricao || '')}</p>
+            <div class="flex items-center justify-between mt-3 pt-3 border-t border-rosa/20">
+              <span class="text-sm font-bold text-dourado">${esc(p.preco)}</span>
+              <div class="flex items-center gap-1.5">
+                <button onclick="editProduto('${p.id}')" class="p-1.5 rounded-lg bg-creme hover:bg-rosa/20 text-cafe"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
+                <button onclick="deleteProduto('${p.id}')" class="p-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-600"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
               </div>
             </div>
-          </article>
-        `;
-      }).join('');
-
+          </div>
+        </article>
+      `).join('');
       lucide.createIcons();
+    }
+
+    // ================= ESTOQUE (Portado do index (6).html) =================
+    function loadEstoque() {
+      try {
+        const d = JSON.parse(localStorage.getItem(EST_KEY) || 'null');
+        if (d) E = Object.assign({ items: [], compras: [], notas: [] }, d);
+      } catch {}
+    }
+
+    function saveEstoque() {
+      localStorage.setItem(EST_KEY, JSON.stringify(E));
+      renderEstoque();
+    }
+
+    function eanOk(c) {
+      c = String(c || '');
+      if (!/^\d+$/.test(c) || ![8, 12, 13, 14].includes(c.length)) return false;
+      let sm = 0;
+      for (let k = 0; k < c.length - 1; k++) sm += (+c[c.length - 2 - k]) * (k % 2 === 0 ? 3 : 1);
+      return (10 - sm % 10) % 10 === +c[c.length - 1];
+    }
+
+    function temCod(it, c) { return !!c && (it.cod === c || (it.cods || []).includes(c)); }
+    function porEan(c) { return c ? E.items.find(i => temCod(i, c)) : null; }
+
+    function addEstItem() {
+      const nome = T('in'), q = N('iq'), p = N('ip'), v = T('iv'), cd = T('ic').replace(/[^0-9]/g, '');
+      if (!nome) return showToast('Informe o nome do item.');
+      const ex = (cd && porEan(cd)) || E.items.find(x => x.nome.toLowerCase() === nome.toLowerCase());
+      if (ex) {
+        const antes = ex.qtd;
+        ex.qtd += q;
+        if (p) ex.preco = p;
+        if (v && !(antes > 0 && ex.val && ex.val < v)) ex.val = v;
+        if (cd && !temCod(ex, cd)) { if (!ex.cod) ex.cod = cd; else (ex.cods = ex.cods || []).push(cd); }
+        if (q && p) E.compras.push({ id: uid(), d: hoje(), v: q * p, n: ex.nome, q, u: ex.unid });
+        showToast('Item já existia: somado ao estoque (' + fq(ex.qtd, ex.unid) + ').');
+      } else {
+        const it = { id: uid(), nome, unid: T('iu') || 'un', qtd: q, preco: p, val: v, min: N('im'), cod: cd, cods: [] };
+        E.items.push(it);
+        if (q && p) E.compras.push({ id: uid(), d: hoje(), v: q * p, n: nome, q, u: it.unid });
+        showToast('Item salvo no estoque!');
+      }
+      ['in', 'iq', 'iu', 'ip', 'im', 'iv', 'ic'].forEach(id => { if ($(id)) $(id).value = ''; });
+      saveEstoque();
+    }
+
+    function reporEst(id) {
+      const it = E.items.find(i => i.id === id);
+      const q = N('rq' + id), p = N('rp' + id) || it.preco, v = T('rv' + id);
+      if (!q) return showToast('Informe a quantidade comprada.');
+      const antes = it.qtd;
+      it.qtd += q;
+      it.preco = p;
+      if (v && !(antes > 0 && it.val && it.val < v)) it.val = v;
+      E.compras.push({ id: uid(), d: hoje(), v: q * p, n: it.nome, q, u: it.unid });
+      showToast('Estoque atualizado: ' + fq(it.qtd, it.unid));
+      saveEstoque();
+    }
+
+    function baixarEst(id) {
+      const it = E.items.find(i => i.id === id);
+      const q = N('bq' + id);
+      if (!q) return showToast('Informe a quantidade usada.');
+      it.qtd = Math.max(0, +(it.qtd - q).toFixed(3));
+      showToast('Baixa registrada: ' + fq(it.qtd, it.unid) + ' restantes.');
+      saveEstoque();
+    }
+
+    function delEst(id) {
+      if (!confirm('Remover este item do estoque?')) return;
+      E.items = E.items.filter(i => i.id !== id);
+      saveEstoque();
+    }
+
+    // OCR Parser (mesma lógica do index (6).html)
+    function numBR(s) {
+      s = String(s).trim();
+      if (s.includes(',')) return parseFloat(s.replace(/\./g, '').replace(',', '.')) || 0;
+      if (/^\d{1,3}(\.\d{3})+$/.test(s)) return parseFloat(s.replace(/\./g, ''));
+      return parseFloat(s) || 0;
+    }
+
+    function juntaItens(l) {
+      const e = {}, n = {}, o = [];
+      l.forEach(x => {
+        const nk = x.nome.toLowerCase().trim() + '|' + x.unid.toLowerCase();
+        let a = (x.ean && e[x.ean]) || n[nk];
+        if (a) { a.tt += x.qtd * x.preco; a.qtd += x.qtd; a.n++; if (!a.ean && x.ean) a.ean = x.ean; }
+        else { a = Object.assign({}, x, { tt: x.qtd * x.preco, n: 1 }); o.push(a); }
+        if (a.ean) e[a.ean] = a;
+        n[nk] = a;
+      });
+      return o.map(a => ({ ...a, preco: a.qtd > 0 ? Math.round(a.tt / a.qtd * 10000) / 10000 : a.preco, total: Math.round(a.tt * 100) / 100 }));
+    }
+
+    const SKIP = /(total|troco|dinheiro|cart[aã]o|cnpj|cpf|chave|protocolo|operador|valor pago|desconto|tribut|icms|pix|nfc|danfe|cupom|consumidor|s[eé]rie|autoriza|obrigad|qtd|c[oó]digo|descri[cç][aã]o|www|http|fone|endere[cç]o|recibo|forma de pag|d[eé]bito|cr[eé]dito|rua |avenida|bairro|cep\b|pagar|itens)/i;
+
+    function parseNota(t) {
+      const L = String(t).split(/\r?\n/).map(x => x.trim()).filter(Boolean), itens = [];
+      const mon = /\d{1,3}(?:\.\d{3})*,\d{2}|\d+,\d{2}/g;
+      const qx = /(\d+(?:[.,]\d+)?)\s*(un|und|unid|kg|g|lt|l|ml|pc|pct|pt|bd|cx|fr)?\s*[xX*]\s*(?:R\$\s*)?(\d+(?:[.,]\d+)?)/i;
+      let pend = '', pendCod = '', data = '';
+      const d0 = String(t).match(/(\d{2})\/(\d{2})\/(\d{4})/); if (d0) data = `${d0[3]}-${d0[2]}-${d0[1]}`;
+      const un = u => { u = (u || 'un').toLowerCase(); return u === 'lt' ? 'l' : /^(und|unid|pt|pct|pc|bd)$/.test(u) ? 'un' : u; };
+      const nm = s => s.replace(/^\s*\d{1,14}\s+/, '').replace(/\b\d{7,14}\b/g, '').replace(/[^\p{L}\p{N}\s%.,\/-]/gu, ' ').replace(/\s+/g, ' ').trim();
+      const tc = s => s.charAt(0).toUpperCase() + s.slice(1).toLowerCase();
+      L.forEach(ln => {
+        if (SKIP.test(ln)) { pend = ''; return; }
+        const v = ln.match(mon) || [], q = ln.match(qx), cd = ((ln.match(/\b\d{8,14}\b/g) || []).find(eanOk)) || '';
+        let d = ln; const cut = q ? ln.search(qx) : (v.length ? ln.search(mon) : -1); if (cut >= 0) d = ln.slice(0, cut);
+        d = nm(d).replace(/\b(un|und|unid|kg|pc|cx|pct)$/i, '').trim();
+        const nome = /[A-Za-zÀ-ú]{3}/.test(d) ? d : '';
+        if (nome && q) { itens.push({ nome: tc(nome), qtd: numBR(q[1]), unid: un(q[2]), preco: numBR(q[3]), ean: cd }); pend = ''; return; }
+        if (nome && v.length) {
+          const pu = numBR(v.length > 1 ? v[v.length - 2] : v[0]), tt = numBR(v[v.length - 1]);
+          const qt = v.length > 1 && pu > 0 ? Math.round(tt / pu * 1000) / 1000 : 1;
+          itens.push({ nome: tc(nome), qtd: qt > 0 ? qt : 1, unid: 'un', preco: pu, ean: cd }); pend = ''; return;
+        }
+        if (!nome && q && pend) { itens.push({ nome: tc(pend), qtd: numBR(q[1]), unid: un(q[2]), preco: numBR(q[3]), ean: pendCod || cd }); pend = ''; return; }
+        if (nome && !v.length) { pend = nome; pendCod = cd; }
+      });
+      return { itens: juntaItens(itens.filter(x => x.nome.length > 2 && x.qtd > 0 && x.preco > 0)), data };
+    }
+
+    function lerTextoNota() {
+      const txt = $('lt').value.trim();
+      if (txt.length < 10) return showToast('Cole o texto copiado do Google Lens.');
+      const r = parseNota(txt);
+      if (!r.itens.length) {
+        $('scanArea').innerHTML = '<div class="p-3 rounded-xl bg-amber-50 text-xs text-amber-800">Não encontrei itens no texto. Confira se copiou a nota inteira.</div>';
+        return;
+      }
+      scan = { lista: r.itens, data: r.data };
+      $('scanArea').innerHTML = `
+        <div class="space-y-2 mt-2">
+          ${r.itens.map((l, i) => `
+            <div class="p-2.5 rounded-xl border border-rosa/40 bg-creme/50 text-xs space-y-1.5">
+              <label class="flex items-center gap-1.5 font-semibold"><input type="checkbox" id="sk${i}" checked> Incluir</label>
+              <input id="sn${i}" value="${esc(l.nome)}" class="w-full px-2 py-1 rounded border border-rosa/40 bg-white" />
+              <div class="grid grid-cols-3 gap-1.5">
+                <input id="sq${i}" type="number" step="any" value="${l.qtd}" placeholder="Qtd" class="px-2 py-1 rounded border border-rosa/40 bg-white" />
+                <input id="su${i}" value="${esc(l.unid)}" placeholder="Unid" class="px-2 py-1 rounded border border-rosa/40 bg-white" />
+                <input id="sp${i}" type="number" step="any" value="${l.preco}" placeholder="R$ unit" class="px-2 py-1 rounded border border-rosa/40 bg-white" />
+              </div>
+              <input id="sv${i}" type="date" class="w-full px-2 py-1 rounded border border-rosa/40 bg-white" />
+            </div>
+          `).join('')}
+          <div class="flex gap-2">
+            <button onclick="salvarNota()" class="flex-1 py-2 rounded-xl bg-emerald-700 text-white text-xs font-semibold">Salvar itens no estoque</button>
+            <button onclick="$('scanArea').innerHTML='';scan={lista:null}" class="px-3 py-2 rounded-xl border border-rosa/40 text-xs">Cancelar</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function salvarNota() {
+      (scan.lista || []).forEach((l, i) => {
+        if (!$('sk' + i).checked) return;
+        const nome = T('sn' + i), q = N('sq' + i), p = N('sp' + i), un = T('su' + i) || l.unid, v = T('sv' + i);
+        if (!nome || !q) return;
+        let it = porEan(l.ean) || E.items.find(x => x.nome.toLowerCase() === nome.toLowerCase());
+        if (it) {
+          const antes = it.qtd; it.qtd += q; if (p) it.preco = p;
+          if (v && !(antes > 0 && it.val && it.val < v)) it.val = v;
+        } else {
+          it = { id: uid(), nome, unid: un, qtd: q, preco: p, val: v, min: 0, cod: l.ean || '', cods: [] };
+          E.items.push(it);
+        }
+        E.compras.push({ id: uid(), d: scan.data || hoje(), v: Math.round(q * p * 100) / 100, n: it.nome, q, u: it.unid });
+      });
+      $('lt').value = '';
+      $('scanArea').innerHTML = '';
+      scan = { lista: null };
+      showToast('Itens da nota adicionados ao estoque!');
+      saveEstoque();
+    }
+
+    function renderEstoque() {
+      const q = ($('estSearch')?.value || '').trim().toLowerCase();
+      const baixo = E.items.filter(i => i.qtd <= i.min);
+      const valAlert = E.items.filter(i => { const d = dias(i.val); return d !== null && d <= 7; });
+      const compMes = E.compras.filter(c => String(c.d).startsWith(mes())).reduce((a, c) => a + c.v, 0);
+
+      $('estKpiTotal').textContent = E.items.length;
+      $('estKpiBaixo').textContent = baixo.length;
+      $('estKpiVal').textContent = valAlert.length;
+      $('estKpiMes').textContent = R(compMes);
+
+      const list = E.items.filter(i => !q || `${i.nome} ${i.cod || ''}`.toLowerCase().includes(q));
+      $('estoqueList').innerHTML = list.length ? list.map(i => {
+        const d = dias(i.val);
+        return `
+          <div class="bg-white rounded-2xl p-4 border border-rosa/30">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <h3 class="font-semibold text-cafe text-sm">${esc(i.nome)}</h3>
+                <p class="text-xs text-cafe/60">${R(i.preco)} por ${esc(i.unid)} · mín. ${i.min}${i.cod ? ' · EAN ' + esc(i.cod) : ''}${i.val ? ' · val. ' + i.val.split('-').reverse().join('/') : ''}</p>
+              </div>
+              <span class="font-bold text-cafe text-sm whitespace-nowrap">${fq(i.qtd, i.unid)}</span>
+            </div>
+            <div class="flex flex-wrap gap-1.5 mt-2">
+              ${i.qtd <= 0 ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-red-100 text-red-700">Esgotado</span>' : i.qtd <= i.min ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-100 text-amber-800">Estoque baixo</span>' : '<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-700">OK</span>'}
+              ${d !== null && d < 0 ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-red-100 text-red-700">Vencido</span>' : d !== null && d <= 7 ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-100 text-amber-800">Vence em ${d}d</span>` : ''}
+            </div>
+            <details class="mt-2.5 text-xs">
+              <summary class="cursor-pointer text-dourado font-semibold">Repor / Dar baixa / Remover</summary>
+              <div class="grid grid-cols-2 gap-2 mt-2">
+                <input id="rq${i.id}" type="number" step="any" placeholder="Qtd comprada" class="px-2.5 py-1.5 rounded-lg border border-rosa/40" />
+                <input id="rp${i.id}" type="number" step="any" placeholder="R$ unit (${i.preco})" class="px-2.5 py-1.5 rounded-lg border border-rosa/40" />
+                <input id="rv${i.id}" type="date" class="col-span-2 px-2.5 py-1.5 rounded-lg border border-rosa/40" />
+              </div>
+              <div class="flex flex-wrap gap-1.5 mt-2">
+                <button onclick="reporEst('${i.id}')" class="px-3 py-1.5 rounded-lg bg-cafe text-white font-medium">+ Repor</button>
+                <input id="bq${i.id}" type="number" step="any" placeholder="Usar qtd" class="w-24 px-2 py-1 rounded-lg border border-rosa/40" />
+                <button onclick="baixarEst('${i.id}')" class="px-3 py-1.5 rounded-lg border border-dourado text-cafe font-medium">- Baixa</button>
+                <button onclick="delEst('${i.id}')" class="ml-auto px-3 py-1.5 rounded-lg text-red-600 border border-red-300 hover:bg-red-50">Remover</button>
+              </div>
+            </details>
+          </div>
+        `;
+      }).join('') : '<div class="bg-white rounded-2xl p-6 text-center text-xs text-cafe/60 border border-dashed border-rosa/40">Nenhum item cadastrado no estoque ainda.</div>';
+
+      // Lista de Compras
+      if (baixo.length) {
+        const txt = 'Lista de compras RM Sabores & Festa:\n\n' + baixo.map(i => `- ${i.nome}: ${fq(Math.max(i.min * 2 - i.qtd, i.min || 1), i.unid)}`).join('\n');
+        $('listaComprasBox').innerHTML = baixo.map(i => `
+          <div class="flex justify-between text-sm py-1 border-b border-rosa/15 last:border-0">
+            <span>${esc(i.nome)}</span>
+            <b class="text-cafe">${fq(Math.max(i.min * 2 - i.qtd, i.min || 1), i.unid)}</b>
+          </div>
+        `).join('') + `
+          <button onclick="navigator.clipboard.writeText(${JSON.stringify(txt)}).then(()=>showToast('Lista copiada!'))" class="mt-3 px-4 py-2 rounded-xl bg-dourado text-white text-xs font-semibold">
+            Copiar lista de compras
+          </button>
+        `;
+      } else {
+        $('listaComprasBox').innerHTML = '<p class="text-xs text-cafe/60">Nada faltando no estoque por enquanto.</p>';
+      }
+
+      // Histórico
+      const h = E.compras.slice(-8).reverse();
+      $('comprasHistBox').innerHTML = h.length ? h.map(c => `
+        <div class="flex justify-between py-1 border-b border-rosa/15 last:border-0">
+          <span>${esc(c.n)} <small class="text-cafe/50">(${String(c.d).split('-').reverse().join('/')})</small></span>
+          <b>${R(c.v)}</b>
+        </div>
+      `).join('') : '<p class="text-xs text-cafe/60">Sem compras registradas.</p>';
+    }
+
+    // ================= BACKUP =================
+    function copiarBackup() {
+      const payload = JSON.stringify({ produtos, estoque: E });
+      navigator.clipboard.writeText(payload).then(() => showToast('Backup copiado!'), () => showToast('Erro ao copiar.'));
+    }
+
+    function restaurarBackup() {
+      try {
+        const d = JSON.parse($('bkInput').value.trim());
+        if (Array.isArray(d.produtos)) { produtos = d.produtos; localStorage.setItem(LOCAL_KEY, JSON.stringify(produtos)); }
+        if (d.estoque && Array.isArray(d.estoque.items)) { E = d.estoque; localStorage.setItem(EST_KEY, JSON.stringify(E)); }
+        renderVitrine(); renderEstoque();
+        showToast('Backup restaurado com sucesso!');
+      } catch {
+        showToast('JSON inválido. Cole o backup completo.');
+      }
     }
 
     lucide.createIcons();
