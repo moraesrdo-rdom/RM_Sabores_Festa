@@ -12,8 +12,8 @@ window.RM_CONFIG = {
   // Integração com Supabase (Recomendado para upload direto de imagens)
   // Deixe vazio ('') enquanto estiver testando localmente via localStorage
   supabase: {
-    url: "", // Ex: "https://xxxxxxxxxxxx.supabase.co"
-    anonKey: "", // Chave anon public do seu projeto Supabase
+    url: "https://aylqqncyrryjkoeapqni.supabase.co", // Ex: "https://xxxxxxxxxxxx.supabase.co"
+    anonKey: "sb_publishable_ScpQODFKoe32iSwt4xfcJg_uZViRZjV", // Chave anon public do seu projeto Supabase
     bucket: "rm-produtos", // Nome do bucket público no Supabase Storage
     table: "rm_produtos"   // Nome da tabela no PostgreSQL
   },
