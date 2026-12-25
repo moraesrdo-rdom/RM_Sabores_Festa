@@ -79,6 +79,10 @@
       <button onclick="switchMainTab('vitrine')" id="tabBtn-vitrine" class="px-4 py-2 rounded-xl text-sm font-semibold bg-cafe text-white inline-flex items-center gap-2">
         <i data-lucide="store" class="w-4 h-4"></i> Vitrine &amp; Produtos
       </button>
+      <button onclick="switchMainTab('pedidos')" id="tabBtn-pedidos" class="px-4 py-2 rounded-xl text-sm font-semibold bg-white border border-rosa/40 text-cafe hover:bg-rosa/10 inline-flex items-center gap-2">
+        <i data-lucide="clipboard-check" class="w-4 h-4"></i> Pedidos
+        <span id="badgePedidos" class="px-1.5 py-0.5 text-[10px] rounded-full bg-rosa/30 text-cafeDark">0</span>
+      </button>
       <button onclick="switchMainTab('estoque')" id="tabBtn-estoque" class="px-4 py-2 rounded-xl text-sm font-semibold bg-white border border-rosa/40 text-cafe hover:bg-rosa/10 inline-flex items-center gap-2">
         <i data-lucide="package" class="w-4 h-4"></i> Estoque &amp; Compras
       </button>
@@ -182,9 +186,45 @@
       </div>
     </section>
 
-    <!-- ================= ABA 2: ESTOQUE & COMPRAS (Baseado no index (6).html) ================= -->
+    <!-- ================= ABA 2: PEDIDOS & LEMBRETES ================= -->
+    <section id="tab-pedidos" class="hidden space-y-5">
+      <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
+        <div class="bg-white rounded-2xl p-4 border border-rosa/30">
+          <p class="text-xs text-cafe/60">Pedidos Confirmados</p>
+          <p id="pedKpiConfirmados" class="text-2xl font-bold text-cafe mt-1">0</p>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-rosa/30">
+          <p class="text-xs text-cafe/60">Lembretes de Falta</p>
+          <p id="pedKpiFaltas" class="text-2xl font-bold text-red-600 mt-1">0</p>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-rosa/30 col-span-2 md:col-span-1 flex flex-col justify-center">
+          <p class="text-xs text-cafe/60">Ações Rápidas</p>
+          <div class="flex flex-wrap gap-1.5 mt-1.5">
+            <button onclick="copiarTodosLembretes()" class="px-3 py-1.5 rounded-xl bg-dourado text-white text-xs font-semibold hover:opacity-90">
+              Copiar lembretes
+            </button>
+            <button onclick="loadPedidos()" class="px-3 py-1.5 rounded-xl border border-rosa/50 text-cafe text-xs font-semibold hover:bg-rosa/10">
+              Atualizar
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-5 border border-amber-300">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <h2 class="font-serif text-xl font-bold text-cafe">🔔 Lembretes de Estoque Insuficiente</h2>
+          <button onclick="recalcularTodosPedidos()" class="text-xs px-3 py-1.5 rounded-lg border border-rosa/50 text-cafe hover:bg-rosa/10">
+            Revalidar com estoque atual
+          </button>
+        </div>
+        <div id="lembretesBox" class="space-y-2"></div>
+      </div>
+
+      <div id="pedidosList" class="space-y-3"></div>
+    </section>
+
+    <!-- ================= ABA 3: ESTOQUE & COMPRAS ================= -->
     <section id="tab-estoque" class="hidden">
-      <!-- KPIs do Estoque -->
       <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-5">
         <div class="bg-white rounded-2xl p-4 border border-rosa/30">
           <p class="text-xs text-cafe/60">Itens em Estoque</p>
@@ -205,9 +245,7 @@
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <!-- Coluna Esquerda: Cadastro & OCR Google Lens -->
         <aside class="lg:col-span-5 space-y-4">
-          <!-- Novo Item -->
           <div class="bg-white rounded-2xl p-5 border border-rosa/30">
             <h2 class="font-serif text-xl font-bold text-cafe mb-3">+ Novo Item / Reposição</h2>
             <p class="text-xs text-cafe/70 mb-3">Se o nome ou código EAN já existir, o sistema soma ao estoque automaticamente.</p>
@@ -235,10 +273,9 @@
             </div>
           </div>
 
-          <!-- Leitura OCR Google Lens -->
           <div class="bg-white rounded-2xl p-5 border border-rosa/30">
             <h2 class="font-serif text-lg font-bold text-cafe mb-1">📷 Ler Nota via OCR (Google Lens)</h2>
-            <p class="text-xs text-cafe/70 mb-2">1) Copie o texto da nota no Google Lens. 2) Cole abaixo para extrair itens, preços e EAN automaticamente.</p>
+            <p class="text-xs text-cafe/70 mb-2">1) Copie o texto da nota no Google Lens. 2) Cole abaixo para extrair itens, preços e EAN.</p>
             <a href="googleapp://lens" class="inline-flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-lg border border-rosa/50 text-cafe hover:bg-rosa/10 mb-2">
               <i data-lucide="camera" class="w-3.5 h-3.5"></i> Abrir Google Lens
             </a>
@@ -250,7 +287,6 @@
           </div>
         </aside>
 
-        <!-- Coluna Direita: Lista de Estoque + Lista de Compras -->
         <main class="lg:col-span-7 space-y-5">
           <div>
             <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
@@ -260,7 +296,6 @@
             <div id="estoqueList" class="space-y-3"></div>
           </div>
 
-          <!-- Lista de Compras Automática -->
           <div class="bg-white rounded-2xl p-5 border border-rosa/30">
             <div class="flex items-center justify-between mb-3">
               <h2 class="font-serif text-xl font-bold text-cafe">🛒 Lista de Compras</h2>
@@ -269,7 +304,6 @@
             <div id="listaComprasBox"></div>
           </div>
 
-          <!-- Últimas Compras -->
           <div class="bg-white rounded-2xl p-5 border border-rosa/30">
             <h2 class="font-serif text-lg font-bold text-cafe mb-3">Histórico de Compras</h2>
             <div id="comprasHistBox" class="space-y-1.5 text-sm"></div>
@@ -278,11 +312,11 @@
       </div>
     </section>
 
-    <!-- ================= ABA 3: BACKUP ================= -->
+    <!-- ================= ABA 4: BACKUP ================= -->
     <section id="tab-backup" class="hidden max-w-2xl">
       <div class="bg-white rounded-2xl p-5 border border-rosa/30 space-y-3">
         <h2 class="font-serif text-xl font-bold text-cafe">Backup dos Dados</h2>
-        <p class="text-sm text-cafe/70">Copie o backup completo (Produtos, Estoque e Compras) para guardar no WhatsApp ou restaurar em outro aparelho.</p>
+        <p class="text-sm text-cafe/70">Copie o backup completo (Produtos, Pedidos, Estoque e Compras) para guardar ou restaurar em outro aparelho.</p>
         <button onclick="copiarBackup()" class="px-4 py-2 rounded-xl bg-cafe text-white text-sm font-semibold hover:bg-cafeDark">
           Copiar backup (JSON)
         </button>
@@ -301,10 +335,14 @@
     const cfg = window.RM_CONFIG || {};
     const LOCAL_KEY = 'rm_sabores_festa_produtos_v1';
     const EST_KEY = 'rm_sabores_festa_estoque_v1';
-    const hasSupabase = Boolean(cfg.supabase && cfg.supabase.url && cfg.supabase.anonKey && window.supabase);
+    const PED_KEY = 'rm_sabores_festa_pedidos_v1';
+    const PROD_TABLE = cfg.supabase?.table || 'rm_produtos';
+    const PED_TABLE = cfg.supabase?.ordersTable || 'rm_pedidos';
+    const hasSupabase = Boolean(cfg.supabase?.url && cfg.supabase?.anonKey && window.supabase);
     const sb = hasSupabase ? window.supabase.createClient(cfg.supabase.url, cfg.supabase.anonKey) : null;
 
     let produtos = [];
+    let pedidos = [];
     let currentFilter = 'todos';
     let E = { items: [], compras: [], notas: [] };
     let scan = { msg: '', lista: null, data: '', chave: '' };
@@ -338,19 +376,18 @@
       });
     }
 
-    // Navegação de abas
     function switchMainTab(tab) {
-      ['vitrine', 'estoque', 'backup'].forEach(t => {
+      ['vitrine', 'pedidos', 'estoque', 'backup'].forEach(t => {
         $('tab-' + t).classList.toggle('hidden', t !== tab);
         $('tabBtn-' + t).className = t === tab
           ? 'px-4 py-2 rounded-xl text-sm font-semibold bg-cafe text-white inline-flex items-center gap-2'
           : 'px-4 py-2 rounded-xl text-sm font-semibold bg-white border border-rosa/40 text-cafe hover:bg-rosa/10 inline-flex items-center gap-2';
       });
+      if (tab === 'pedidos') renderPedidos();
       if (tab === 'estoque') renderEstoque();
       lucide.createIcons();
     }
 
-    // Auth
     function checkAuth() {
       if (sessionStorage.getItem('rm_admin_auth') === 'ok') {
         $('loginScreen').classList.add('hidden');
@@ -360,6 +397,7 @@
           : '<span class="w-2 h-2 rounded-full bg-amber-500 inline-block"></span> Modo Local (localStorage)';
         loadProdutos();
         loadEstoque();
+        loadPedidos();
       }
     }
 
@@ -382,8 +420,8 @@
     // ================= VITRINE CRUD =================
     async function loadProdutos() {
       if (hasSupabase) {
-        const { data, error } = await sb.from(cfg.supabase.table).select('*').order('created_at', { ascending: false });
-        if (error) return showToast('Erro ao carregar do Supabase: ' + error.message);
+        const { data, error } = await sb.from(PROD_TABLE).select('*').order('created_at', { ascending: false });
+        if (error) return showToast('Erro ao carregar produtos: ' + error.message);
         produtos = data || [];
       } else {
         try { produtos = JSON.parse(localStorage.getItem(LOCAL_KEY) || '[]'); } catch { produtos = []; }
@@ -396,9 +434,9 @@
       if (hasSupabase) {
         const ext = file.name.split('.').pop();
         const fileName = `prod_${Date.now()}.${ext}`;
-        const { error } = await sb.storage.from(cfg.supabase.bucket).upload(fileName, file, { upsert: true });
+        const { error } = await sb.storage.from(cfg.supabase.bucket || 'rm-produtos').upload(fileName, file, { upsert: true });
         if (error) throw new Error('Falha no upload: ' + error.message);
-        return sb.storage.from(cfg.supabase.bucket).getPublicUrl(fileName).data.publicUrl;
+        return sb.storage.from(cfg.supabase.bucket || 'rm-produtos').getPublicUrl(fileName).data.publicUrl;
       }
       return await fileToBase64(file);
     }
@@ -441,8 +479,8 @@
 
         if (hasSupabase) {
           const res = id
-            ? await sb.from(cfg.supabase.table).update(payload).eq('id', id)
-            : await sb.from(cfg.supabase.table).insert([payload]);
+            ? await sb.from(PROD_TABLE).update(payload).eq('id', id)
+            : await sb.from(PROD_TABLE).insert([payload]);
           if (res.error) throw res.error;
         } else {
           if (id) produtos = produtos.map(p => p.id === id ? { ...p, ...payload } : p);
@@ -485,7 +523,7 @@
     async function deleteProduto(id) {
       if (!confirm('Deseja realmente excluir este item?')) return;
       if (hasSupabase) {
-        const { error } = await sb.from(cfg.supabase.table).delete().eq('id', id);
+        const { error } = await sb.from(PROD_TABLE).delete().eq('id', id);
         if (error) return showToast('Erro ao excluir: ' + error.message);
       } else {
         produtos = produtos.filter(p => p.id !== id);
@@ -547,7 +585,161 @@
       lucide.createIcons();
     }
 
-    // ================= ESTOQUE (Portado do index (6).html) =================
+    // ================= PEDIDOS & LEMBRETES =================
+    function avaliarFaltasComEstoque(itens) {
+      const lembretes = [];
+      (itens || []).forEach(it => {
+        const nome = String(it.nome || '').trim();
+        const qtd = Number(it.qtd || it.quantidade || 1);
+        const est = E.items.find(x => String(x.nome || '').toLowerCase() === nome.toLowerCase());
+        const disp = est ? Number(est.qtd || 0) : 0;
+        const falta = Math.max(0, +(qtd - disp).toFixed(3));
+        if (!est || falta > 0) {
+          lembretes.push({
+            id: 'lem_' + Math.random().toString(36).slice(2, 8),
+            itemNome: est ? est.nome : nome,
+            unidade: est ? (est.unid || 'un') : 'un',
+            qtdPedida: qtd,
+            qtdDisponivel: disp,
+            qtdFaltante: falta > 0 ? falta : qtd,
+            motivo: !est ? 'Não cadastrado no estoque' : 'Estoque abaixo do pedido',
+            resolvido: false
+          });
+        }
+      });
+      return lembretes;
+    }
+
+    async function loadPedidos() {
+      let localList = [];
+      try { localList = JSON.parse(localStorage.getItem(PED_KEY) || '[]'); } catch {}
+
+      if (hasSupabase) {
+        try {
+          const { data, error } = await sb.from(PED_TABLE).select('*').order('created_at', { ascending: false });
+          if (!error && Array.isArray(data)) {
+            const map = new Map();
+            [...data, ...localList].forEach(p => map.set(p.id, p));
+            pedidos = Array.from(map.values());
+            renderPedidos();
+            return;
+          }
+        } catch {}
+      }
+      pedidos = localList;
+      renderPedidos();
+    }
+
+    function salvarPedidosLocal() {
+      localStorage.setItem(PED_KEY, JSON.stringify(pedidos));
+      renderPedidos();
+    }
+
+    async function recalcularTodosPedidos() {
+      pedidos = pedidos.map(p => p.status === 'entregue' ? p : { ...p, lembretes_falta: avaliarFaltasComEstoque(p.itens) });
+      salvarPedidosLocal();
+      if (hasSupabase) {
+        for (const p of pedidos.filter(x => x.status !== 'entregue')) {
+          try { await sb.from(PED_TABLE).update({ lembretes_falta: p.lembretes_falta }).eq('id', p.id); } catch {}
+        }
+      }
+      showToast('Lembretes revalidados com o estoque atual.');
+    }
+
+    async function alterarStatusPedido(id, novoStatus) {
+      const ped = pedidos.find(p => p.id === id);
+      if (!ped) return;
+      if (novoStatus === 'entregue' && ped.status !== 'entregue') {
+        (ped.itens || []).forEach(it => {
+          const est = E.items.find(x => String(x.nome || '').toLowerCase() === String(it.nome || '').toLowerCase());
+          if (est) est.qtd = Math.max(0, +(est.qtd - Number(it.qtd || 1)).toFixed(3));
+        });
+        saveEstoque();
+      }
+      ped.status = novoStatus;
+      ped.lembretes_falta = novoStatus === 'entregue' ? [] : avaliarFaltasComEstoque(ped.itens);
+      salvarPedidosLocal();
+      if (hasSupabase) {
+        try { await sb.from(PED_TABLE).update({ status: novoStatus, lembretes_falta: ped.lembretes_falta }).eq('id', id); } catch {}
+      }
+      showToast(`Pedido ${ped.codigo} atualizado para ${novoStatus}.`);
+    }
+
+    function resolverLembrete(pedidoId, lembreteId) {
+      const ped = pedidos.find(p => p.id === pedidoId);
+      if (!ped) return;
+      ped.lembretes_falta = (ped.lembretes_falta || []).map(l => l.id === lembreteId ? { ...l, resolvido: true } : l);
+      salvarPedidosLocal();
+    }
+
+    function copiarTodosLembretes() {
+      const linhas = [];
+      pedidos.filter(p => p.status !== 'entregue').forEach(p => {
+        (p.lembretes_falta || []).filter(l => !l.resolvido).forEach(l => {
+          linhas.push(`• [${p.codigo}] ${l.itemNome}: falta ${q2(l.qtdFaltante)} ${l.unidade} (pedido: ${q2(l.qtdPedida)}, estoque: ${q2(l.qtdDisponivel)})`);
+        });
+      });
+      if (!linhas.length) return showToast('Nenhum lembrete de falta pendente.');
+      navigator.clipboard.writeText('🔔 Lembretes de Estoque — RM Sabores & Festa:\n\n' + linhas.join('\n')).then(() => showToast('Lembretes copiados!'));
+    }
+
+    function renderPedidos() {
+      const ativos = pedidos.filter(p => p.status !== 'entregue');
+      const lembretesAtivos = [];
+      ativos.forEach(p => {
+        (p.lembretes_falta || []).filter(l => !l.resolvido).forEach(l => {
+          lembretesAtivos.push({ ...l, pedidoId: p.id, codigo: p.codigo, cliente: p.cliente_nome });
+        });
+      });
+
+      $('badgePedidos').textContent = ativos.length;
+      $('pedKpiConfirmados').textContent = ativos.length;
+      $('pedKpiFaltas').textContent = lembretesAtivos.length;
+
+      $('lembretesBox').innerHTML = lembretesAtivos.length
+        ? lembretesAtivos.map(l => `
+            <div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs">
+              <div>
+                <b class="text-cafeDark">${esc(l.itemNome)}</b> — falta <b class="text-red-700">${q2(l.qtdFaltante)} ${esc(l.unidade)}</b>
+                <span class="text-cafe/70"> (Pedido ${esc(l.codigo)} · ${esc(l.cliente)} · Estoque: ${q2(l.qtdDisponivel)} · ${esc(l.motivo)})</span>
+              </div>
+              <button onclick="resolverLembrete('${l.pedidoId}','${l.id}')" class="px-2.5 py-1 rounded-lg bg-white border border-amber-400 text-cafeDark font-medium">
+                Marcar resolvido
+              </button>
+            </div>
+          `).join('')
+        : '<p class="text-xs text-emerald-700">Tudo certo: nenhum lembrete de falta pendente.</p>';
+
+      $('pedidosList').innerHTML = pedidos.length
+        ? pedidos.map(p => {
+            const faltas = (p.lembretes_falta || []).filter(l => !l.resolvido);
+            return `
+              <article class="bg-white rounded-2xl p-4 border border-rosa/30 space-y-2.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <span class="text-xs font-bold text-dourado">${esc(p.codigo)}</span>
+                    <b class="text-cafe ml-1.5">${esc(p.cliente_nome || 'Cliente')}</b>
+                    ${p.data_entrega ? `<span class="text-xs text-cafe/60 ml-2">Entrega: ${esc(p.data_entrega.split('-').reverse().join('/'))}</span>` : ''}
+                  </div>
+                  <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold ${p.status === 'entregue' ? 'bg-emerald-100 text-emerald-800' : p.status === 'producao' ? 'bg-amber-100 text-amber-800' : 'bg-rosa/30 text-cafeDark'}">${esc(p.status)}</span>
+                </div>
+                <p class="text-xs text-cafe/80">${(p.itens || []).map(i => `${i.qtd || 1}x ${esc(i.nome)}`).join(' · ')}</p>
+                ${p.observacoes ? `<p class="text-[11px] text-cafe/60 italic">Obs: ${esc(p.observacoes)}</p>` : ''}
+                ${faltas.length ? `<div class="p-2.5 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700"><b>Falta estoque:</b> ${faltas.map(f => `${esc(f.itemNome)} (${q2(f.qtdFaltante)} ${esc(f.unidade)})`).join(', ')}</div>` : ''}
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-rosa/20">
+                  <b class="text-sm text-cafe">${R(p.total)}</b>
+                  <div class="flex flex-wrap gap-1.5">
+                    ${p.status !== 'producao' && p.status !== 'entregue' ? `<button onclick="alterarStatusPedido('${p.id}','producao')" class="px-3 py-1.5 rounded-lg bg-amber-600 text-white text-xs font-semibold">Iniciar produção</button>` : ''}
+                    ${p.status !== 'entregue' ? `<button onclick="alterarStatusPedido('${p.id}','entregue')" class="px-3 py-1.5 rounded-lg bg-emerald-700 text-white text-xs font-semibold">Marcar entregue</button>` : ''}
+                  </div>
+                </div>
+              </article>
+            `;
+          }).join('')
+        : '<div class="bg-white rounded-2xl p-6 text-center text-xs text-cafe/60 border border-dashed border-rosa/40">Nenhum pedido confirmado ainda.</div>';
+    }
+
+    // ================= ESTOQUE & COMPRAS =================
     function loadEstoque() {
       try {
         const d = JSON.parse(localStorage.getItem(EST_KEY) || 'null');
@@ -567,7 +759,6 @@
       for (let k = 0; k < c.length - 1; k++) sm += (+c[c.length - 2 - k]) * (k % 2 === 0 ? 3 : 1);
       return (10 - sm % 10) % 10 === +c[c.length - 1];
     }
-
     function temCod(it, c) { return !!c && (it.cod === c || (it.cods || []).includes(c)); }
     function porEan(c) { return c ? E.items.find(i => temCod(i, c)) : null; }
 
@@ -576,9 +767,7 @@
       if (!nome) return showToast('Informe o nome do item.');
       const ex = (cd && porEan(cd)) || E.items.find(x => x.nome.toLowerCase() === nome.toLowerCase());
       if (ex) {
-        const antes = ex.qtd;
-        ex.qtd += q;
-        if (p) ex.preco = p;
+        const antes = ex.qtd; ex.qtd += q; if (p) ex.preco = p;
         if (v && !(antes > 0 && ex.val && ex.val < v)) ex.val = v;
         if (cd && !temCod(ex, cd)) { if (!ex.cod) ex.cod = cd; else (ex.cods = ex.cods || []).push(cd); }
         if (q && p) E.compras.push({ id: uid(), d: hoje(), v: q * p, n: ex.nome, q, u: ex.unid });
@@ -597,9 +786,7 @@
       const it = E.items.find(i => i.id === id);
       const q = N('rq' + id), p = N('rp' + id) || it.preco, v = T('rv' + id);
       if (!q) return showToast('Informe a quantidade comprada.');
-      const antes = it.qtd;
-      it.qtd += q;
-      it.preco = p;
+      const antes = it.qtd; it.qtd += q; it.preco = p;
       if (v && !(antes > 0 && it.val && it.val < v)) it.val = v;
       E.compras.push({ id: uid(), d: hoje(), v: q * p, n: it.nome, q, u: it.unid });
       showToast('Estoque atualizado: ' + fq(it.qtd, it.unid));
@@ -621,7 +808,6 @@
       saveEstoque();
     }
 
-    // OCR Parser (mesma lógica do index (6).html)
     function numBR(s) {
       s = String(s).trim();
       if (s.includes(',')) return parseFloat(s.replace(/\./g, '').replace(',', '.')) || 0;
@@ -769,7 +955,6 @@
         `;
       }).join('') : '<div class="bg-white rounded-2xl p-6 text-center text-xs text-cafe/60 border border-dashed border-rosa/40">Nenhum item cadastrado no estoque ainda.</div>';
 
-      // Lista de Compras
       if (baixo.length) {
         const txt = 'Lista de compras RM Sabores & Festa:\n\n' + baixo.map(i => `- ${i.nome}: ${fq(Math.max(i.min * 2 - i.qtd, i.min || 1), i.unid)}`).join('\n');
         $('listaComprasBox').innerHTML = baixo.map(i => `
@@ -777,16 +962,11 @@
             <span>${esc(i.nome)}</span>
             <b class="text-cafe">${fq(Math.max(i.min * 2 - i.qtd, i.min || 1), i.unid)}</b>
           </div>
-        `).join('') + `
-          <button onclick="navigator.clipboard.writeText(${JSON.stringify(txt)}).then(()=>showToast('Lista copiada!'))" class="mt-3 px-4 py-2 rounded-xl bg-dourado text-white text-xs font-semibold">
-            Copiar lista de compras
-          </button>
-        `;
+        `).join('') + `<button onclick="navigator.clipboard.writeText(${JSON.stringify(txt)}).then(()=>showToast('Lista copiada!'))" class="mt-3 px-4 py-2 rounded-xl bg-dourado text-white text-xs font-semibold">Copiar lista de compras</button>`;
       } else {
         $('listaComprasBox').innerHTML = '<p class="text-xs text-cafe/60">Nada faltando no estoque por enquanto.</p>';
       }
 
-      // Histórico
       const h = E.compras.slice(-8).reverse();
       $('comprasHistBox').innerHTML = h.length ? h.map(c => `
         <div class="flex justify-between py-1 border-b border-rosa/15 last:border-0">
@@ -798,16 +978,17 @@
 
     // ================= BACKUP =================
     function copiarBackup() {
-      const payload = JSON.stringify({ produtos, estoque: E });
-      navigator.clipboard.writeText(payload).then(() => showToast('Backup copiado!'), () => showToast('Erro ao copiar.'));
+      navigator.clipboard.writeText(JSON.stringify({ produtos, pedidos, estoque: E }))
+        .then(() => showToast('Backup copiado!'), () => showToast('Erro ao copiar.'));
     }
 
     function restaurarBackup() {
       try {
         const d = JSON.parse($('bkInput').value.trim());
         if (Array.isArray(d.produtos)) { produtos = d.produtos; localStorage.setItem(LOCAL_KEY, JSON.stringify(produtos)); }
+        if (Array.isArray(d.pedidos)) { pedidos = d.pedidos; localStorage.setItem(PED_KEY, JSON.stringify(pedidos)); }
         if (d.estoque && Array.isArray(d.estoque.items)) { E = d.estoque; localStorage.setItem(EST_KEY, JSON.stringify(E)); }
-        renderVitrine(); renderEstoque();
+        renderVitrine(); renderPedidos(); renderEstoque();
         showToast('Backup restaurado com sucesso!');
       } catch {
         showToast('JSON inválido. Cole o backup completo.');
