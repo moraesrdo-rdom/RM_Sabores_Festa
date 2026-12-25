@@ -1,833 +1,450 @@
 <!DOCTYPE html>
-<html lang="pt-BR" class="scroll-smooth">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RM Sabores & Festa | Sorocaba - SP</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Playfair Display & Inter -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RM Sabores &amp; Festa — Confeitaria Artesanal e Organização de Festas em Sorocaba</title>
+  <meta name="description" content="RM Sabores & Festa em Sorocaba - SP: confeitaria artesanal, bolos, doces, kits festa, decoração e organização completa de eventos. Peça pelo WhatsApp." />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:title" content="RM Sabores &amp; Festa — Sorocaba SP" />
+  <meta property="og:description" content="Divisão RM Sabores (comida e confeitaria) e RM Festa (decoração e eventos)." />
+  <meta property="og:type" content="website" />
 
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        cream: '#FDF8F5',
-                        blush: '#D8A7B1',
-                        'blush-light': '#F4E4E7',
-                        'blush-dark': '#B87C89',
-                        coffee: '#6B4F4B',
-                        'coffee-dark': '#4A3532',
-                        gold: '#C59B6D',
-                        'gold-light': '#E9DAC8',
-                    },
-                    fontFamily: {
-                        serif: ['"Playfair Display"', 'serif'],
-                        sans: ['"Inter"', 'sans-serif'],
-                    }
-                }
-            }
-        }
-    </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./config.js"></script>
 
-    <style>
-        body {
-            background-color: #FDF8F5;
-            color: #4A3532;
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            creme: '#FDF8F5',
+            rosa: '#D8A7B1',
+            rosaDark: '#C48B97',
+            cafe: '#6B4F4B',
+            cafeDark: '#4E3835',
+            dourado: '#C59B6D'
+          },
+          fontFamily: {
+            serif: ['Playfair Display', 'serif'],
+            sans: ['Inter', 'sans-serif']
+          }
         }
-        /* Subtle decorative pattern */
-        .bg-soft-dots {
-            background-image: radial-gradient(#D8A7B1 0.8px, transparent 0.8px);
-            background-size: 24px 24px;
-        }
-        /* Card hover micro-animation */
-        .card-hover {
-            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
-        }
-        .card-hover:hover {
-            transform: translateY(-6px);
-            box-shadow: 0 20px 30px -10px rgba(107, 79, 75, 0.14);
-        }
-        /* Fade in animation */
-        .fade-in {
-            animation: fadeIn 0.45s ease-out forwards;
-        }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        /* Active filter tab */
-        .tab-active {
-            background-color: #6B4F4B;
-            color: #FFFFFF;
-            border-color: #6B4F4B;
-            box-shadow: 0 4px 12px rgba(107, 79, 75, 0.25);
-        }
-    </style>
+      }
+    };
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "RM Sabores & Festa",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Sorocaba",
+      "addressRegion": "SP",
+      "addressCountry": "BR"
+    },
+    "sameAs": ["https://www.instagram.com/rm.saboresefesta"]
+  }
+  </script>
 </head>
-<body class="font-sans antialiased selection:bg-blush/30 selection:text-coffee-dark">
+<body class="bg-creme text-cafeDark font-sans antialiased">
 
-    <!-- HEADER FIXO -->
-    <header class="sticky top-0 z-50 bg-cream/90 backdrop-blur-md border-b border-blush/25 shadow-sm">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-20">
-                <!-- Logo & Monograma -->
-                <a href="#inicio" class="flex items-center gap-3 group">
-                    <div class="w-12 h-12 rounded-full bg-white border-2 border-gold flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
-                        <span class="font-serif font-bold text-xl tracking-tight text-coffee">RM</span>
-                    </div>
-                    <div class="flex flex-col">
-                        <span class="font-serif font-bold text-lg sm:text-xl text-coffee-dark leading-tight">RM Sabores & Festa</span>
-                        <span class="text-[11px] uppercase tracking-widest text-gold font-medium">Sorocaba • SP</span>
-                    </div>
-                </a>
+  <!-- Barra de Aviso -->
+  <div id="topBanner" class="bg-cafe text-creme text-xs py-2 px-4 text-center">
+    <span id="bannerText">Encomendas abertas em Sorocaba - SP!</span>
+    <a href="./admin.html" class="underline ml-2 text-dourado hover:text-white">Painel Admin</a>
+  </div>
 
-                <!-- Desktop Navigation -->
-                <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-coffee">
-                    <a href="#inicio" class="hover:text-gold transition-colors">Início</a>
-                    <a href="#sabores" class="hover:text-gold transition-colors">RM Sabores</a>
-                    <a href="#festa" class="hover:text-gold transition-colors">RM Festa</a>
-                    <a href="#encomendas" class="hover:text-gold transition-colors">Encomendas Programadas</a>
-                    <a href="#depoimentos" class="hover:text-gold transition-colors">Depoimentos</a>
-                    <a href="#contato" class="hover:text-gold transition-colors">Contato</a>
-                </nav>
-
-                <!-- CTA Button & Mobile Menu Trigger -->
-                <div class="flex items-center gap-3">
-                    <button onclick="openQuoteModal('Ambos', '')" class="hidden sm:inline-flex items-center gap-2 bg-coffee hover:bg-coffee-dark text-white text-sm font-medium px-5 py-2.5 rounded-full shadow-md hover:shadow-lg transition-all">
-                        <i data-lucide="message-circle" class="w-4 h-4"></i>
-                        Fazer Pedido
-                    </button>
-                    <button id="mobile-menu-btn" aria-label="Abrir menu" class="lg:hidden p-2 rounded-xl text-coffee hover:bg-blush-light/60 transition-colors">
-                        <i data-lucide="menu" class="w-6 h-6"></i>
-                    </button>
-                </div>
-            </div>
+  <!-- Header Compacto -->
+  <header class="sticky top-0 z-30 bg-creme/95 backdrop-blur border-b border-rosa/30">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+      <a href="#topo" class="flex items-center gap-2.5">
+        <span class="w-9 h-9 rounded-full bg-rosa/25 text-cafe font-serif font-bold flex items-center justify-center">RM</span>
+        <div class="leading-tight">
+          <div class="font-serif font-bold text-cafe text-lg">RM Sabores &amp; Festa</div>
+          <div id="igHandle" class="text-[11px] text-cafe/65">@rm.saboresefesta</div>
         </div>
+      </a>
 
-        <!-- Mobile Menu Dropdown -->
-        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-blush/20 px-4 pt-2 pb-5 space-y-2 shadow-lg">
-            <a href="#inicio" class="block py-2 px-3 rounded-lg text-coffee hover:bg-cream font-medium">Início</a>
-            <a href="#sabores" class="block py-2 px-3 rounded-lg text-coffee hover:bg-cream font-medium">RM Sabores</a>
-            <a href="#festa" class="block py-2 px-3 rounded-lg text-coffee hover:bg-cream font-medium">RM Festa</a>
-            <a href="#encomendas" class="block py-2 px-3 rounded-lg text-coffee hover:bg-cream font-medium">Encomendas Programadas</a>
-            <a href="#depoimentos" class="block py-2 px-3 rounded-lg text-coffee hover:bg-cream font-medium">Depoimentos</a>
-            <a href="#contato" class="block py-2 px-3 rounded-lg text-coffee hover:bg-cream font-medium">Contato</a>
-            <button onclick="openQuoteModal('Ambos', '')" class="w-full mt-2 inline-flex items-center justify-center gap-2 bg-coffee text-white font-medium px-5 py-3 rounded-full shadow">
-                <i data-lucide="message-circle" class="w-4 h-4"></i>
-                Fazer Pedido pelo WhatsApp
-            </button>
-        </div>
-    </header>
+      <nav class="hidden md:flex items-center gap-5 text-sm text-cafe">
+        <a href="#catalogo" class="hover:text-dourado">Catálogo</a>
+        <a href="#como-funciona" class="hover:text-dourado">Como funciona</a>
+        <a href="#faq" class="hover:text-dourado">Dúvidas</a>
+      </nav>
 
-    <!-- HERO SECTION COM DIVISÃO CLARA -->
-    <section id="inicio" class="relative overflow-hidden py-14 sm:py-20 lg:py-24">
-        <!-- Decorative background blobs -->
-        <div class="absolute top-0 right-0 w-96 h-96 bg-blush/20 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3 pointer-events-none"></div>
-        <div class="absolute bottom-0 left-0 w-96 h-96 bg-gold/15 rounded-full blur-3xl translate-y-1/2 -translate-x-1/3 pointer-events-none"></div>
-        <div class="absolute inset-0 bg-soft-dots opacity-35 pointer-events-none"></div>
+      <button onclick="toggleCart(true)" class="relative px-3.5 py-2 rounded-xl bg-cafe text-white text-sm font-semibold hover:bg-cafeDark inline-flex items-center gap-2">
+        <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+        <span>Pedido</span>
+        <span id="cartCount" class="px-1.5 py-0.5 text-[11px] rounded-full bg-dourado text-cafeDark font-bold">0</span>
+      </button>
+    </div>
+  </header>
 
-        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
-                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-blush/40 shadow-sm text-xs sm:text-sm font-medium text-coffee mb-5">
-                    <i data-lucide="sparkles" class="w-4 h-4 text-gold"></i>
-                    Confeitaria Artesanal & Organização de Festas
-                </div>
-                <h1 class="font-serif text-3xl sm:text-5xl lg:text-[3.4rem] font-bold text-coffee-dark leading-tight mb-5">
-                    Criando sabores e festas com carinho em <span class="text-gold italic">Sorocaba - SP</span>
-                </h1>
-                <p class="text-base sm:text-lg text-coffee/85 leading-relaxed">
-                    Para atender você com excelência em cada detalhe, dividimos nosso trabalho em duas áreas especiais. Escolha por onde deseja começar sua experiência artesanal:
-                </p>
-            </div>
+  <!-- Hero Enxuto -->
+  <section id="topo" class="max-w-6xl mx-auto px-4 py-8 md:py-10 grid md:grid-cols-12 gap-6 items-center">
+    <div class="md:col-span-7 space-y-3">
+      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rosa/20 text-cafe text-xs font-semibold">
+        <i data-lucide="sparkles" class="w-3.5 h-3.5 text-dourado"></i> Confeitaria Artesanal &amp; Festas em Sorocaba
+      </span>
+      <h1 class="font-serif text-3xl md:text-5xl font-bold text-cafe leading-tight">
+        Sabores que marcam. Festas que encantam.
+      </h1>
+      <p class="text-sm md:text-base text-cafe/80 max-w-xl">
+        Escolha entre <strong>RM Sabores</strong> (bolos, doces e encomendas) e <strong>RM Festa</strong> (kits, decoração e organização), monte seu pedido e confirme direto no WhatsApp.
+      </p>
+      <div class="flex flex-wrap gap-2.5 pt-1">
+        <button onclick="selectDivision('sabores')" class="px-4 py-2.5 rounded-xl bg-cafe text-white text-sm font-semibold hover:bg-cafeDark">
+          Ver RM Sabores
+        </button>
+        <button onclick="selectDivision('festa')" class="px-4 py-2.5 rounded-xl border border-cafe text-cafe text-sm font-semibold hover:bg-rosa/15">
+          Ver RM Festa
+        </button>
+      </div>
+    </div>
+    <div class="md:col-span-5 grid grid-cols-2 gap-3">
+      <div class="bg-white rounded-2xl p-4 border border-rosa/30">
+        <div class="text-xs font-bold text-dourado uppercase">RM Sabores</div>
+        <div class="font-serif text-lg font-bold text-cafe mt-1">Comida &amp; Confeitaria</div>
+        <p class="text-xs text-cafe/70 mt-1">Bolos caseiros, brigadeiros, sobremesas e kits sabor.</p>
+      </div>
+      <div class="bg-white rounded-2xl p-4 border border-rosa/30">
+        <div class="text-xs font-bold text-rosaDark uppercase">RM Festa</div>
+        <div class="font-serif text-lg font-bold text-cafe mt-1">Decoração &amp; Eventos</div>
+        <p class="text-xs text-cafe/70 mt-1">Montagem temática, lembrancinhas e organização completa.</p>
+      </div>
+    </div>
+  </section>
 
-            <!-- Dois grandes cards de divisão -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-10 max-w-5xl mx-auto">
-                <!-- Card 1: RM Sabores -->
-                <a href="#sabores" class="group card-hover bg-white rounded-3xl p-7 sm:p-9 border border-blush/35 shadow-sm flex flex-col justify-between relative overflow-hidden">
-                    <div class="absolute top-0 right-0 w-36 h-36 bg-blush-light/60 rounded-bl-full -z-0 transition-transform group-hover:scale-110"></div>
-                    <div class="relative z-10">
-                        <div class="w-16 h-16 rounded-2xl bg-blush-light flex items-center justify-center text-coffee-dark mb-6 shadow-inner">
-                            <i data-lucide="cake-slice" class="w-8 h-8 text-blush-dark"></i>
-                        </div>
-                        <span class="text-xs font-semibold uppercase tracking-widest text-blush-dark">Divisão 01</span>
-                        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-coffee-dark mt-1 mb-3">RM Sabores</h2>
-                        <p class="text-coffee/80 text-sm sm:text-base leading-relaxed mb-6">
-                            Bolos artesanais, sobremesas na travessa, doces finos, lembrancinhas comestíveis e salgados fresquinhos feitos sob encomenda.
-                        </p>
-                    </div>
-                    <div class="relative z-10 flex items-center justify-between pt-4 border-t border-cream">
-                        <span class="text-sm font-semibold text-coffee group-hover:text-blush-dark transition-colors">Explorar cardápio</span>
-                        <div class="w-10 h-10 rounded-full bg-cream group-hover:bg-blush-dark group-hover:text-white flex items-center justify-center transition-colors">
-                            <i data-lucide="arrow-down-right" class="w-5 h-5"></i>
-                        </div>
-                    </div>
-                </a>
-
-                <!-- Card 2: RM Festa -->
-                <a href="#festa" class="group card-hover bg-white rounded-3xl p-7 sm:p-9 border border-gold/35 shadow-sm flex flex-col justify-between relative overflow-hidden">
-                    <div class="absolute top-0 right-0 w-36 h-36 bg-gold-light/50 rounded-bl-full -z-0 transition-transform group-hover:scale-110"></div>
-                    <div class="relative z-10">
-                        <div class="w-16 h-16 rounded-2xl bg-gold-light/70 flex items-center justify-center text-coffee-dark mb-6 shadow-inner">
-                            <i data-lucide="party-popper" class="w-8 h-8 text-gold"></i>
-                        </div>
-                        <span class="text-xs font-semibold uppercase tracking-widest text-gold">Divisão 02</span>
-                        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-coffee-dark mt-1 mb-3">RM Festa</h2>
-                        <p class="text-coffee/80 text-sm sm:text-base leading-relaxed mb-6">
-                            Decoração de festas completas, temas personalizados, painéis com balões, mesa posta e artesanato feito à mão em Sorocaba.
-                        </p>
-                    </div>
-                    <div class="relative z-10 flex items-center justify-between pt-4 border-t border-cream">
-                        <span class="text-sm font-semibold text-coffee group-hover:text-gold transition-colors">Ver decorações & artesanato</span>
-                        <div class="w-10 h-10 rounded-full bg-cream group-hover:bg-gold group-hover:text-white flex items-center justify-center transition-colors">
-                            <i data-lucide="arrow-down-right" class="w-5 h-5"></i>
-                        </div>
-                    </div>
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- SEÇÃO RM SABORES -->
-    <section id="sabores" class="py-16 sm:py-24 bg-white/70 border-y border-blush/20">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <!-- Section Header -->
-            <div class="text-center max-w-2xl mx-auto mb-10">
-                <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest text-blush-dark mb-2">
-                    <i data-lucide="utensils" class="w-3.5 h-3.5"></i> Comida & Confeitaria Artesanal
-                </span>
-                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-coffee-dark mb-4">RM Sabores</h2>
-                <p class="text-coffee/80 text-sm sm:text-base">
-                    Receitas preparadas com ingredientes selecionados e muito carinho para adoçar seus momentos em Sorocaba.
-                </p>
-            </div>
-
-            <!-- Filter Tabs -->
-            <div class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-10" id="sabores-filters">
-                <button data-filter="todos" class="tab-active px-5 py-2.5 rounded-full text-sm font-medium border border-blush/40 transition-all">Todos</button>
-                <button data-filter="bolos" class="bg-white text-coffee hover:bg-blush-light/60 px-5 py-2.5 rounded-full text-sm font-medium border border-blush/40 transition-all">Bolos</button>
-                <button data-filter="sobremesas" class="bg-white text-coffee hover:bg-blush-light/60 px-5 py-2.5 rounded-full text-sm font-medium border border-blush/40 transition-all">Sobremesas</button>
-                <button data-filter="doces-salgados" class="bg-white text-coffee hover:bg-blush-light/60 px-5 py-2.5 rounded-full text-sm font-medium border border-blush/40 transition-all">Doces & Salgados</button>
-            </div>
-
-            <!-- Products Grid -->
-            <div id="sabores-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-                <!-- Cards rendered via JavaScript -->
-            </div>
-        </div>
-    </section>
-
-    <!-- SEÇÃO RM FESTA -->
-    <section id="festa" class="py-16 sm:py-24 bg-cream relative">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <!-- Section Header -->
-            <div class="text-center max-w-2xl mx-auto mb-10">
-                <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest text-gold mb-2">
-                    <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Organização de Festas & Artesanato
-                </span>
-                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-coffee-dark mb-4">RM Festa</h2>
-                <p class="text-coffee/80 text-sm sm:text-base">
-                    Cuidamos de cada detalhe para tornar sua comemoração inesquecível e deixar sua casa ainda mais acolhedora.
-                </p>
-            </div>
-
-            <!-- Filter Tabs -->
-            <div class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-10" id="festa-filters">
-                <button data-filter="todos" class="tab-active px-5 py-2.5 rounded-full text-sm font-medium border border-gold/40 transition-all">Todos</button>
-                <button data-filter="decoracao" class="bg-white text-coffee hover:bg-gold-light/60 px-5 py-2.5 rounded-full text-sm font-medium border border-gold/40 transition-all">Decoração de Festas</button>
-                <button data-filter="artesanato" class="bg-white text-coffee hover:bg-gold-light/60 px-5 py-2.5 rounded-full text-sm font-medium border border-gold/40 transition-all">Artesanato & Mesa Posta</button>
-            </div>
-
-            <!-- Party & Crafts Grid -->
-            <div id="festa-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-                <!-- Cards rendered via JavaScript -->
-            </div>
-        </div>
-    </section>
-
-    <!-- ENCOMENDAS PROGRAMADAS & SOBRE A RM -->
-    <section id="encomendas" class="py-16 sm:py-24 bg-white border-y border-blush/20">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-                <!-- Left: Sobre a RM -->
-                <div class="lg:col-span-5">
-                    <span class="text-xs font-semibold uppercase tracking-widest text-gold">Sobre a RM</span>
-                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-coffee-dark mt-2 mb-5">
-                        Feito com carinho em cada detalhe
-                    </h2>
-                    <p class="text-coffee/85 leading-relaxed mb-4">
-                        Na <strong>RM Sabores & Festa</strong>, acreditamos que celebrar é criar memórias afetivas. Localizados em <strong>Sorocaba - SP</strong>, unimos o sabor irresistível da confeitaria e cozinha artesanal com o encanto das decorações personalizadas e do artesanato feito à mão.
-                    </p>
-                    <p class="text-coffee/85 leading-relaxed mb-6">
-                        Cada bolo, doce, guirlanda ou mesa de festa é pensado exclusivamente para você e sua família.
-                    </p>
-                    <div class="flex flex-wrap gap-3">
-                        <div class="inline-flex items-center gap-2 bg-cream px-4 py-2.5 rounded-2xl border border-blush/30 text-sm font-medium text-coffee-dark">
-                            <i data-lucide="map-pin" class="w-4 h-4 text-blush-dark"></i>
-                            Sorocaba - SP
-                        </div>
-                        <div class="inline-flex items-center gap-2 bg-cream px-4 py-2.5 rounded-2xl border border-gold/30 text-sm font-medium text-coffee-dark">
-                            <i data-lucide="heart" class="w-4 h-4 text-gold"></i>
-                            Processo 100% Artesanal
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Right: Encomendas Programadas Steps -->
-                <div class="lg:col-span-7">
-                    <div class="bg-cream rounded-3xl p-7 sm:p-10 border border-blush/30 shadow-sm">
-                        <h3 class="font-serif text-2xl sm:text-3xl font-bold text-coffee-dark mb-2">Encomendas Programadas</h3>
-                        <p class="text-sm sm:text-base text-coffee/80 mb-8">
-                            Garanta frescor e exclusividade no seu pedido seguindo 3 passos simples:
-                        </p>
-
-                        <div class="space-y-6">
-                            <!-- Step 1 -->
-                            <div class="flex items-start gap-4">
-                                <div class="flex-shrink-0 w-11 h-11 rounded-2xl bg-white border border-blush/40 shadow-sm flex items-center justify-center font-serif font-bold text-lg text-blush-dark">
-                                    1
-                                </div>
-                                <div>
-                                    <h4 class="font-semibold text-coffee-dark text-base sm:text-lg">Escolha o sabor ou tema</h4>
-                                    <p class="text-sm text-coffee/80 mt-1">Navegue pelas opções da <strong>RM Sabores</strong> (bolos, doces, salgados) ou da <strong>RM Festa</strong> (decorações e artesanato).</p>
-                                </div>
-                            </div>
-
-                            <!-- Step 2 -->
-                            <div class="flex items-start gap-4">
-                                <div class="flex-shrink-0 w-11 h-11 rounded-2xl bg-white border border-gold/40 shadow-sm flex items-center justify-center font-serif font-bold text-lg text-gold">
-                                    2
-                                </div>
-                                <div>
-                                    <h4 class="font-semibold text-coffee-dark text-base sm:text-lg">Agende a data com antecedência</h4>
-                                    <p class="text-sm text-coffee/80 mt-1">Envie seu pedido pelo WhatsApp informando a data do evento ou entrega para reservarmos nossa agenda para você.</p>
-                                </div>
-                            </div>
-
-                            <!-- Step 3 -->
-                            <div class="flex items-start gap-4">
-                                <div class="flex-shrink-0 w-11 h-11 rounded-2xl bg-white border border-coffee/30 shadow-sm flex items-center justify-center font-serif font-bold text-lg text-coffee">
-                                    3
-                                </div>
-                                <div>
-                                    <h4 class="font-semibold text-coffee-dark text-base sm:text-lg">Receba ou retire em Sorocaba - SP</h4>
-                                    <p class="text-sm text-coffee/80 mt-1">No dia combinado, tudo estará pronto, fresquinho e impecável para a sua comemoração ou para presentear quem você ama.</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- DEPOIMENTOS (FEEDBACK) -->
-    <section id="depoimentos" class="py-16 sm:py-24 bg-cream">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-2xl mx-auto mb-12">
-                <span class="text-xs font-semibold uppercase tracking-widest text-blush-dark">Feedback</span>
-                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-coffee-dark mt-1 mb-3">O que dizem nossos clientes</h2>
-                <p class="text-coffee/80 text-sm sm:text-base">O carinho de quem já celebrou momentos especiais com a RM.</p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
-                <!-- Review 1 -->
-                <div class="bg-white rounded-3xl p-7 border border-blush/25 shadow-sm card-hover">
-                    <div class="flex gap-1 text-gold mb-4">
-                        <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
-                        <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
-                        <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
-                        <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
-                        <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
-                    </div>
-                    <p class="text-coffee/85 text-sm sm:text-base italic leading-relaxed mb-6">
-                        "O bolo Três Leites com morango foi o maior sucesso no aniversário! Massa molhadinha, sabor maravilhoso e uma apresentação impecável."
-                    </p>
-                    <div class="flex items-center gap-3 pt-4 border-t border-cream">
-                        <div class="w-10 h-10 rounded-full bg-blush-light flex items-center justify-center font-serif font-bold text-coffee-dark">A</div>
-                        <div>
-                            <p class="font-semibold text-sm text-coffee-dark">Aline M.</p>
-                            <p class="text-xs text-coffee/65">RM Sabores • Sorocaba</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Review 2 -->
-                <div class="bg-white rounded-3xl p-7 border border-gold/25 shadow-sm card-hover">
-                    <div class="flex gap-1 text-gold mb-4">
-                        <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
-                        <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
-                        <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
-                        <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
-                        <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
-                    </div>
-                    <p class="text-coffee/85 text-sm sm:text-base italic leading-relaxed mb-6">
-                        "A decoração da festa ficou simplesmente perfeita! Cuidaram de cada detalhe, dos balões aos cilindros. Só gratidão pelo carinho com nossa família."
-                    </p>
-                    <div class="flex items-center gap-3 pt-4 border-t border-cream">
-                        <div class="w-10 h-10 rounded-full bg-gold-light flex items-center justify-center font-serif font-bold text-coffee-dark">F</div>
-                        <div>
-                            <p class="font-semibold text-sm text-coffee-dark">Fernanda S.</p>
-                            <p class="text-xs text-coffee/65">RM Festa • Sorocaba</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Review 3 -->
-                <div class="bg-white rounded-3xl p-7 border border-blush/25 shadow-sm card-hover">
-                    <div class="flex gap-1 text-gold mb-4">
-                        <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
-                        <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
-                        <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
-                        <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
-                        <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
-                    </div>
-                    <p class="text-coffee/85 text-sm sm:text-base italic leading-relaxed mb-6">
-                        "Encomendei lembrancinhas e uma guirlanda artesanal. Dá pra sentir o capricho em cada ponto e em cada embalagem. Super recomendo!"
-                    </p>
-                    <div class="flex items-center gap-3 pt-4 border-t border-cream">
-                        <div class="w-10 h-10 rounded-full bg-blush-light flex items-center justify-center font-serif font-bold text-coffee-dark">R</div>
-                        <div>
-                            <p class="font-semibold text-sm text-coffee-dark">Raquel C.</p>
-                            <p class="text-xs text-coffee/65">Artesanato & Doces</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- SEÇÃO DE CONTATO & ORÇAMENTO INTERATIVO -->
-    <section id="contato" class="py-16 sm:py-24 bg-white border-t border-blush/20">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-10">
-                <span class="text-xs font-semibold uppercase tracking-widest text-gold">Contato & Orçamento</span>
-                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-coffee-dark mt-1 mb-3">Vamos planejar seu pedido?</h2>
-                <p class="text-coffee/80 text-sm sm:text-base">
-                    Preencha os detalhes abaixo e enviaremos uma mensagem pronta direto para o nosso WhatsApp.
-                </p>
-            </div>
-
-            <form id="inline-quote-form" class="bg-cream rounded-3xl p-6 sm:p-10 border border-blush/35 shadow-sm space-y-6">
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                    <div>
-                        <label class="block text-sm font-medium text-coffee-dark mb-1.5">Seu nome</label>
-                        <input type="text" id="inline-name" required placeholder="Ex: Maria Silva" class="w-full px-4 py-3 rounded-xl bg-white border border-blush/40 focus:outline-none focus:ring-2 focus:ring-gold/50 text-sm">
-                    </div>
-                    <div>
-                        <label class="block text-sm font-medium text-coffee-dark mb-1.5">Área desejada</label>
-                        <select id="inline-division" class="w-full px-4 py-3 rounded-xl bg-white border border-blush/40 focus:outline-none focus:ring-2 focus:ring-gold/50 text-sm">
-                            <option value="RM Sabores">RM Sabores (Comida & Confeitaria)</option>
-                            <option value="RM Festa">RM Festa (Decoração & Artesanato)</option>
-                            <option value="Ambos (Sabores + Festa)">Ambos (RM Sabores + RM Festa)</option>
-                        </select>
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                    <div>
-                        <label class="block text-sm font-medium text-coffee-dark mb-1.5">Produto ou Tema desejado</label>
-                        <input type="text" id="inline-item" required placeholder="Ex: Bolo Três Leites / Festa Hot Wheels" class="w-full px-4 py-3 rounded-xl bg-white border border-blush/40 focus:outline-none focus:ring-2 focus:ring-gold/50 text-sm">
-                    </div>
-                    <div>
-                        <label class="block text-sm font-medium text-coffee-dark mb-1.5">Data do evento ou entrega</label>
-                        <input type="date" id="inline-date" class="w-full px-4 py-3 rounded-xl bg-white border border-blush/40 focus:outline-none focus:ring-2 focus:ring-gold/50 text-sm">
-                    </div>
-                </div>
-
-                <div>
-                    <label class="block text-sm font-medium text-coffee-dark mb-1.5">Observações (quantidade, sabores, cores, etc.)</label>
-                    <textarea id="inline-notes" rows="3" placeholder="Conte um pouquinho sobre o que você imagina..." class="w-full px-4 py-3 rounded-xl bg-white border border-blush/40 focus:outline-none focus:ring-2 focus:ring-gold/50 text-sm"></textarea>
-                </div>
-
-                <button type="submit" class="w-full inline-flex items-center justify-center gap-2 bg-coffee hover:bg-coffee-dark text-white font-semibold py-4 px-6 rounded-full shadow-md hover:shadow-lg transition-all text-sm sm:text-base">
-                    <i data-lucide="send" class="w-5 h-5"></i>
-                    Gerar Orçamento no WhatsApp
-                </button>
-            </form>
-        </div>
-    </section>
-
-    <!-- FOOTER -->
-    <footer class="bg-coffee-dark text-cream/90 py-12">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col md:flex-row items-center justify-between gap-6 pb-8 border-b border-cream/15">
-                <div class="flex items-center gap-3">
-                    <div class="w-11 h-11 rounded-full bg-cream flex items-center justify-center">
-                        <span class="font-serif font-bold text-lg text-coffee-dark">RM</span>
-                    </div>
-                    <div>
-                        <p class="font-serif font-bold text-lg text-white">RM Sabores & Festa</p>
-                        <p class="text-xs text-gold-light">Criando sabores e festas com carinho • Sorocaba - SP</p>
-                    </div>
-                </div>
-
-                <a href="https://instagram.com/rm.saboresfesta" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-cream/10 hover:bg-blush/30 px-5 py-2.5 rounded-full text-sm font-medium transition-colors">
-                    <i data-lucide="instagram" class="w-4 h-4 text-blush"></i>
-                    @rm.saboresfesta
-                </a>
-            </div>
-            <div class="pt-6 text-center text-xs text-cream/60">
-                © 2026 RM Sabores & Festa • Sorocaba - SP. Todos os direitos reservados.
-            </div>
-        </div>
-    </footer>
-
-    <!-- MODAL DE ORÇAMENTO RÁPIDO -->
-    <div id="quote-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-coffee-dark/60 backdrop-blur-sm p-4">
-        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-blush/30 relative fade-in">
-            <button onclick="closeQuoteModal()" aria-label="Fechar modal" class="absolute top-5 right-5 p-2 rounded-full text-coffee hover:bg-cream transition-colors">
-                <i data-lucide="x" class="w-5 h-5"></i>
-            </button>
-
-            <div class="mb-5">
-                <span class="text-xs font-semibold uppercase tracking-widest text-gold">Encomenda / Orçamento</span>
-                <h3 class="font-serif text-2xl font-bold text-coffee-dark mt-1">Solicitar pelo WhatsApp</h3>
-            </div>
-
-            <form id="modal-quote-form" class="space-y-4">
-                <div>
-                    <label class="block text-xs font-semibold uppercase tracking-wide text-coffee mb-1">Divisão</label>
-                    <input type="text" id="modal-division" readonly class="w-full px-4 py-2.5 rounded-xl bg-cream border border-blush/30 text-sm font-medium text-coffee-dark">
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold uppercase tracking-wide text-coffee mb-1">Item / Tema selecionado</label>
-                    <input type="text" id="modal-item" placeholder="Ex: Bolo Três Leites" required class="w-full px-4 py-2.5 rounded-xl bg-white border border-blush/40 text-sm focus:outline-none focus:ring-2 focus:ring-gold/50">
-                </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs font-semibold uppercase tracking-wide text-coffee mb-1">Seu nome</label>
-                        <input type="text" id="modal-name" required placeholder="Seu nome" class="w-full px-4 py-2.5 rounded-xl bg-white border border-blush/40 text-sm focus:outline-none focus:ring-2 focus:ring-gold/50">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold uppercase tracking-wide text-coffee mb-1">Data</label>
-                        <input type="date" id="modal-date" class="w-full px-4 py-2.5 rounded-xl bg-white border border-blush/40 text-sm focus:outline-none focus:ring-2 focus:ring-gold/50">
-                    </div>
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold uppercase tracking-wide text-coffee mb-1">Observações</label>
-                    <textarea id="modal-notes" rows="2" placeholder="Tamanho, sabor, tema ou detalhes..." class="w-full px-4 py-2.5 rounded-xl bg-white border border-blush/40 text-sm focus:outline-none focus:ring-2 focus:ring-gold/50"></textarea>
-                </div>
-                <button type="submit" class="w-full inline-flex items-center justify-center gap-2 bg-coffee hover:bg-coffee-dark text-white font-semibold py-3.5 rounded-full shadow-md transition-all text-sm">
-                    <i data-lucide="message-circle" class="w-4 h-4"></i>
-                    Enviar Pedido no WhatsApp
-                </button>
-            </form>
-        </div>
+  <!-- Catálogo Unificado em Abas -->
+  <section id="catalogo" class="max-w-6xl mx-auto px-4 py-6">
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+      <div class="inline-flex bg-white p-1 rounded-2xl border border-rosa/40">
+        <button id="tabSabores" onclick="selectDivision('sabores')" class="px-4 py-2 rounded-xl text-sm font-semibold bg-cafe text-white">
+          RM Sabores
+        </button>
+        <button id="tabFesta" onclick="selectDivision('festa')" class="px-4 py-2 rounded-xl text-sm font-semibold text-cafe hover:bg-rosa/15">
+          RM Festa
+        </button>
+      </div>
+      <input id="catalogSearch" type="search" oninput="renderCatalog()" placeholder="Buscar item..." class="px-3.5 py-2 rounded-xl bg-white border border-rosa/40 text-sm w-full sm:w-64" />
     </div>
 
-    <script>
-        // Dados do portfólio RM Sabores
-        const saboresData = [
-            {
-                id: 1,
-                title: "Bolo Três Leites com Morango",
-                category: "bolos",
-                catLabel: "Bolos",
-                desc: "Massa fofinha e super molhadinha com calda três leites, cobertura leve e morangos frescos.",
-                gradient: "from-rose-100 via-pink-50 to-cream",
-                icon: "cake"
-            },
-            {
-                id: 2,
-                title: "Bolo Cesta de Flores",
-                category: "bolos",
-                catLabel: "Bolos",
-                desc: "Decoração artesanal em bico de confeitar formato cesta com delicadas rosas em tons suaves.",
-                gradient: "from-amber-100 via-rose-50 to-blush-light",
-                icon: "flower-2"
-            },
-            {
-                id: 3,
-                title: "Bolos de Aniversário Personalizados",
-                category: "bolos",
-                catLabel: "Bolos",
-                desc: "Feitos sob medida com o tema da sua festa e topo personalizado (ex: aniversários e comemorações).",
-                gradient: "from-sky-100 via-white to-blush-light/60",
-                icon: "sparkles"
-            },
-            {
-                id: 4,
-                title: "Pudim de Leite Condensado",
-                category: "sobremesas",
-                catLabel: "Sobremesas",
-                desc: "Clássico pudim cremoso e liso com calda dourada de caramelo artesanal.",
-                gradient: "from-amber-200/70 via-orange-50 to-cream",
-                icon: "cookie"
-            },
-            {
-                id: 5,
-                title: "Travessa de Morango com Ninho e Chocolate",
-                category: "sobremesas",
-                catLabel: "Sobremesas",
-                desc: "Camadas generosas de creme de Leite Ninho, chocolate cremoso e morangos selecionados.",
-                gradient: "from-rose-200/60 via-amber-50 to-cream",
-                icon: "ice-cream-bowl"
-            },
-            {
-                id: 6,
-                title: "Tortinha Mousse de Limão",
-                category: "sobremesas",
-                catLabel: "Sobremesas",
-                desc: "Base crocante com mousse aerada de limão e raspas frescas para equilibrar a doçura.",
-                gradient: "from-emerald-100/70 via-lime-50 to-cream",
-                icon: "citrus"
-            },
-            {
-                id: 7,
-                title: "Bolo Piscina com Cobertura",
-                category: "sobremesas",
-                catLabel: "Sobremesas",
-                desc: "Bolo caseiro com cavidade repleta de cobertura cremosa de chocolate ou brigadeiro.",
-                gradient: "from-stone-200/80 via-amber-100/50 to-cream",
-                icon: "coffee"
-            },
-            {
-                id: 8,
-                title: "Doces Lembrancinhas & Brigadeiros",
-                category: "doces-salgados",
-                catLabel: "Doces & Salgados",
-                desc: "Brigadeiros gourmet, beijinhos e caixinhas especiais para presentear em datas comemorativas.",
-                gradient: "from-blush-light via-amber-50 to-white",
-                icon: "gift"
-            },
-            {
-                id: 9,
-                title: "Donuts Decorados",
-                category: "doces-salgados",
-                catLabel: "Doces & Salgados",
-                desc: "Donuts macios com coberturas coloridas, chocolate e confeitos divertidos para festas.",
-                gradient: "from-pink-100 via-yellow-50 to-cream",
-                icon: "donut"
-            },
-            {
-                id: 10,
-                title: "Cueca Virada & Salgados de Festa",
-                category: "doces-salgados",
-                catLabel: "Doces & Salgados",
-                desc: "Cueca virada sequinha e coxinhas artesanais fritas ou por encomenda para sua celebração.",
-                gradient: "from-orange-100 via-amber-50 to-cream",
-                icon: "flame"
-            }
-        ];
+    <div id="categoryPills" class="flex flex-wrap gap-2 mb-5"></div>
+    <div id="catalogGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+  </section>
 
-        // Dados do portfólio RM Festa
-        const festaData = [
-            {
-                id: 101,
-                title: "Festa Tema Hot Wheels",
-                category: "decoracao",
-                catLabel: "Decoração de Festas",
-                desc: "Decoração completa com painel temático, cilindros, arco de balões vibrante e mesa de doces.",
-                gradient: "from-sky-100 via-orange-50 to-amber-100/60",
-                icon: "car"
-            },
-            {
-                id: 102,
-                title: "Festa Tema Patrulha Canina",
-                category: "decoracao",
-                catLabel: "Decoração de Festas",
-                desc: "Painel completo, arco de balões desconstruído e suporte para bolo e lembrancinhas.",
-                gradient: "from-blue-100 via-red-50 to-yellow-50",
-                icon: "party-popper"
-            },
-            {
-                id: 103,
-                title: "Chá de Bebê - Tema Príncipe Urso",
-                category: "decoracao",
-                catLabel: "Decoração de Festas",
-                desc: "Decoração elegante em tons de azul e branco com balões e ursinhos delicados.",
-                gradient: "from-blue-100/80 via-slate-50 to-white",
-                icon: "crown"
-            },
-            {
-                id: 104,
-                title: "Chá de Bebê / Mesversário - Safari Baby",
-                category: "decoracao",
-                catLabel: "Decoração de Festas",
-                desc: "Um tema clássico e acolhedor com bichinhos fofos e paleta neutra sofisticada.",
-                gradient: "from-amber-100/70 via-emerald-50 to-cream",
-                icon: "trees"
-            },
-            {
-                id: 105,
-                title: "Guirlandas Artesanais",
-                category: "artesanato",
-                catLabel: "Artesanato & Mesa Posta",
-                desc: "Peças exclusivas feitas totalmente à mão em Sorocaba para encantar a porta da sua casa.",
-                gradient: "from-rose-100 via-emerald-50 to-amber-50",
-                icon: "sparkles"
-            },
-            {
-                id: 106,
-                title: "Toalhas de Mesa & Panos Decorativos",
-                category: "artesanato",
-                catLabel: "Artesanato & Mesa Posta",
-                desc: "Detalhes artesanais e estampas delicadas para deixar sua mesa posta e cozinha mais bonitas.",
-                gradient: "from-blush-light via-cream to-gold-light/50",
-                icon: "home"
-            }
-        ];
+  <!-- Como Funciona (Compacto) -->
+  <section id="como-funciona" class="max-w-6xl mx-auto px-4 py-8">
+    <div class="bg-white rounded-2xl border border-rosa/30 p-6 grid md:grid-cols-3 gap-5">
+      <div>
+        <span class="text-xs font-bold text-dourado">01. ESCOLHA</span>
+        <h2 class="font-serif text-lg font-bold text-cafe mt-0.5">Monte seu pedido</h2>
+        <p class="text-xs text-cafe/75 mt-1">Adicione itens de Sabores, Festa ou ambos no mesmo carrinho.</p>
+      </div>
+      <div>
+        <span class="text-xs font-bold text-dourado">02. CONFIRME</span>
+        <h2 class="font-serif text-lg font-bold text-cafe mt-0.5">Registro automático</h2>
+        <p class="text-xs text-cafe/75 mt-1">Ao confirmar, o pedido entra no painel admin e checa o estoque.</p>
+      </div>
+      <div>
+        <span class="text-xs font-bold text-dourado">03. WHATSAPP</span>
+        <h2 class="font-serif text-lg font-bold text-cafe mt-0.5">Atendimento direto</h2>
+        <p class="text-xs text-cafe/75 mt-1">Envie o resumo pronto para combinar entrega ou montagem.</p>
+      </div>
+    </div>
+  </section>
 
-        // Função para renderizar cards de RM Sabores
-        function renderSabores(filter = 'todos') {
-            const grid = document.getElementById('sabores-grid');
-            const filtered = filter === 'todos' ? saboresData : saboresData.filter(item => item.category === filter);
+  <!-- FAQ SEO -->
+  <section id="faq" class="max-w-6xl mx-auto px-4 pb-12 space-y-2">
+    <h2 class="font-serif text-2xl font-bold text-cafe mb-3">Perguntas frequentes</h2>
+    <details class="bg-white rounded-xl border border-rosa/30 p-4">
+      <summary class="font-semibold text-sm text-cafe cursor-pointer">Vocês atendem em quais regiões de Sorocaba?</summary>
+      <p class="text-xs text-cafe/75 mt-2">Atendemos Sorocaba e região mediante agendamento e taxa de deslocamento conforme o bairro.</p>
+    </details>
+    <details class="bg-white rounded-xl border border-rosa/30 p-4">
+      <summary class="font-semibold text-sm text-cafe cursor-pointer">Posso combinar encomenda de doces com decoração de festa?</summary>
+      <p class="text-xs text-cafe/75 mt-2">Sim! Você pode adicionar itens de RM Sabores e RM Festa no mesmo pedido.</p>
+    </details>
+  </section>
 
-            grid.innerHTML = filtered.map(item => `
-                <article class="bg-white rounded-3xl overflow-hidden border border-blush/25 shadow-sm card-hover flex flex-col fade-in">
-                    <div class="h-44 bg-gradient-to-br ${item.gradient} relative flex items-center justify-center p-6">
-                        <span class="absolute top-3.5 left-3.5 text-[11px] font-semibold uppercase tracking-wider bg-white/90 text-coffee px-3 py-1 rounded-full shadow-sm">
-                            ${item.catLabel}
-                        </span>
-                        <div class="w-16 h-16 rounded-2xl bg-white/85 shadow-sm flex items-center justify-center text-blush-dark">
-                            <i data-lucide="${item.icon}" class="w-8 h-8"></i>
-                        </div>
-                    </div>
-                    <div class="p-6 flex flex-col flex-1 justify-between">
-                        <div>
-                            <h3 class="font-serif text-xl font-bold text-coffee-dark mb-2 leading-snug">${item.title}</h3>
-                            <p class="text-sm text-coffee/80 leading-relaxed mb-5">${item.desc}</p>
-                        </div>
-                        <button onclick="openQuoteModal('RM Sabores', '${item.title.replace(/'/g, "\\'")}')" class="w-full inline-flex items-center justify-center gap-2 bg-cream hover:bg-blush-dark hover:text-white text-coffee-dark font-semibold text-sm py-3 px-4 rounded-2xl border border-blush/40 transition-all">
-                            <i data-lucide="shopping-bag" class="w-4 h-4"></i>
-                            Encomendar
-                        </button>
-                    </div>
-                </article>
-            `).join('');
+  <!-- Footer -->
+  <footer class="border-t border-rosa/30 bg-white py-6 px-4 text-center text-xs text-cafe/70">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <span>RM Sabores &amp; Festa — Sorocaba, SP</span>
+      <div class="flex items-center gap-4">
+        <a id="igLink" href="https://www.instagram.com/rm.saboresefesta" target="_blank" rel="noopener" class="underline hover:text-cafe">Instagram</a>
+        <a href="./admin.html" class="underline hover:text-cafe">Admin</a>
+      </div>
+    </div>
+  </footer>
 
-            lucide.createIcons();
+  <!-- Drawer / Modal de Pedido -->
+  <div id="cartDrawer" class="fixed inset-0 z-50 hidden bg-black/45 flex justify-end">
+    <div class="bg-creme w-full max-w-md h-full p-5 flex flex-col justify-between overflow-y-auto">
+      <div>
+        <div class="flex items-center justify-between pb-3 border-b border-rosa/30">
+          <h2 class="font-serif text-xl font-bold text-cafe">Confirmar Pedido</h2>
+          <button onclick="toggleCart(false)" class="p-1.5 rounded-lg hover:bg-rosa/20"><i data-lucide="x" class="w-5 h-5"></i></button>
+        </div>
+
+        <div id="cartItems" class="space-y-2.5 my-4"></div>
+
+        <div class="space-y-2.5 text-sm">
+          <input id="cliNome" type="text" placeholder="Seu nome" class="w-full px-3 py-2 rounded-xl bg-white border border-rosa/40" />
+          <input id="cliFone" type="tel" placeholder="Seu WhatsApp (opcional)" class="w-full px-3 py-2 rounded-xl bg-white border border-rosa/40" />
+          <label class="block text-xs text-cafe/70">Data desejada para entrega/evento</label>
+          <input id="cliData" type="date" class="w-full px-3 py-2 rounded-xl bg-white border border-rosa/40" />
+          <textarea id="cliObs" rows="2" placeholder="Observações, tema, sabor ou endereço..." class="w-full px-3 py-2 rounded-xl bg-white border border-rosa/40"></textarea>
+        </div>
+      </div>
+
+      <div class="pt-4 border-t border-rosa/30 space-y-2">
+        <div class="flex justify-between font-bold text-cafe">
+          <span>Estimativa</span>
+          <span id="cartTotal">R$ 0,00</span>
+        </div>
+        <button id="confirmOrderBtn" onclick="confirmarPedidoSite()" class="w-full py-3 rounded-xl bg-cafe text-white font-semibold hover:bg-cafeDark">
+          Confirmar pedido e abrir WhatsApp
+        </button>
+        <p id="orderFeedback" class="text-xs text-emerald-700 hidden"></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const cfg = window.RM_CONFIG || {};
+    const PROD_KEY = 'rm_sabores_festa_produtos_v1';
+    const PED_KEY = 'rm_sabores_festa_pedidos_v1';
+    const EST_KEY = 'rm_sabores_festa_estoque_v1';
+    const hasSupabase = Boolean(cfg.supabase?.url && cfg.supabase?.anonKey && window.supabase);
+    const sb = hasSupabase ? window.supabase.createClient(cfg.supabase.url, cfg.supabase.anonKey) : null;
+
+    const FALLBACK_PRODUCTS = [
+      { id: 'f1', divisao: 'sabores', categoria: 'Bolos', nome: 'Bolo de Cenoura com Brigadeiro', descricao: 'Massa fofinha com cobertura cremosa.', preco: 'R$ 75,00', status: 'destaque', imagem_url: '' },
+      { id: 'f2', divisao: 'sabores', categoria: 'Doces', nome: 'Cento de Brigadeiro Gourmet', descricao: 'Chocolate meio amargo e granulado.', preco: 'R$ 140,00', status: 'ativo', imagem_url: '' },
+      { id: 'f3', divisao: 'festa', categoria: 'Kits', nome: 'Kit Pocket Festa', descricao: 'Painel compacto, cilindros e suporte de doces.', preco: 'R$ 380,00', status: 'destaque', imagem_url: '' },
+      { id: 'f4', divisao: 'festa', categoria: 'Decoração', nome: 'Arco Orgânico & Lembrancinhas', descricao: 'Paleta personalizada para o tema.', preco: 'Sob consulta', status: 'ativo', imagem_url: '' }
+    ];
+
+    let products = [];
+    let currentDivision = 'sabores';
+    let currentCategory = 'Todas';
+    let cart = [];
+
+    const esc = s => String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const parsePrice = p => {
+      const m = String(p || '').replace(/\./g, '').replace(',', '.').match(/[\d.]+/);
+      return m ? parseFloat(m[0]) || 0 : 0;
+    };
+    const fmtBRL = n => (Number(n) || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+
+    function applyBrandConfig() {
+      if (cfg.brand?.bannerText) document.getElementById('bannerText').textContent = cfg.brand.bannerText;
+      if (cfg.brand?.instagramHandle) document.getElementById('igHandle').textContent = cfg.brand.instagramHandle;
+      if (cfg.brand?.instagramUrl) document.getElementById('igLink').href = cfg.brand.instagramUrl;
+    }
+
+    async function loadProducts() {
+      let local = [];
+      try { local = JSON.parse(localStorage.getItem(PROD_KEY) || '[]'); } catch {}
+
+      if (hasSupabase) {
+        try {
+          const { data, error } = await sb.from(cfg.supabase.table || 'rm_produtos').select('*').neq('status', 'pausado');
+          if (!error && Array.isArray(data) && data.length) {
+            products = data;
+            renderCatalog();
+            return;
+          }
+        } catch {}
+      }
+      products = (local.length ? local : FALLBACK_PRODUCTS).filter(p => p.status !== 'pausado');
+      renderCatalog();
+    }
+
+    function selectDivision(div) {
+      currentDivision = div;
+      currentCategory = 'Todas';
+      document.getElementById('tabSabores').className = div === 'sabores'
+        ? 'px-4 py-2 rounded-xl text-sm font-semibold bg-cafe text-white'
+        : 'px-4 py-2 rounded-xl text-sm font-semibold text-cafe hover:bg-rosa/15';
+      document.getElementById('tabFesta').className = div === 'festa'
+        ? 'px-4 py-2 rounded-xl text-sm font-semibold bg-cafe text-white'
+        : 'px-4 py-2 rounded-xl text-sm font-semibold text-cafe hover:bg-rosa/15';
+      renderCatalog();
+      document.getElementById('catalogo').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function renderCatalog() {
+      const q = (document.getElementById('catalogSearch').value || '').trim().toLowerCase();
+      const byDiv = products.filter(p => p.divisao === currentDivision);
+      const cats = ['Todas', ...new Set(byDiv.map(p => p.categoria).filter(Boolean))];
+
+      document.getElementById('categoryPills').innerHTML = cats.map(c => `
+        <button onclick="currentCategory='${esc(c)}';renderCatalog()" class="px-3 py-1 rounded-full text-xs font-medium border ${currentCategory === c ? 'bg-dourado text-white border-dourado' : 'bg-white text-cafe border-rosa/40'}">${esc(c)}</button>
+      `).join('');
+
+      const list = byDiv
+        .filter(p => (currentCategory === 'Todas' || p.categoria === currentCategory) && (!q || `${p.nome} ${p.descricao}`.toLowerCase().includes(q)))
+        .sort((a, b) => (b.status === 'destaque' ? 1 : 0) - (a.status === 'destaque' ? 1 : 0));
+
+      document.getElementById('catalogGrid').innerHTML = list.length ? list.map(p => `
+        <article class="bg-white rounded-2xl border border-rosa/30 overflow-hidden flex flex-col">
+          ${p.imagem_url
+            ? `<img src="${esc(p.imagem_url)}" alt="${esc(p.nome)}" class="w-full h-36 object-cover" loading="lazy" />`
+            : `<div class="w-full h-36 bg-creme flex items-center justify-center text-cafe/40 text-xs">${p.divisao === 'sabores' ? 'RM Sabores' : 'RM Festa'}</div>`}
+          <div class="p-3.5 flex-1 flex flex-col">
+            <div class="flex items-center justify-between gap-1 text-[11px] text-cafe/60">
+              <span>${esc(p.categoria || '')}</span>
+              ${p.status === 'destaque' ? '<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-semibold">Destaque</span>' : ''}
+            </div>
+            <h3 class="font-semibold text-cafe text-sm mt-1">${esc(p.nome)}</h3>
+            <p class="text-xs text-cafe/70 mt-1 flex-1">${esc(p.descricao || '')}</p>
+            <div class="flex items-center justify-between mt-3 pt-2.5 border-t border-rosa/20">
+              <span class="text-sm font-bold text-dourado">${esc(p.preco || 'Sob consulta')}</span>
+              <button onclick="addToCart('${esc(p.id)}')" class="px-3 py-1.5 rounded-lg bg-cafe text-white text-xs font-semibold hover:bg-cafeDark">+ Adicionar</button>
+            </div>
+          </div>
+        </article>
+      `).join('') : '<p class="col-span-full text-sm text-cafe/60 py-8 text-center">Nenhum item encontrado nesta categoria.</p>';
+      lucide.createIcons();
+    }
+
+    function addToCart(id) {
+      const prod = products.find(p => String(p.id) === String(id));
+      if (!prod) return;
+      const existing = cart.find(i => i.id === prod.id);
+      if (existing) existing.qtd += 1;
+      else cart.push({ id: prod.id, nome: prod.nome, divisao: prod.divisao, precoUnit: parsePrice(prod.preco), precoLabel: prod.preco || 'Sob consulta', qtd: 1 });
+      renderCart();
+      toggleCart(true);
+    }
+
+    function changeQty(idx, delta) {
+      cart[idx].qtd += delta;
+      if (cart[idx].qtd <= 0) cart.splice(idx, 1);
+      renderCart();
+    }
+
+    function toggleCart(open) {
+      document.getElementById('cartDrawer').classList.toggle('hidden', !open);
+      renderCart();
+    }
+
+    function renderCart() {
+      const totalQtd = cart.reduce((a, i) => a + i.qtd, 0);
+      const totalVal = cart.reduce((a, i) => a + i.qtd * i.precoUnit, 0);
+      document.getElementById('cartCount').textContent = totalQtd;
+      document.getElementById('cartTotal').textContent = fmtBRL(totalVal);
+
+      document.getElementById('cartItems').innerHTML = cart.length ? cart.map((i, idx) => `
+        <div class="bg-white rounded-xl p-3 border border-rosa/30 flex items-center justify-between gap-2 text-xs">
+          <div>
+            <div class="font-semibold text-cafe">${esc(i.nome)}</div>
+            <div class="text-cafe/60">${esc(i.precoLabel)}</div>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button onclick="changeQty(${idx}, -1)" class="w-6 h-6 rounded bg-creme border border-rosa/40">-</button>
+            <span class="font-bold w-5 text-center">${i.qtd}</span>
+            <button onclick="changeQty(${idx}, 1)" class="w-6 h-6 rounded bg-creme border border-rosa/40">+</button>
+          </div>
+        </div>
+      `).join('') : '<p class="text-xs text-cafe/60 text-center py-6">Seu pedido está vazio. Adicione itens do catálogo.</p>';
+    }
+
+    function calcularFaltasEstoque(itens) {
+      let estItems = [];
+      try { estItems = JSON.parse(localStorage.getItem(EST_KEY) || '{}').items || []; } catch {}
+      const lembretes = [];
+      itens.forEach(it => {
+        const match = estItems.find(e => String(e.nome || '').toLowerCase() === String(it.nome || '').toLowerCase());
+        const disp = match ? Number(match.qtd || 0) : 0;
+        const falta = Math.max(0, +(it.qtd - disp).toFixed(3));
+        if (!match || falta > 0) {
+          lembretes.push({
+            id: 'lem_' + Math.random().toString(36).slice(2, 8),
+            itemNome: match ? match.nome : it.nome,
+            unidade: match ? (match.unid || 'un') : 'un',
+            qtdPedida: it.qtd,
+            qtdDisponivel: disp,
+            qtdFaltante: falta > 0 ? falta : it.qtd,
+            motivo: !match ? 'Item sem cadastro no estoque' : 'Saldo insuficiente no estoque',
+            resolvido: false
+          });
         }
+      });
+      return lembretes;
+    }
 
-        // Função para renderizar cards de RM Festa
-        function renderFesta(filter = 'todos') {
-            const grid = document.getElementById('festa-grid');
-            const filtered = filter === 'todos' ? festaData : festaData.filter(item => item.category === filter);
+    async function confirmarPedidoSite() {
+      if (!cart.length) return alert('Adicione ao menos um item ao pedido.');
+      const nome = (document.getElementById('cliNome').value || 'Cliente Site').trim();
+      const fone = (document.getElementById('cliFone').value || '').replace(/\D/g, '');
+      const dataEntrega = document.getElementById('cliData').value || '';
+      const obs = (document.getElementById('cliObs').value || '').trim();
+      const total = cart.reduce((a, i) => a + i.qtd * i.precoUnit, 0);
+      const divisoes = [...new Set(cart.map(i => i.divisao))];
 
-            grid.innerHTML = filtered.map(item => `
-                <article class="bg-white rounded-3xl overflow-hidden border border-gold/25 shadow-sm card-hover flex flex-col fade-in">
-                    <div class="h-44 bg-gradient-to-br ${item.gradient} relative flex items-center justify-center p-6">
-                        <span class="absolute top-3.5 left-3.5 text-[11px] font-semibold uppercase tracking-wider bg-white/90 text-coffee px-3 py-1 rounded-full shadow-sm">
-                            ${item.catLabel}
-                        </span>
-                        <div class="w-16 h-16 rounded-2xl bg-white/85 shadow-sm flex items-center justify-center text-gold">
-                            <i data-lucide="${item.icon}" class="w-8 h-8"></i>
-                        </div>
-                    </div>
-                    <div class="p-6 flex flex-col flex-1 justify-between">
-                        <div>
-                            <h3 class="font-serif text-xl font-bold text-coffee-dark mb-2 leading-snug">${item.title}</h3>
-                            <p class="text-sm text-coffee/80 leading-relaxed mb-5">${item.desc}</p>
-                        </div>
-                        <button onclick="openQuoteModal('RM Festa', '${item.title.replace(/'/g, "\\'")}')" class="w-full inline-flex items-center justify-center gap-2 bg-cream hover:bg-gold hover:text-white text-coffee-dark font-semibold text-sm py-3 px-4 rounded-2xl border border-gold/40 transition-all">
-                            <i data-lucide="calendar-heart" class="w-4 h-4"></i>
-                            Solicitar Orçamento de Festa
-                        </button>
-                    </div>
-                </article>
-            `).join('');
+      const pedido = {
+        id: 'ped_' + Date.now(),
+        codigo: 'RM-' + String(Date.now()).slice(-5),
+        cliente_nome: nome,
+        cliente_telefone: fone,
+        data_entrega: dataEntrega,
+        observacoes: obs,
+        divisao: divisoes.length > 1 ? 'misto' : (divisoes[0] || 'misto'),
+        itens: cart.map(i => ({ id: i.id, nome: i.nome, qtd: i.qtd, preco: i.precoUnit, divisao: i.divisao })),
+        total,
+        status: 'confirmado',
+        lembretes_falta: calcularFaltasEstoque(cart),
+        created_at: new Date().toISOString()
+      };
 
-            lucide.createIcons();
+      let lista = [];
+      try { lista = JSON.parse(localStorage.getItem(PED_KEY) || '[]'); } catch {}
+      lista.unshift(pedido);
+      localStorage.setItem(PED_KEY, JSON.stringify(lista));
+
+      if (hasSupabase) {
+        try {
+          await sb.from(cfg.supabase.ordersTable || 'rm_pedidos').insert([pedido]);
+        } catch (e) {
+          console.warn('Falha ao salvar pedido no Supabase:', e);
         }
+      }
 
-        // Lógica dos filtros
-        function setupFilterGroup(containerId, renderFn) {
-            const container = document.getElementById(containerId);
-            const buttons = container.querySelectorAll('button');
-            buttons.forEach(btn => {
-                btn.addEventListener('click', () => {
-                    buttons.forEach(b => {
-                        b.classList.remove('tab-active');
-                        b.classList.add('bg-white', 'text-coffee');
-                    });
-                    btn.classList.add('tab-active');
-                    btn.classList.remove('bg-white', 'text-coffee');
-                    renderFn(btn.dataset.filter);
-                });
-            });
-        }
+      const linhas = [
+        `Olá! Confirmei o pedido *${pedido.codigo}* na *RM Sabores & Festa*:`,
+        `Cliente: ${nome}`,
+        dataEntrega ? `Data: ${dataEntrega.split('-').reverse().join('/')}` : '',
+        ...cart.map(i => `• ${i.qtd}x ${i.nome}`),
+        `Estimativa: ${fmtBRL(total)}`,
+        obs ? `Obs: ${obs}` : ''
+      ].filter(Boolean).join('\n');
 
-        // Modal de Orçamento
-        const modal = document.getElementById('quote-modal');
-        function openQuoteModal(division, item) {
-            document.getElementById('modal-division').value = division;
-            document.getElementById('modal-item').value = item || '';
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
-        function closeQuoteModal() {
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-        modal.addEventListener('click', (e) => {
-            if (e.target === modal) closeQuoteModal();
-        });
+      const zap = (cfg.brand?.whatsappNumber || '').replace(/\D/g, '');
+      const url = `https://wa.me/${zap}?text=${encodeURIComponent(linhas)}`;
 
-        // Enviar para WhatsApp
-        function sendWhatsAppMessage({ name, division, item, date, notes }) {
-            const phone = '5511913536697'; // Número exibido no portfólio
-            const formattedDate = date ? date.split('-').reverse().join('/') : 'A definir';
-            const message =
-                `Olá *RM Sabores & Festa*! Gostaria de solicitar um orçamento:\n\n` +
-                `👤 *Nome:* ${name}\n` +
-                `✨ *Divisão:* ${division}\n` +
-                `🎁 *Produto/Tema:* ${item}\n` +
-                `📅 *Data prevista:* ${formattedDate}\n` +
-                (notes ? `📝 *Observações:* ${notes}\n` : '') +
-                `\nEnviado pelo site.`;
+      const fb = document.getElementById('orderFeedback');
+      fb.textContent = `Pedido ${pedido.codigo} salvo no painel admin!`;
+      fb.classList.remove('hidden');
 
-            const url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
-            window.open(url, '_blank', 'noopener,noreferrer');
-        }
+      cart = [];
+      renderCart();
+      window.open(url, '_blank', 'noopener');
+    }
 
-        document.getElementById('modal-quote-form').addEventListener('submit', (e) => {
-            e.preventDefault();
-            sendWhatsAppMessage({
-                name: document.getElementById('modal-name').value.trim(),
-                division: document.getElementById('modal-division').value.trim(),
-                item: document.getElementById('modal-item').value.trim(),
-                date: document.getElementById('modal-date').value,
-                notes: document.getElementById('modal-notes').value.trim()
-            });
-            closeQuoteModal();
-        });
-
-        document.getElementById('inline-quote-form').addEventListener('submit', (e) => {
-            e.preventDefault();
-            sendWhatsAppMessage({
-                name: document.getElementById('inline-name').value.trim(),
-                division: document.getElementById('inline-division').value,
-                item: document.getElementById('inline-item').value.trim(),
-                date: document.getElementById('inline-date').value,
-                notes: document.getElementById('inline-notes').value.trim()
-            });
-        });
-
-        // Menu Mobile
-        const mobileBtn = document.getElementById('mobile-menu-btn');
-        const mobileMenu = document.getElementById('mobile-menu');
-        mobileBtn.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
-        });
-        mobileMenu.querySelectorAll('a').forEach(link => {
-            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
-        });
-
-        // Inicialização
-        window.addEventListener('DOMContentLoaded', () => {
-            renderSabores('todos');
-            renderFesta('todos');
-            setupFilterGroup('sabores-filters', renderSabores);
-            setupFilterGroup('festa-filters', renderFesta);
-            lucide.createIcons();
-        });
-    </script>
+    applyBrandConfig();
+    loadProducts();
+    renderCart();
+    lucide.createIcons();
+  </script>
 </body>
 </html>
