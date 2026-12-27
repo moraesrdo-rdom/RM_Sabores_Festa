@@ -3,17 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RM Sabores &amp; Festa — Confeitaria Artesanal e Festas em Sorocaba</title>
-  <meta name="description" content="RM Sabores & Festa em Sorocaba - SP: bolos, doces artesanais, kits festa, decoração e organização completa. Monte seu pedido e confirme no WhatsApp." />
-  <meta name="robots" content="index, follow, max-image-preview:large" />
-  <link rel="canonical" href="https://moraesrdo-rdom.github.io/rm-sabores-festa/" />
-
-  <meta property="og:locale" content="pt_BR" />
-  <meta property="og:site_name" content="RM Sabores & Festa" />
-  <meta property="og:title" content="RM Sabores &amp; Festa — Sorocaba SP" />
-  <meta property="og:description" content="Divisão RM Sabores (comida e confeitaria) e RM Festa (decoração e eventos)." />
-  <meta property="og:type" content="website" />
-
+  <title>RM Sabores &amp; Festa — Bolos, Doces e Decoração</title>
+  <meta name="description" content="Catálogo RM Sabores & Festa: bolos artesanais, doces, salgados e decoração para festas sob encomenda em Sorocaba." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
@@ -21,7 +12,6 @@
   <script src="https://unpkg.com/lucide@latest"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="./config.js"></script>
-
   <script>
     tailwind.config = {
       theme: {
@@ -42,695 +32,650 @@
       }
     };
   </script>
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    "name": "RM Sabores & Festa",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Sorocaba",
-      "addressRegion": "SP",
-      "addressCountry": "BR"
-    },
-    "sameAs": ["https://www.instagram.com/rm.saboresefesta"],
-    "hasOfferCatalog": {
-      "@type": "OfferCatalog",
-      "name": "Catálogo RM Sabores & Festa",
-      "itemListElement": [
-        { "@type": "OfferCatalog", "name": "RM Sabores — Confeitaria e Comida" },
-        { "@type": "OfferCatalog", "name": "RM Festa — Decoração e Eventos" }
-      ]
-    }
-  }
-  </script>
 </head>
-<body class="bg-creme text-cafeDark font-sans antialiased">
+<body class="bg-creme text-cafeDark font-sans min-h-screen flex flex-col">
 
-  <!-- Barra de Aviso (sem acesso ao admin) -->
-  <div id="topBanner" class="bg-cafe text-creme text-xs py-2 px-4 text-center">
-    <span id="bannerText">Encomendas abertas em Sorocaba - SP!</span>
-  </div>
-
-  <!-- Header Compacto -->
+  <!-- Topo / Navegação -->
   <header class="sticky top-0 z-30 bg-creme/95 backdrop-blur border-b border-rosa/30">
-    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
       <a href="#topo" class="flex items-center gap-2.5">
-        <span class="w-9 h-9 rounded-full bg-rosa/25 text-cafe font-serif font-bold flex items-center justify-center">RM</span>
+        <div class="w-10 h-10 rounded-full bg-rosa/30 border border-rosa/50 flex items-center justify-center font-serif font-bold text-cafe">
+          RM
+        </div>
         <div class="leading-tight">
-          <div class="font-serif font-bold text-cafe text-lg">RM Sabores &amp; Festa</div>
-          <div id="igHandle" class="text-[11px] text-cafe/65">@rm.saboresefesta</div>
+          <p class="font-serif text-lg font-bold text-cafe">RM Sabores &amp; Festa</p>
+          <p class="text-[11px] text-cafe/70">Confeitaria &amp; Eventos</p>
         </div>
       </a>
 
-      <nav aria-label="Navegação principal" class="hidden md:flex items-center gap-5 text-sm text-cafe">
-        <a href="#catalogo" class="hover:text-dourado">Catálogo</a>
-        <a href="#como-funciona" class="hover:text-dourado">Como funciona</a>
-        <a href="#avaliacoes" class="hover:text-dourado">Avaliações</a>
-        <a href="#faq" class="hover:text-dourado">Dúvidas</a>
+      <nav class="hidden md:flex items-center gap-5 text-sm text-cafe font-medium">
+        <a href="#catalogo" class="hover:text-dourado transition">Catálogo</a>
+        <a href="#como-funciona" class="hover:text-dourado transition">Como funciona</a>
+        <a href="#guia-bolos" class="hover:text-dourado transition">Guia de Bolos</a>
       </nav>
 
-      <button onclick="toggleCart(true)" class="relative px-3.5 py-2 rounded-xl bg-cafe text-white text-sm font-semibold hover:bg-cafeDark inline-flex items-center gap-2">
-        <i data-lucide="shopping-bag" class="w-4 h-4"></i>
-        <span>Pedido</span>
-        <span id="cartCount" class="px-1.5 py-0.5 text-[11px] rounded-full bg-dourado text-cafeDark font-bold">0</span>
-      </button>
+      <div class="flex items-center gap-2">
+        <button onclick="openCart()" class="relative px-3.5 py-2 rounded-xl bg-cafe text-white text-sm font-medium hover:bg-cafeDark transition inline-flex items-center gap-2">
+          <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+          <span class="hidden sm:inline">Pedido</span>
+          <span id="cartCount" class="px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-dourado text-white">0</span>
+        </button>
+      </div>
     </div>
   </header>
 
-  <!-- Banner de Destaques & Datas Comemorativas (até 5 slots) -->
-  <section id="featuredBanner" aria-label="Destaques e datas comemorativas" class="max-w-6xl mx-auto px-4 pt-4">
-    <div
-      onmouseenter="pauseBanner()"
-      onmouseleave="resumeBanner()"
-      class="relative overflow-hidden rounded-2xl border border-rosa/40 bg-cafe text-creme shadow-sm"
-    >
-      <div id="bannerSlides" class="relative min-h-[190px] md:min-h-[220px]"></div>
+  <main id="topo" class="flex-1">
+    <!-- Banner Sazonal (até 5 slots configuráveis no Admin) -->
+    <section id="bannerSection" class="max-w-6xl mx-auto px-4 pt-5">
+      <div id="bannerCarousel" class="relative rounded-3xl overflow-hidden border border-rosa/40 bg-white shadow-sm min-h-[210px] md:min-h-[280px] flex items-center">
+        <!-- Preenchido via JS -->
+      </div>
+      <div id="bannerDots" class="flex justify-center gap-1.5 mt-3 hidden"></div>
+    </section>
 
-      <div class="absolute bottom-3 left-4 right-4 flex items-center justify-between gap-3 z-10">
-        <div id="bannerDots" class="flex items-center gap-1.5"></div>
-        <div class="flex items-center gap-1.5">
-          <button type="button" onclick="prevBanner()" aria-label="Slide anterior" class="w-8 h-8 rounded-full bg-creme/90 text-cafeDark hover:bg-white flex items-center justify-center text-sm font-bold">‹</button>
-          <button type="button" onclick="nextBanner()" aria-label="Próximo slide" class="w-8 h-8 rounded-full bg-creme/90 text-cafeDark hover:bg-white flex items-center justify-center text-sm font-bold">›</button>
+    <!-- Cabeçalho da Vitrine + Divisões -->
+    <section id="catalogo" class="max-w-6xl mx-auto px-4 pt-8 pb-4">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-5">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-dourado">Vitrine Online</span>
+          <h1 class="font-serif text-3xl md:text-4xl font-bold text-cafe mt-1">Nosso Catálogo</h1>
+          <p class="text-sm text-cafe/70 mt-1">Escolha os seus favoritos e envie o pedido direto pelo WhatsApp.</p>
+        </div>
+
+        <div class="inline-flex bg-white p-1 rounded-2xl border border-rosa/40 shadow-sm self-start">
+          <button data-div="todos" class="div-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-cafe text-white transition">Todos</button>
+          <button data-div="sabores" class="div-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-cafe hover:bg-rosa/10 transition">RM Sabores</button>
+          <button data-div="festa" class="div-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-cafe hover:bg-rosa/10 transition">RM Festa</button>
         </div>
       </div>
-    </div>
-  </section>
 
-  <!-- Hero Enxuto -->
-  <section id="topo" class="max-w-6xl mx-auto px-4 py-8 md:py-10 grid md:grid-cols-12 gap-6 items-center">
-    <div class="md:col-span-7 space-y-3">
-      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rosa/20 text-cafe text-xs font-semibold">
-        <i data-lucide="sparkles" class="w-3.5 h-3.5 text-dourado"></i> Confeitaria Artesanal &amp; Festas em Sorocaba
-      </span>
-      <h1 class="font-serif text-3xl md:text-5xl font-bold text-cafe leading-tight">
-        Sabores que marcam. Festas que encantam.
-      </h1>
-      <p class="text-sm md:text-base text-cafe/80 max-w-xl">
-        Escolha entre <strong>RM Sabores</strong> (bolos, doces e encomendas) e <strong>RM Festa</strong> (kits, decoração e organização), monte seu pedido e confirme direto no WhatsApp.
-      </p>
-      <div class="flex flex-wrap gap-2.5 pt-1">
-        <button onclick="selectDivision('sabores', true)" class="px-4 py-2.5 rounded-xl bg-cafe text-white text-sm font-semibold hover:bg-cafeDark">
-          Ver RM Sabores
-        </button>
-        <button onclick="selectDivision('festa', true)" class="px-4 py-2.5 rounded-xl border border-cafe text-cafe text-sm font-semibold hover:bg-rosa/15">
-          Ver RM Festa
-        </button>
+      <!-- Filtros de Categoria + Busca -->
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+        <div id="categoryPills" class="flex flex-wrap gap-2"></div>
+        <div class="relative w-full sm:w-64">
+          <i data-lucide="search" class="w-4 h-4 text-cafe/50 absolute left-3 top-1/2 -translate-y-1/2"></i>
+          <input id="searchInput" type="search" placeholder="Buscar no catálogo..." class="w-full pl-9 pr-3 py-2 rounded-xl border border-rosa/40 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-dourado" />
+        </div>
       </div>
-    </div>
-    <div class="md:col-span-5 grid grid-cols-2 gap-3">
-      <button onclick="selectDivision('sabores', true)" class="text-left bg-white rounded-2xl p-4 border border-rosa/30 hover:border-dourado transition">
-        <div class="text-xs font-bold text-dourado uppercase">RM Sabores</div>
-        <div class="font-serif text-lg font-bold text-cafe mt-1">Comida &amp; Confeitaria</div>
-        <p class="text-xs text-cafe/70 mt-1">Bolos caseiros, brigadeiros, sobremesas e kits sabor.</p>
-      </button>
-      <button onclick="selectDivision('festa', true)" class="text-left bg-white rounded-2xl p-4 border border-rosa/30 hover:border-rosaDark transition">
-        <div class="text-xs font-bold text-rosaDark uppercase">RM Festa</div>
-        <div class="font-serif text-lg font-bold text-cafe mt-1">Decoração &amp; Eventos</div>
-        <p class="text-xs text-cafe/70 mt-1">Montagem temática, lembrancinhas e organização completa.</p>
-      </button>
-    </div>
-  </section>
 
-  <!-- Catálogo Unificado em Abas -->
-  <section id="catalogo" class="max-w-6xl mx-auto px-4 py-6">
-    <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
-      <div class="inline-flex bg-white p-1 rounded-2xl border border-rosa/40" role="tablist">
-        <button id="tabSabores" role="tab" onclick="selectDivision('sabores', false)" class="px-4 py-2 rounded-xl text-sm font-semibold bg-cafe text-white">
-          RM Sabores
-        </button>
-        <button id="tabFesta" role="tab" onclick="selectDivision('festa', false)" class="px-4 py-2 rounded-xl text-sm font-semibold text-cafe hover:bg-rosa/15">
-          RM Festa
-        </button>
+      <!-- Grid de Produtos -->
+      <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      <div id="emptyState" class="hidden text-center py-14 bg-white rounded-3xl border border-dashed border-rosa/50">
+        <p class="text-sm text-cafe/70">Nenhum item encontrado com esse filtro.</p>
       </div>
-      <div class="flex items-center gap-2 w-full sm:w-auto">
-        <input id="catalogSearch" type="search" oninput="renderCatalog()" placeholder="Buscar item..." class="px-3.5 py-2 rounded-xl bg-white border border-rosa/40 text-sm flex-1 sm:w-64" />
-        <button id="clearFiltersBtn" onclick="clearFilters()" class="hidden px-3 py-2 rounded-xl border border-rosa/40 bg-white text-xs font-medium text-cafe hover:bg-rosa/10">
-          Limpar
-        </button>
+    </section>
+
+    <!-- Como Funciona -->
+    <section id="como-funciona" class="max-w-6xl mx-auto px-4 py-10">
+      <div class="bg-white rounded-3xl border border-rosa/30 p-6 md:p-8 shadow-sm">
+        <div class="text-center max-w-xl mx-auto mb-6">
+          <span class="text-xs font-semibold uppercase tracking-wider text-dourado">Praticidade</span>
+          <h2 class="font-serif text-2xl md:text-3xl font-bold text-cafe mt-1">Como fazer sua encomenda</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-center">
+          <div class="p-4 rounded-2xl bg-creme/70 border border-rosa/20">
+            <div class="w-10 h-10 mx-auto mb-2.5 rounded-full bg-rosa/30 flex items-center justify-center text-cafe font-bold">1</div>
+            <h3 class="font-semibold text-cafe text-sm">Monte seu pedido</h3>
+            <p class="text-xs text-cafe/70 mt-1">Adicione os produtos desejados (e o tamanho do bolo, se aplicável).</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-creme/70 border border-rosa/20">
+            <div class="w-10 h-10 mx-auto mb-2.5 rounded-full bg-rosa/30 flex items-center justify-center text-cafe font-bold">2</div>
+            <h3 class="font-semibold text-cafe text-sm">Informe a data</h3>
+            <p class="text-xs text-cafe/70 mt-1">No carrinho, coloque seu nome, data da festa e observações.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-creme/70 border border-rosa/20">
+            <div class="w-10 h-10 mx-auto mb-2.5 rounded-full bg-rosa/30 flex items-center justify-center text-cafe font-bold">3</div>
+            <h3 class="font-semibold text-cafe text-sm">Confirme no WhatsApp</h3>
+            <p class="text-xs text-cafe/70 mt-1">Seu pedido já chega organizado para confirmarmos valores e horário.</p>
+          </div>
+        </div>
       </div>
-    </div>
+    </section>
 
-    <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
-      <div id="categoryPills" class="flex flex-wrap gap-2"></div>
-      <span id="catalogCount" class="text-xs text-cafe/65"></span>
-    </div>
+    <!-- Guia de Tamanhos & Fatias dos Bolos -->
+    <section id="guia-bolos" class="max-w-6xl mx-auto px-4 pb-12">
+      <div class="bg-white rounded-3xl border border-rosa/30 p-6 md:p-8 shadow-sm">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-5">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-dourado">Seu bolo do tamanho certo, sem erro</span>
+            <h2 class="font-serif text-2xl md:text-3xl font-bold text-cafe mt-1">Guia de Tamanhos (Bolos Redondos)</h2>
+            <p class="text-sm text-cafe/70 mt-1">Referência padrão festa para ajudar você a escolher sem faltar nem sobrar demais.</p>
+          </div>
+          <button onclick="openGuiaModal()" class="px-4 py-2.5 rounded-xl bg-cafe text-white text-sm font-medium hover:bg-cafeDark transition inline-flex items-center gap-2 self-start">
+            <i data-lucide="scissors" class="w-4 h-4"></i> Ver esquema de corte
+          </button>
+        </div>
 
-    <div id="catalogGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
-  </section>
+        <div class="overflow-x-auto rounded-2xl border border-rosa/30">
+          <table class="w-full text-left text-sm border-collapse">
+            <thead>
+              <tr class="bg-creme text-cafe border-b border-rosa/30">
+                <th class="py-3 px-4 font-semibold">Tamanho</th>
+                <th class="py-3 px-4 font-semibold">Diâmetro</th>
+                <th class="py-3 px-4 font-semibold">Rendimento</th>
+                <th class="py-3 px-4 font-semibold">Peso aprox.</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-rosa/20">
+              <tr class="hover:bg-creme/40 transition">
+                <td class="py-3 px-4 font-bold text-cafe">PP</td>
+                <td class="py-3 px-4">10 cm</td>
+                <td class="py-3 px-4 font-medium text-emerald-800">Até 6 fatias</td>
+                <td class="py-3 px-4 text-cafe/80">600 g a 900 g</td>
+              </tr>
+              <tr class="hover:bg-creme/40 transition">
+                <td class="py-3 px-4 font-bold text-cafe">P</td>
+                <td class="py-3 px-4">15 cm</td>
+                <td class="py-3 px-4 font-medium text-emerald-800">Até 14 fatias</td>
+                <td class="py-3 px-4 text-cafe/80">1,2 kg a 1,8 kg</td>
+              </tr>
+              <tr class="hover:bg-creme/40 transition">
+                <td class="py-3 px-4 font-bold text-cafe">M</td>
+                <td class="py-3 px-4">20 cm</td>
+                <td class="py-3 px-4 font-medium text-emerald-800">Até 28 fatias</td>
+                <td class="py-3 px-4 text-cafe/80">2,2 kg a 3,0 kg</td>
+              </tr>
+              <tr class="hover:bg-creme/40 transition">
+                <td class="py-3 px-4 font-bold text-cafe">G</td>
+                <td class="py-3 px-4">25 cm</td>
+                <td class="py-3 px-4 font-medium text-emerald-800">Até 42 fatias</td>
+                <td class="py-3 px-4 text-cafe/80">3,5 kg a 4,4 kg</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
 
-  <!-- Como Funciona -->
-  <section id="como-funciona" class="max-w-6xl mx-auto px-4 py-6">
-    <div class="bg-white rounded-2xl border border-rosa/30 p-6 grid md:grid-cols-3 gap-5">
-      <div>
-        <span class="text-xs font-bold text-dourado">01. ESCOLHA</span>
-        <h2 class="font-serif text-lg font-bold text-cafe mt-0.5">Monte seu pedido</h2>
-        <p class="text-xs text-cafe/75 mt-1">Adicione itens de Sabores, Festa ou ambos no mesmo carrinho.</p>
+        <ul class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-cafe/75">
+          <li class="flex items-start gap-2"><i data-lucide="layers" class="w-4 h-4 text-dourado shrink-0 mt-0.5"></i> Bolos montados com <strong>3 camadas de massa</strong> e <strong>2 camadas de recheio</strong>.</li>
+          <li class="flex items-start gap-2"><i data-lucide="scale" class="w-4 h-4 text-dourado shrink-0 mt-0.5"></i> Porções calculadas com base em média de <strong>100 g por pessoa</strong> (padrão festa).</li>
+          <li class="flex items-start gap-2"><i data-lucide="info" class="w-4 h-4 text-dourado shrink-0 mt-0.5"></i> O peso pode variar de acordo com o recheio escolhido.</li>
+          <li class="flex items-start gap-2"><i data-lucide="scissors" class="w-4 h-4 text-dourado shrink-0 mt-0.5"></i> A quantidade de fatias pode variar conforme o modo de corte.</li>
+        </ul>
       </div>
-      <div>
-        <span class="text-xs font-bold text-dourado">02. CONFIRME</span>
-        <h2 class="font-serif text-lg font-bold text-cafe mt-0.5">Registro automático</h2>
-        <p class="text-xs text-cafe/75 mt-1">Ao confirmar, o pedido entra na gestão e checa o estoque.</p>
-      </div>
-      <div>
-        <span class="text-xs font-bold text-dourado">03. WHATSAPP</span>
-        <h2 class="font-serif text-lg font-bold text-cafe mt-0.5">Atendimento direto</h2>
-        <p class="text-xs text-cafe/75 mt-1">Envie o resumo pronto para combinar entrega ou montagem.</p>
-      </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
-  <!-- Avaliações de Clientes -->
-  <section id="avaliacoes" class="max-w-6xl mx-auto px-4 py-6">
-    <div class="flex items-baseline justify-between gap-2 mb-3">
-      <h2 class="font-serif text-2xl font-bold text-cafe">O que dizem os clientes</h2>
-      <span class="text-xs font-semibold text-dourado">★ 4,9 · Sorocaba e região</span>
-    </div>
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-      <article class="bg-white rounded-2xl border border-rosa/30 p-4 text-xs space-y-2">
-        <div class="text-dourado" aria-label="5 de 5 estrelas">★★★★★</div>
-        <p class="text-cafe/85">“Bolo super molhadinho e entrega pontual. Todo mundo elogiou na confraternização.”</p>
-        <div class="font-semibold text-cafe">Camila R. · RM Sabores</div>
-      </article>
-      <article class="bg-white rounded-2xl border border-rosa/30 p-4 text-xs space-y-2">
-        <div class="text-dourado" aria-label="5 de 5 estrelas">★★★★★</div>
-        <p class="text-cafe/85">“Montagem impecável e atendimento rápido pelo WhatsApp. Facilitou demais o aniversário.”</p>
-        <div class="font-semibold text-cafe">Bruno M. · RM Festa</div>
-      </article>
-      <article class="bg-white rounded-2xl border border-rosa/30 p-4 text-xs space-y-2">
-        <div class="text-dourado" aria-label="5 de 5 estrelas">★★★★★</div>
-        <p class="text-cafe/85">“Combinamos doces e kit de mesa no mesmo pedido, tudo saiu exatamente como pedimos.”</p>
-        <div class="font-semibold text-cafe">Patrícia S. · Sabores &amp; Festa</div>
-      </article>
-    </div>
-  </section>
-
-  <!-- FAQ SEO -->
-  <section id="faq" class="max-w-6xl mx-auto px-4 pb-12 space-y-2">
-    <h2 class="font-serif text-2xl font-bold text-cafe mb-3">Perguntas frequentes</h2>
-    <details class="bg-white rounded-xl border border-rosa/30 p-4">
-      <summary class="font-semibold text-sm text-cafe cursor-pointer">Vocês atendem em quais regiões de Sorocaba?</summary>
-      <p class="text-xs text-cafe/75 mt-2">Atendemos Sorocaba e região mediante agendamento e taxa de deslocamento conforme o bairro.</p>
-    </details>
-    <details class="bg-white rounded-xl border border-rosa/30 p-4">
-      <summary class="font-semibold text-sm text-cafe cursor-pointer">Posso combinar encomenda de doces com decoração de festa?</summary>
-      <p class="text-xs text-cafe/75 mt-2">Sim! Você pode adicionar itens de RM Sabores e RM Festa no mesmo pedido.</p>
-    </details>
-  </section>
-
-  <!-- Footer -->
-  <footer class="border-t border-rosa/30 bg-white py-6 px-4 text-center text-xs text-cafe/70">
-    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
-      <span>RM Sabores &amp; Festa — Sorocaba, SP</span>
-      <a id="igLink" href="https://www.instagram.com/rm.saboresefesta" target="_blank" rel="noopener" class="underline hover:text-cafe">Instagram</a>
+  <!-- Rodapé -->
+  <footer class="border-t border-rosa/30 bg-white mt-auto">
+    <div class="max-w-6xl mx-auto px-4 py-6 flex flex-wrap items-center justify-between gap-3 text-xs text-cafe/70">
+      <p>© <span id="anoAtual"></span> <strong>RM Sabores &amp; Festa</strong> — Todos os direitos reservados.</p>
+      <a href="./admin.html" class="hover:text-cafe underline decoration-rosa/50">Área Admin</a>
     </div>
   </footer>
 
-  <!-- Toast discreto de UX -->
-  <div id="toast" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 hidden bg-cafeDark text-white text-xs px-4 py-2.5 rounded-xl shadow-lg"></div>
-
-  <!-- Drawer de Pedido -->
-  <div id="cartDrawer" class="fixed inset-0 z-50 hidden bg-black/45 flex justify-end">
-    <div class="bg-creme w-full max-w-md h-full p-5 flex flex-col justify-between overflow-y-auto">
-      <div>
-        <div class="flex items-center justify-between pb-3 border-b border-rosa/30">
-          <h2 class="font-serif text-xl font-bold text-cafe">Confirmar Pedido</h2>
-          <button onclick="toggleCart(false)" class="p-1.5 rounded-lg hover:bg-rosa/20"><i data-lucide="x" class="w-5 h-5"></i></button>
+  <!-- Modal: Esquema de Corte Padrão Festa -->
+  <div id="guiaModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/55 p-4" onclick="if(event.target===this) closeGuiaModal()">
+    <div class="bg-white rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-rosa/40 p-5 md:p-6">
+      <div class="flex items-center justify-between gap-3 pb-3 border-b border-rosa/30">
+        <div>
+          <h3 class="font-serif text-xl md:text-2xl font-bold text-cafe">Esquema de Corte Padrão Festa</h3>
+          <p class="text-xs text-cafe/70">Porções médias de ~100 g por pessoa. O modo de cortar influencia diretamente o rendimento.</p>
         </div>
-        <div id="cartItems" class="space-y-2.5 my-4"></div>
-        <div class="space-y-2.5 text-sm">
-          <input id="cliNome" type="text" placeholder="Seu nome" class="w-full px-3 py-2 rounded-xl bg-white border border-rosa/40" />
-          <input id="cliFone" type="tel" placeholder="Seu WhatsApp (opcional)" class="w-full px-3 py-2 rounded-xl bg-white border border-rosa/40" />
-          <label class="block text-xs text-cafe/70">Data desejada para entrega/evento</label>
-          <input id="cliData" type="date" class="w-full px-3 py-2 rounded-xl bg-white border border-rosa/40" />
-          <textarea id="cliObs" rows="2" placeholder="Observações, tema, sabor ou endereço..." class="w-full px-3 py-2 rounded-xl bg-white border border-rosa/40"></textarea>
-        </div>
-      </div>
-      <div class="pt-4 border-t border-rosa/30 space-y-2">
-        <div class="flex justify-between font-bold text-cafe">
-          <span>Estimativa</span>
-          <span id="cartTotal">R$ 0,00</span>
-        </div>
-        <button id="confirmOrderBtn" onclick="confirmarPedidoSite()" class="w-full py-3 rounded-xl bg-cafe text-white font-semibold hover:bg-cafeDark">
-          Confirmar pedido e abrir WhatsApp
+        <button onclick="closeGuiaModal()" class="p-2 rounded-xl hover:bg-rosa/20 text-cafe" aria-label="Fechar">
+          <i data-lucide="x" class="w-5 h-5"></i>
         </button>
-        <p id="orderFeedback" class="text-xs text-emerald-700 hidden"></p>
       </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 my-5">
+        <!-- PP -->
+        <div class="bg-creme/60 border border-rosa/30 rounded-2xl p-4 text-center">
+          <p class="font-serif text-lg font-bold text-cafe">PP <span class="font-sans text-xs font-medium text-cafe/70">(10 cm)</span></p>
+          <svg viewBox="0 0 120 120" class="w-28 h-28 mx-auto my-3">
+            <circle cx="60" cy="60" r="50" fill="#E8D8D2" stroke="#6B4F4B" stroke-width="2.5" />
+            <line x1="60" y1="10" x2="60" y2="110" stroke="#6B4F4B" stroke-width="2" />
+            <line x1="16.7" y1="35" x2="103.3" y2="85" stroke="#6B4F4B" stroke-width="2" />
+            <line x1="103.3" y1="35" x2="16.7" y2="85" stroke="#6B4F4B" stroke-width="2" />
+          </svg>
+          <p class="text-xs font-semibold text-cafe">Serve até 6 fatias</p>
+          <p class="text-[11px] text-cafe/70">600 g a 900 g</p>
+        </div>
+
+        <!-- P -->
+        <div class="bg-creme/60 border border-rosa/30 rounded-2xl p-4 text-center">
+          <p class="font-serif text-lg font-bold text-cafe">P <span class="font-sans text-xs font-medium text-cafe/70">(15 cm)</span></p>
+          <svg viewBox="0 0 120 120" class="w-28 h-28 mx-auto my-3">
+            <defs><clipPath id="clipP"><circle cx="60" cy="60" r="50" /></clipPath></defs>
+            <circle cx="60" cy="60" r="50" fill="#E8D8D2" stroke="#6B4F4B" stroke-width="2.5" />
+            <g clip-path="url(#clipP)" stroke="#6B4F4B" stroke-width="2">
+              <line x1="35" y1="10" x2="35" y2="110" />
+              <line x1="60" y1="10" x2="60" y2="110" />
+              <line x1="85" y1="10" x2="85" y2="110" />
+              <line x1="10" y1="38" x2="110" y2="38" />
+              <line x1="10" y1="60" x2="110" y2="60" />
+              <line x1="10" y1="82" x2="110" y2="82" />
+            </g>
+            <circle cx="60" cy="60" r="50" fill="none" stroke="#6B4F4B" stroke-width="2.5" />
+          </svg>
+          <p class="text-xs font-semibold text-cafe">Serve até 14 fatias</p>
+          <p class="text-[11px] text-cafe/70">1,2 kg a 1,8 kg</p>
+        </div>
+
+        <!-- M -->
+        <div class="bg-creme/60 border border-rosa/30 rounded-2xl p-4 text-center">
+          <p class="font-serif text-lg font-bold text-cafe">M <span class="font-sans text-xs font-medium text-cafe/70">(20 cm)</span></p>
+          <svg viewBox="0 0 120 120" class="w-28 h-28 mx-auto my-3">
+            <defs><clipPath id="clipM"><circle cx="60" cy="60" r="50" /></clipPath></defs>
+            <circle cx="60" cy="60" r="50" fill="#E8D8D2" stroke="#6B4F4B" stroke-width="2.5" />
+            <g clip-path="url(#clipM)" stroke="#6B4F4B" stroke-width="1.8">
+              <line x1="30" y1="10" x2="30" y2="110" />
+              <line x1="50" y1="10" x2="50" y2="110" />
+              <line x1="70" y1="10" x2="70" y2="110" />
+              <line x1="90" y1="10" x2="90" y2="110" />
+              <line x1="10" y1="30" x2="110" y2="30" />
+              <line x1="10" y1="45" x2="110" y2="45" />
+              <line x1="10" y1="60" x2="110" y2="60" />
+              <line x1="10" y1="75" x2="110" y2="75" />
+              <line x1="10" y1="90" x2="110" y2="90" />
+            </g>
+            <circle cx="60" cy="60" r="50" fill="none" stroke="#6B4F4B" stroke-width="2.5" />
+          </svg>
+          <p class="text-xs font-semibold text-cafe">Serve até 28 fatias</p>
+          <p class="text-[11px] text-cafe/70">2,2 kg a 3,0 kg</p>
+        </div>
+
+        <!-- G -->
+        <div class="bg-creme/60 border border-rosa/30 rounded-2xl p-4 text-center">
+          <p class="font-serif text-lg font-bold text-cafe">G <span class="font-sans text-xs font-medium text-cafe/70">(25 cm)</span></p>
+          <svg viewBox="0 0 120 120" class="w-28 h-28 mx-auto my-3">
+            <defs><clipPath id="clipG"><circle cx="60" cy="60" r="50" /></clipPath></defs>
+            <circle cx="60" cy="60" r="50" fill="#E8D8D2" stroke="#6B4F4B" stroke-width="2.5" />
+            <g clip-path="url(#clipG)" stroke="#6B4F4B" stroke-width="1.6">
+              <line x1="25" y1="10" x2="25" y2="110" />
+              <line x1="42" y1="10" x2="42" y2="110" />
+              <line x1="60" y1="10" x2="60" y2="110" />
+              <line x1="78" y1="10" x2="78" y2="110" />
+              <line x1="95" y1="10" x2="95" y2="110" />
+              <line x1="10" y1="26" x2="110" y2="26" />
+              <line x1="10" y1="39" x2="110" y2="39" />
+              <line x1="10" y1="52" x2="110" y2="52" />
+              <line x1="10" y1="65" x2="110" y2="65" />
+              <line x1="10" y1="78" x2="110" y2="78" />
+              <line x1="10" y1="91" x2="110" y2="91" />
+            </g>
+            <circle cx="60" cy="60" r="50" fill="none" stroke="#6B4F4B" stroke-width="2.5" />
+          </svg>
+          <p class="text-xs font-semibold text-cafe">Serve até 42 fatias</p>
+          <p class="text-[11px] text-cafe/70">3,5 kg a 4,4 kg</p>
+        </div>
+      </div>
+
+      <p class="text-[11px] text-cafe/70 text-center bg-creme rounded-xl p-3 border border-rosa/20">
+        * O rendimento pode variar conforme o corte. Todos os bolos redondos são montados com <strong>3 camadas de massa e 2 camadas de recheio</strong>.
+      </p>
     </div>
   </div>
 
+  <!-- Drawer / Modal do Carrinho -->
+  <div id="cartDrawer" class="fixed inset-0 z-50 hidden justify-end bg-black/45" onclick="if(event.target===this) closeCart()">
+    <aside class="bg-white w-full max-w-md h-full flex flex-col shadow-2xl">
+      <div class="p-4 border-b border-rosa/30 flex items-center justify-between">
+        <h2 class="font-serif text-xl font-bold text-cafe">Seu Pedido</h2>
+        <button onclick="closeCart()" class="p-2 rounded-xl hover:bg-rosa/20 text-cafe"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+
+      <div id="cartItems" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
+
+      <form id="checkoutForm" class="p-4 border-t border-rosa/30 bg-creme/50 space-y-2.5">
+        <input id="cliNome" type="text" placeholder="Seu nome *" required class="w-full px-3 py-2 rounded-xl border border-rosa/50 bg-white text-sm" />
+        <div class="grid grid-cols-2 gap-2">
+          <input id="cliData" type="date" class="w-full px-3 py-2 rounded-xl border border-rosa/50 bg-white text-sm" />
+          <input id="cliFone" type="tel" placeholder="WhatsApp (opcional)" class="w-full px-3 py-2 rounded-xl border border-rosa/50 bg-white text-sm" />
+        </div>
+        <textarea id="cliObs" rows="2" placeholder="Observações (sabor, tema, horário...)" class="w-full px-3 py-2 rounded-xl border border-rosa/50 bg-white text-sm"></textarea>
+        <div class="flex items-center justify-between text-sm font-bold text-cafe pt-1">
+          <span>Total estimado</span>
+          <span id="cartTotal">R$ 0,00</span>
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-emerald-700 text-white font-semibold hover:bg-emerald-800 transition inline-flex items-center justify-center gap-2">
+          <i data-lucide="message-circle" class="w-4 h-4"></i> Finalizar no WhatsApp
+        </button>
+      </form>
+    </aside>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-4 left-1/2 -translate-x-1/2 bg-cafeDark text-white text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-lg hidden z-50"></div>
+
   <script>
     const cfg = window.RM_CONFIG || {};
-    const PROD_KEY = 'rm_sabores_festa_produtos_v1';
+    const LOCAL_KEY = 'rm_sabores_festa_produtos_v1';
     const PED_KEY = 'rm_sabores_festa_pedidos_v1';
-    const EST_KEY = 'rm_sabores_festa_estoque_v1';
     const BAN_KEY = 'rm_sabores_festa_banners_v1';
+    const CART_KEY = 'rm_sabores_festa_cart_v1';
+    const PROD_TABLE = cfg.supabase?.table || 'rm_produtos';
+    const PED_TABLE = cfg.supabase?.ordersTable || 'rm_pedidos';
+    const BAN_TABLE = cfg.supabase?.bannersTable || 'rm_banners';
+    const WHATSAPP_NUM = String(cfg.whatsapp || '5515999999999').replace(/\D/g, '');
     const hasSupabase = Boolean(cfg.supabase?.url && cfg.supabase?.anonKey && window.supabase);
     const sb = hasSupabase ? window.supabase.createClient(cfg.supabase.url, cfg.supabase.anonKey) : null;
 
-    const FALLBACK_PRODUCTS = [
-      { id: 'f1', divisao: 'sabores', categoria: 'Bolos', nome: 'Bolo de Cenoura com Brigadeiro', descricao: 'Massa fofinha com cobertura cremosa.', preco: 'R$ 75,00', status: 'destaque', imagem_url: '' },
-      { id: 'f2', divisao: 'sabores', categoria: 'Doces', nome: 'Cento de Brigadeiro Gourmet', descricao: 'Chocolate meio amargo e granulado.', preco: 'R$ 140,00', status: 'ativo', imagem_url: '' },
-      { id: 'f3', divisao: 'festa', categoria: 'Kits', nome: 'Kit Pocket Festa', descricao: 'Painel compacto, cilindros e suporte de doces.', preco: 'R$ 380,00', status: 'destaque', imagem_url: '' },
-      { id: 'f4', divisao: 'festa', categoria: 'Decoração', nome: 'Arco Orgânico & Lembrancinhas', descricao: 'Paleta personalizada para o tema.', preco: 'Sob consulta', status: 'ativo', imagem_url: '' }
-    ];
-
-    let products = [];
-    let currentDivision = 'sabores';
-    let currentCategory = 'Todas';
-    let cart = [];
+    let produtos = [];
+    let banners = [];
     let bannerIdx = 0;
     let bannerTimer = null;
-    let bannerSlidesData = [];
+    let currentDiv = 'todos';
+    let currentCat = 'Todas';
+    let cart = [];
 
+    const $ = id => document.getElementById(id);
     const esc = s => String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-    const normKey = p => `${String(p.divisao || '').toLowerCase().trim()}::${String(p.nome || '').toLowerCase().replace(/\s+/g, ' ').trim()}`;
-    const parsePrice = p => {
-      const m = String(p || '').replace(/\./g, '').replace(',', '.').match(/[\d.]+/);
-      return m ? parseFloat(m[0]) || 0 : 0;
+    const R = n => (Number(n) || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    const parsePrice = s => {
+      if (typeof s === 'number') return s;
+      const m = String(s || '').replace(/\./g, '').replace(',', '.').match(/\d+(\.\d+)?/);
+      return m ? parseFloat(m[0]) : 0;
     };
-    const fmtBRL = n => (Number(n) || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
-
-    function hojeLocal() {
-      const d = new Date();
-      const y = d.getFullYear();
-      const m = String(d.getMonth() + 1).padStart(2, '0');
-      const day = String(d.getDate()).padStart(2, '0');
-      return `${y}-${m}-${day}`;
-    }
+    const isBolo = p => /bolo/i.test(`${p.categoria || ''} ${p.nome || ''}`);
 
     function showToast(msg) {
-      const t = document.getElementById('toast');
+      const t = $('toast');
       t.textContent = msg;
       t.classList.remove('hidden');
       clearTimeout(t._h);
-      t._h = setTimeout(() => t.classList.add('hidden'), 2400);
+      t._h = setTimeout(() => t.classList.add('hidden'), 2600);
     }
 
-    function initAnalytics() {
-      const gaId = cfg.analytics?.gaMeasurementId;
-      if (gaId && !window.__gaLoaded) {
-        window.__gaLoaded = true;
-        const s = document.createElement('script');
-        s.async = true;
-        s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaId)}`;
-        document.head.appendChild(s);
-        window.dataLayer = window.dataLayer || [];
-        window.gtag = function() { window.dataLayer.push(arguments); };
-        window.gtag('js', new Date());
-        window.gtag('config', gaId, { anonymize_ip: true });
-      }
-      const clarityId = cfg.analytics?.clarityProjectId;
-      if (clarityId && !window.__clarityLoaded) {
-        window.__clarityLoaded = true;
-        (function(c, l, a, r, i, t, y) {
-          c[a] = c[a] || function() { (c[a].q = c[a].q || []).push(arguments); };
-          t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i;
-          y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
-        })(window, document, 'clarity', 'script', clarityId);
-      }
-    }
-
-    function trackEvent(name, params = {}) {
-      if (typeof window.gtag === 'function') window.gtag('event', name, params);
-      if (typeof window.clarity === 'function') window.clarity('set', 'last_event', name);
-    }
-
-    function dedupeProducts(list) {
-      const map = new Map();
-      (list || []).filter(p => p && p.status !== 'pausado').forEach(p => {
-        const k = normKey(p);
-        const prev = map.get(k);
-        if (!prev) {
-          map.set(k, p);
-        } else {
-          const betterImg = p.imagem_url && !prev.imagem_url;
-          const betterStatus = p.status === 'destaque' && prev.status !== 'destaque';
-          if (betterImg || betterStatus) map.set(k, { ...prev, ...p });
-        }
-      });
-      return Array.from(map.values());
-    }
-
-    function applyBrandConfig() {
-      if (cfg.brand?.bannerText) document.getElementById('bannerText').textContent = cfg.brand.bannerText;
-      if (cfg.brand?.instagramHandle) document.getElementById('igHandle').textContent = cfg.brand.instagramHandle;
-      if (cfg.brand?.instagramUrl) document.getElementById('igLink').href = cfg.brand.instagramUrl;
-    }
-
-    // ================= BANNER SAZONAL (5 SLOTS) =================
-    function getSeasonalDefault() {
-      const m = new Date().getMonth() + 1;
-      if (m === 12 || m === 1) {
-        return {
-          tag: 'Fim de Ano & Ano Novo',
-          titulo: 'Encomendas especiais de celebração',
-          subtitulo: 'Bolos, sobremesas e kits para reunir a família em Sorocaba.',
-          imagem_url: '',
-          cta_texto: 'Ver RM Sabores',
-          divisao: 'sabores'
-        };
-      }
-      return {
-        tag: 'RM Sabores & Festa',
-        titulo: 'Sua festa pronta do sabor à decoração',
-        subtitulo: 'Combine doces artesanais com montagem personalizada.',
-        imagem_url: '',
-        cta_texto: 'Explorar catálogo',
-        divisao: 'sabores'
-      };
-    }
-
-    function bannerVigente(b) {
-      if (!b || !b.ativo || !b.titulo) return false;
-      const h = hojeLocal();
-      if (b.data_inicio && h < b.data_inicio) return false;
-      if (b.data_fim && h > b.data_fim) return false;
-      return true;
-    }
-
-    async function loadBannersPublic() {
+    // ================= BANNERS (5 SLOTS) =================
+    async function loadBanners() {
       let list = [];
-      try { list = JSON.parse(localStorage.getItem(BAN_KEY) || '[]'); } catch {}
       if (hasSupabase) {
         try {
-          const { data, error } = await sb
-            .from(cfg.supabase?.bannersTable || 'rm_banners')
-            .select('*')
-            .order('slot', { ascending: true });
-          if (!error && Array.isArray(data) && data.length) list = data;
+          const { data, error } = await sb.from(BAN_TABLE).select('*').order('slot', { ascending: true });
+          if (!error && Array.isArray(data)) list = data;
         } catch {}
       }
-      return list.slice(0, 5).filter(bannerVigente);
+      if (!list.length) {
+        try { list = JSON.parse(localStorage.getItem(BAN_KEY) || '[]'); } catch {}
+      }
+      const today = new Date().toISOString().slice(0, 10);
+      banners = (list || []).filter(b => {
+        if (!b || !b.ativo) return false;
+        if (b.data_inicio && today < b.data_inicio) return false;
+        if (b.data_fim && today > b.data_fim) return false;
+        return Boolean(b.titulo || b.imagem_url);
+      });
+      renderBanner();
     }
 
-    async function buildBannerSlides() {
-      const ativos = await loadBannersPublic();
-      const destaques = products
-        .filter(p => p.status === 'destaque')
-        .slice(0, Math.max(0, 5 - ativos.length))
-        .map(p => ({
-          tag: p.divisao === 'sabores' ? 'Destaque · RM Sabores' : 'Destaque · RM Festa',
-          titulo: p.nome,
-          subtitulo: p.descricao || `${p.categoria || 'Especial'} · ${p.preco || 'Sob consulta'}`,
-          imagem_url: p.imagem_url || '',
-          cta_texto: 'Adicionar ao pedido',
-          productId: p.id
-        }));
+    function renderBanner() {
+      const box = $('bannerCarousel');
+      const dots = $('bannerDots');
+      if (!banners.length) {
+        box.innerHTML = `
+          <div class="w-full p-7 md:p-10 bg-gradient-to-r from-rosa/25 via-creme to-dourado/15 flex flex-col md:flex-row items-center justify-between gap-4">
+            <div class="max-w-xl">
+              <span class="inline-block px-3 py-1 rounded-full text-[11px] font-semibold bg-white text-cafe border border-rosa/40 mb-2">Feito com carinho</span>
+              <h2 class="font-serif text-2xl md:text-4xl font-bold text-cafe">RM Sabores &amp; Festa</h2>
+              <p class="text-sm text-cafe/80 mt-2">Bolos artesanais, docinhos e decoração para deixar a sua comemoração inesquecível.</p>
+              <a href="#guia-bolos" class="inline-flex items-center gap-1.5 mt-4 px-4 py-2 rounded-xl bg-cafe text-white text-xs font-semibold hover:bg-cafeDark transition">
+                Ver guia de tamanhos <i data-lucide="arrow-down" class="w-3.5 h-3.5"></i>
+              </a>
+            </div>
+          </div>`;
+        dots.classList.add('hidden');
+        lucide.createIcons();
+        return;
+      }
 
-      const merged = [...ativos, ...destaques].slice(0, 5);
-      bannerSlidesData = merged.length ? merged : [getSeasonalDefault()];
-      if (bannerIdx >= bannerSlidesData.length) bannerIdx = 0;
-    }
+      if (bannerIdx >= banners.length) bannerIdx = 0;
+      const b = banners[bannerIdx];
+      box.innerHTML = `
+        <div class="relative w-full min-h-[210px] md:min-h-[280px] flex items-center">
+          ${b.imagem_url ? `<img src="${esc(b.imagem_url)}" alt="${esc(b.titulo || 'Banner')}" class="absolute inset-0 w-full h-full object-cover object-center" />
+          <div class="absolute inset-0 bg-gradient-to-r from-cafeDark/75 via-cafeDark/45 to-transparent"></div>` : `<div class="absolute inset-0 bg-gradient-to-r from-rosa/30 via-creme to-dourado/20"></div>`}
+          <div class="relative z-10 p-6 md:p-10 max-w-xl ${b.imagem_url ? 'text-white' : 'text-cafe'}">
+            ${b.tag ? `<span class="inline-block px-3 py-1 rounded-full text-[11px] font-semibold ${b.imagem_url ? 'bg-white/20 backdrop-blur text-white' : 'bg-white text-cafe border border-rosa/40'} mb-2">${esc(b.tag)}</span>` : ''}
+            ${b.titulo ? `<h2 class="font-serif text-2xl md:text-4xl font-bold leading-tight">${esc(b.titulo)}</h2>` : ''}
+            ${b.subtitulo ? `<p class="text-sm mt-2 opacity-90">${esc(b.subtitulo)}</p>` : ''}
+            <button onclick="bannerAction('${esc(b.divisao)}')" class="mt-4 px-4 py-2 rounded-xl ${b.imagem_url ? 'bg-dourado text-white' : 'bg-cafe text-white'} text-xs font-semibold hover:opacity-95 transition">
+              ${esc(b.cta_texto || 'Ver catálogo')}
+            </button>
+          </div>
+        </div>`;
 
-    function startBannerTimer() {
-      clearInterval(bannerTimer);
-      if (bannerSlidesData.length > 1) {
-        bannerTimer = setInterval(() => {
-          bannerIdx = (bannerIdx + 1) % bannerSlidesData.length;
-          paintBannerSlide();
-        }, 5500);
+      if (banners.length > 1) {
+        dots.classList.remove('hidden');
+        dots.innerHTML = banners.map((_, i) => `
+          <button onclick="goBanner(${i})" class="h-2 rounded-full transition-all ${i === bannerIdx ? 'w-6 bg-cafe' : 'w-2 bg-rosa/60'}" aria-label="Banner ${i + 1}"></button>
+        `).join('');
+        clearInterval(bannerTimer);
+        bannerTimer = setInterval(() => { bannerIdx = (bannerIdx + 1) % banners.length; renderBanner(); }, 6000);
+      } else {
+        dots.classList.add('hidden');
       }
     }
 
-    function pauseBanner() { clearInterval(bannerTimer); }
-    function resumeBanner() { startBannerTimer(); }
-
-    function paintBannerSlide() {
-      const wrap = document.getElementById('bannerSlides');
-      const dots = document.getElementById('bannerDots');
-      if (!wrap || !bannerSlidesData.length) return;
-
-      const s = bannerSlidesData[bannerIdx];
-      wrap.innerHTML = `
-        <div class="grid md:grid-cols-12 items-center min-h-[190px] md:min-h-[220px]">
-          <div class="md:col-span-7 p-5 md:p-7 pb-12 md:pb-7 space-y-2">
-            <span class="inline-block px-2.5 py-0.5 rounded-full bg-dourado/25 text-creme text-[11px] font-semibold">
-              ${esc(s.tag || 'Destaque')}
-            </span>
-            <h2 class="font-serif text-2xl md:text-3xl font-bold text-white leading-tight">
-              ${esc(s.titulo)}
-            </h2>
-            <p class="text-xs md:text-sm text-creme/85 max-w-xl">
-              ${esc(s.subtitulo || '')}
-            </p>
-            <div class="pt-1">
-              <button type="button" onclick="handleBannerCta(${bannerIdx})" class="px-4 py-2 rounded-xl bg-dourado text-cafeDark text-xs md:text-sm font-bold hover:opacity-95">
-                ${esc(s.cta_texto || 'Ver catálogo')}
-              </button>
-            </div>
-          </div>
-          <div class="md:col-span-5 min-h-[176px] md:h-full bg-cafeDark/50 overflow-hidden flex items-center justify-center">
-            ${s.imagem_url
-              ? `<img src="${esc(s.imagem_url)}" alt="${esc(s.titulo)}" class="w-full h-full object-cover object-center" fetchpriority="high" />`
-              : `<div class="w-full h-full flex items-center justify-center text-creme/50 text-xs p-4 text-center">Imagem comemorativa ou produto em destaque</div>`}
-          </div>
-        </div>
-      `;
-
-      dots.innerHTML = bannerSlidesData.map((_, i) => `
-        <button type="button" onclick="goBanner(${i})" aria-label="Slide ${i + 1}" class="h-2 rounded-full transition-all ${i === bannerIdx ? 'w-6 bg-dourado' : 'w-2 bg-creme/45'}"></button>
-      `).join('');
+    function goBanner(i) { bannerIdx = i; renderBanner(); }
+    function bannerAction(div) {
+      if (div === 'pedido') return openCart();
+      setDiv(div === 'festa' ? 'festa' : 'sabores');
+      document.getElementById('catalogo').scrollIntoView({ behavior: 'smooth' });
     }
 
-    async function renderFeaturedBanner() {
-      await buildBannerSlides();
-      paintBannerSlide();
-      startBannerTimer();
-    }
-
-    function handleBannerCta(idx) {
-      const s = bannerSlidesData[idx];
-      if (!s) return;
-      trackEvent('banner_cta_click', { title: s.titulo, index: idx });
-      if (s.productId) return addToCart(s.productId);
-      if (s.divisao === 'pedido') return toggleCart(true);
-      if (s.divisao) selectDivision(s.divisao, true);
-    }
-
-    function goBanner(i) {
-      bannerIdx = (i + bannerSlidesData.length) % bannerSlidesData.length;
-      paintBannerSlide();
-      startBannerTimer();
-    }
-    function nextBanner() { goBanner(bannerIdx + 1); }
-    function prevBanner() { goBanner(bannerIdx - 1); }
-
-    // ================= CATÁLOGO =================
-    async function loadProducts() {
-      let local = [];
-      try { local = JSON.parse(localStorage.getItem(PROD_KEY) || '[]'); } catch {}
-
+    // ================= PRODUTOS =================
+    async function loadProdutos() {
+      let list = [];
       if (hasSupabase) {
         try {
-          const { data, error } = await sb.from(cfg.supabase.table || 'rm_produtos').select('*').neq('status', 'pausado');
-          if (!error && Array.isArray(data) && data.length) {
-            products = dedupeProducts(data);
-            renderCatalog();
-            await renderFeaturedBanner();
-            return;
-          }
-        } catch (e) {
-          console.warn('Fallback local ativado:', e);
-        }
+          const { data, error } = await sb.from(PROD_TABLE).select('*').neq('status', 'pausado').order('created_at', { ascending: false });
+          if (!error && Array.isArray(data)) list = data;
+        } catch {}
       }
-
-      const activeLocal = dedupeProducts(local);
-      products = activeLocal.length ? activeLocal : dedupeProducts(FALLBACK_PRODUCTS);
-      renderCatalog();
-      await renderFeaturedBanner();
+      if (!list.length) {
+        try { list = JSON.parse(localStorage.getItem(LOCAL_KEY) || '[]').filter(p => p.status !== 'pausado'); } catch {}
+      }
+      // Remove eventuais duplicados por nome + divisão
+      const seen = new Set();
+      produtos = (list || []).filter(p => {
+        const k = `${String(p.divisao || '').toLowerCase()}|${String(p.nome || '').trim().toLowerCase()}`;
+        if (seen.has(k)) return false;
+        seen.add(k);
+        return true;
+      });
+      renderCategories();
+      renderProdutos();
     }
 
-    function selectDivision(div, shouldScroll = false) {
-      currentDivision = div;
-      currentCategory = 'Todas';
-      document.getElementById('tabSabores').className = div === 'sabores'
-        ? 'px-4 py-2 rounded-xl text-sm font-semibold bg-cafe text-white'
-        : 'px-4 py-2 rounded-xl text-sm font-semibold text-cafe hover:bg-rosa/15';
-      document.getElementById('tabFesta').className = div === 'festa'
-        ? 'px-4 py-2 rounded-xl text-sm font-semibold bg-cafe text-white'
-        : 'px-4 py-2 rounded-xl text-sm font-semibold text-cafe hover:bg-rosa/15';
-      trackEvent('select_division', { division: div });
-      renderCatalog();
-      if (shouldScroll) document.getElementById('catalogo').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    function setDiv(div) {
+      currentDiv = div;
+      currentCat = 'Todas';
+      document.querySelectorAll('.div-btn').forEach(b => {
+        b.className = b.dataset.div === div
+          ? 'div-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-cafe text-white transition'
+          : 'div-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-cafe hover:bg-rosa/10 transition';
+      });
+      renderCategories();
+      renderProdutos();
     }
 
-    function clearFilters() {
-      document.getElementById('catalogSearch').value = '';
-      currentCategory = 'Todas';
-      renderCatalog();
-    }
+    document.querySelectorAll('.div-btn').forEach(b => b.addEventListener('click', () => setDiv(b.dataset.div)));
+    $('searchInput').addEventListener('input', renderProdutos);
 
-    function renderCatalog() {
-      const q = (document.getElementById('catalogSearch').value || '').trim().toLowerCase();
-      const byDiv = products.filter(p => p.divisao === currentDivision);
-      const cats = ['Todas', ...new Set(byDiv.map(p => p.categoria).filter(Boolean))];
-
-      document.getElementById('clearFiltersBtn').classList.toggle('hidden', !q && currentCategory === 'Todas');
-      document.getElementById('categoryPills').innerHTML = cats.map(c => `
-        <button onclick="currentCategory='${esc(c)}';renderCatalog()" class="px-3 py-1 rounded-full text-xs font-medium border ${currentCategory === c ? 'bg-dourado text-white border-dourado' : 'bg-white text-cafe border-rosa/40'}">${esc(c)}</button>
+    function renderCategories() {
+      const base = produtos.filter(p => currentDiv === 'todos' || p.divisao === currentDiv);
+      const cats = ['Todas', ...new Set(base.map(p => String(p.categoria || '').trim()).filter(Boolean))];
+      $('categoryPills').innerHTML = cats.map(c => `
+        <button onclick="currentCat=${JSON.stringify(c)};renderCategories();renderProdutos()" class="px-3.5 py-1.5 rounded-full text-xs font-semibold border transition ${currentCat === c ? 'bg-dourado text-white border-dourado' : 'bg-white text-cafe border-rosa/40 hover:bg-rosa/10'}">
+          ${esc(c)}
+        </button>
       `).join('');
+    }
 
-      const list = byDiv
-        .filter(p => (currentCategory === 'Todas' || p.categoria === currentCategory) && (!q || `${p.nome} ${p.descricao}`.toLowerCase().includes(q)))
-        .sort((a, b) => (b.status === 'destaque' ? 1 : 0) - (a.status === 'destaque' ? 1 : 0));
+    function renderProdutos() {
+      const q = $('searchInput').value.trim().toLowerCase();
+      const list = produtos
+        .filter(p => (currentDiv === 'todos' || p.divisao === currentDiv) && (currentCat === 'Todas' || String(p.categoria || '').trim() === currentCat) && (!q || `${p.nome} ${p.categoria} ${p.descricao}`.toLowerCase().includes(q)))
+        .sort((a, b) => (b.status === 'destaque') - (a.status === 'destaque'));
 
-      document.getElementById('catalogCount').textContent = `${list.length} ${list.length === 1 ? 'item' : 'itens'}`;
-
-      document.getElementById('catalogGrid').innerHTML = list.length ? list.map(p => `
-        <article class="bg-white rounded-2xl border border-rosa/30 overflow-hidden flex flex-col">
-          ${p.imagem_url
-            ? `<div class="w-full aspect-[4/3] bg-creme overflow-hidden">
-                 <img src="${esc(p.imagem_url)}" alt="${esc(p.nome)}" class="w-full h-full object-cover object-center" loading="lazy" />
-               </div>`
-            : `<div class="w-full aspect-[4/3] bg-creme flex items-center justify-center text-cafe/40 text-xs">${p.divisao === 'sabores' ? 'RM Sabores' : 'RM Festa'}</div>`}
-          <div class="p-3.5 flex-1 flex flex-col">
-            <div class="flex items-center justify-between gap-1 text-[11px] text-cafe/60">
-              <span>${esc(p.categoria || '')}</span>
-              ${p.status === 'destaque' ? '<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-semibold">Destaque</span>' : ''}
+      $('emptyState').classList.toggle('hidden', list.length > 0);
+      $('productsGrid').innerHTML = list.map(p => {
+        const bolo = isBolo(p);
+        return `
+          <article class="bg-white rounded-3xl border border-rosa/30 overflow-hidden shadow-sm hover:shadow-md transition flex flex-col">
+            <div class="relative aspect-[4/3] bg-creme overflow-hidden">
+              ${p.imagem_url
+                ? `<img src="${esc(p.imagem_url)}" alt="${esc(p.nome)}" class="w-full h-full object-cover object-center" loading="lazy" />`
+                : `<div class="w-full h-full flex items-center justify-center text-cafe/35 text-xs">Sem imagem</div>`}
+              ${p.status === 'destaque' ? `<span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[10px] font-bold bg-dourado text-white shadow">Destaque</span>` : ''}
             </div>
-            <h3 class="font-semibold text-cafe text-sm mt-1">${esc(p.nome)}</h3>
-            <p class="text-xs text-cafe/70 mt-1 flex-1">${esc(p.descricao || '')}</p>
-            <div class="flex items-center justify-between mt-3 pt-2.5 border-t border-rosa/20">
-              <span class="text-sm font-bold text-dourado">${esc(p.preco || 'Sob consulta')}</span>
-              <button onclick="addToCart('${esc(p.id)}')" class="px-3 py-1.5 rounded-lg bg-cafe text-white text-xs font-semibold hover:bg-cafeDark">+ Adicionar</button>
+            <div class="p-4 flex-1 flex flex-col">
+              <div class="flex items-center justify-between gap-2 text-[11px] text-cafe/65 mb-1">
+                <span>${esc(p.categoria || 'Catálogo')}</span>
+                ${bolo ? `<a href="#guia-bolos" class="text-dourado hover:underline font-medium">Ver fatias</a>` : ''}
+              </div>
+              <h3 class="font-serif text-lg font-bold text-cafe leading-snug">${esc(p.nome)}</h3>
+              ${p.descricao ? `<p class="text-xs text-cafe/75 mt-1.5 line-clamp-3 flex-1">${esc(p.descricao)}</p>` : '<div class="flex-1"></div>'}
+              ${bolo ? `
+                <div class="mt-3">
+                  <select id="sz_${esc(p.id)}" class="w-full px-2.5 py-1.5 rounded-xl border border-rosa/40 bg-creme/50 text-xs text-cafe font-medium">
+                    <option value="">Tamanho: Consultar</option>
+                    <option value="PP (10 cm · até 6 fatias)">PP — 10 cm (até 6 fatias)</option>
+                    <option value="P (15 cm · até 14 fatias)">P — 15 cm (até 14 fatias)</option>
+                    <option value="M (20 cm · até 28 fatias)">M — 20 cm (até 28 fatias)</option>
+                    <option value="G (25 cm · até 42 fatias)">G — 25 cm (até 42 fatias)</option>
+                  </select>
+                </div>` : ''}
+              <div class="flex items-center justify-between gap-2 mt-3 pt-3 border-t border-rosa/20">
+                <span class="text-sm font-bold text-dourado">${esc(p.preco || 'Sob consulta')}</span>
+                <button onclick="addToCart('${esc(p.id)}')" class="px-3.5 py-2 rounded-xl bg-cafe text-white text-xs font-semibold hover:bg-cafeDark transition">
+                  + Adicionar
+                </button>
+              </div>
             </div>
-          </div>
-        </article>
-      `).join('') : '<p class="col-span-full text-sm text-cafe/60 py-8 text-center">Nenhum item encontrado nesta categoria.</p>';
+          </article>`;
+      }).join('');
+    }
+
+    // ================= CARRINHO & WHATSAPP =================
+    function loadCart() {
+      try { cart = JSON.parse(localStorage.getItem(CART_KEY) || '[]'); } catch { cart = []; }
+      updateCartBadge();
+    }
+    function saveCart() {
+      localStorage.setItem(CART_KEY, JSON.stringify(cart));
+      updateCartBadge();
+      renderCart();
+    }
+    function updateCartBadge() {
+      $('cartCount').textContent = cart.reduce((a, i) => a + (i.qtd || 1), 0);
+    }
+    function addToCart(id) {
+      const p = produtos.find(x => String(x.id) === String(id));
+      if (!p) return;
+      const sel = $('sz_' + id);
+      const tamanho = sel ? sel.value : '';
+      const key = `${p.id}|${tamanho}`;
+      const ex = cart.find(i => i.key === key);
+      if (ex) ex.qtd += 1;
+      else cart.push({ key, id: p.id, nome: p.nome, precoStr: p.preco || 'Sob consulta', preco: parsePrice(p.preco), tamanho, qtd: 1 });
+      saveCart();
+      showToast(`"${p.nome}" adicionado ao pedido!`);
+    }
+    function changeQty(key, delta) {
+      cart = cart.map(i => i.key === key ? { ...i, qtd: i.qtd + delta } : i).filter(i => i.qtd > 0);
+      saveCart();
+    }
+    function openCart() {
+      renderCart();
+      $('cartDrawer').classList.remove('hidden');
+      $('cartDrawer').classList.add('flex');
       lucide.createIcons();
     }
-
-    // ================= PEDIDO & ESTOQUE =================
-    function addToCart(id) {
-      const prod = products.find(p => String(p.id) === String(id));
-      if (!prod) return;
-      const existing = cart.find(i => i.id === prod.id);
-      if (existing) existing.qtd += 1;
-      else cart.push({ id: prod.id, nome: prod.nome, divisao: prod.divisao, precoUnit: parsePrice(prod.preco), precoLabel: prod.preco || 'Sob consulta', qtd: 1 });
-      trackEvent('add_to_cart', { item_name: prod.nome, division: prod.divisao });
-      renderCart();
-      showToast(`Adicionado: ${prod.nome}`);
+    function closeCart() {
+      $('cartDrawer').classList.add('hidden');
+      $('cartDrawer').classList.remove('flex');
     }
-
-    function changeQty(idx, delta) {
-      cart[idx].qtd += delta;
-      if (cart[idx].qtd <= 0) cart.splice(idx, 1);
-      renderCart();
-    }
-
-    function toggleCart(open) {
-      document.getElementById('cartDrawer').classList.toggle('hidden', !open);
-      if (open) trackEvent('begin_checkout', { items_count: cart.reduce((a, i) => a + i.qtd, 0) });
-      renderCart();
-    }
-
     function renderCart() {
-      const totalQtd = cart.reduce((a, i) => a + i.qtd, 0);
-      const totalVal = cart.reduce((a, i) => a + i.qtd * i.precoUnit, 0);
-      document.getElementById('cartCount').textContent = totalQtd;
-      document.getElementById('cartTotal').textContent = fmtBRL(totalVal);
-
-      document.getElementById('cartItems').innerHTML = cart.length ? cart.map((i, idx) => `
-        <div class="bg-white rounded-xl p-3 border border-rosa/30 flex items-center justify-between gap-2 text-xs">
+      const box = $('cartItems');
+      if (!cart.length) {
+        box.innerHTML = '<p class="text-sm text-cafe/60 text-center py-10">Seu pedido ainda está vazio.</p>';
+        $('cartTotal').textContent = 'R$ 0,00';
+        return;
+      }
+      const total = cart.reduce((a, i) => a + (i.preco * i.qtd), 0);
+      $('cartTotal').textContent = total > 0 ? R(total) : 'Sob consulta';
+      box.innerHTML = cart.map(i => `
+        <div class="p-3 rounded-2xl bg-creme/60 border border-rosa/30 flex items-start justify-between gap-2">
           <div>
-            <div class="font-semibold text-cafe">${esc(i.nome)}</div>
-            <div class="text-cafe/60">${esc(i.precoLabel)}</div>
+            <p class="text-sm font-semibold text-cafe">${esc(i.nome)}</p>
+            ${i.tamanho ? `<p class="text-[11px] text-dourado font-medium">${esc(i.tamanho)}</p>` : ''}
+            <p class="text-xs text-cafe/70 mt-0.5">${i.preco > 0 ? R(i.preco) : esc(i.precoStr)}</p>
           </div>
           <div class="flex items-center gap-1.5">
-            <button onclick="changeQty(${idx}, -1)" class="w-6 h-6 rounded bg-creme border border-rosa/40">-</button>
-            <span class="font-bold w-5 text-center">${i.qtd}</span>
-            <button onclick="changeQty(${idx}, 1)" class="w-6 h-6 rounded bg-creme border border-rosa/40">+</button>
+            <button onclick="changeQty('${esc(i.key)}', -1)" class="w-7 h-7 rounded-lg bg-white border border-rosa/40 text-cafe font-bold">-</button>
+            <span class="w-6 text-center text-xs font-bold">${i.qtd}</span>
+            <button onclick="changeQty('${esc(i.key)}', 1)" class="w-7 h-7 rounded-lg bg-white border border-rosa/40 text-cafe font-bold">+</button>
           </div>
         </div>
-      `).join('') : '<p class="text-xs text-cafe/60 text-center py-6">Seu pedido está vazio. Adicione itens do catálogo.</p>';
+      `).join('');
     }
 
-    function calcularFaltasEstoque(itens) {
-      let estItems = [];
-      try { estItems = JSON.parse(localStorage.getItem(EST_KEY) || '{}').items || []; } catch {}
-      const lembretes = [];
-      itens.forEach(it => {
-        const match = estItems.find(e => String(e.nome || '').toLowerCase() === String(it.nome || '').toLowerCase());
-        const disp = match ? Number(match.qtd || 0) : 0;
-        const falta = Math.max(0, +(it.qtd - disp).toFixed(3));
-        if (!match || falta > 0) {
-          lembretes.push({
-            id: 'lem_' + Math.random().toString(36).slice(2, 8),
-            itemNome: match ? match.nome : it.nome,
-            unidade: match ? (match.unid || 'un') : 'un',
-            qtdPedida: it.qtd,
-            qtdDisponivel: disp,
-            qtdFaltante: falta > 0 ? falta : it.qtd,
-            motivo: !match ? 'Item sem cadastro no estoque' : 'Saldo insuficiente no estoque',
-            resolvido: false
-          });
-        }
-      });
-      return lembretes;
-    }
+    $('checkoutForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      if (!cart.length) return showToast('Adicione pelo menos 1 item ao pedido.');
+      const nome = $('cliNome').value.trim();
+      const data = $('cliData').value;
+      const obs = $('cliObs').value.trim();
+      const total = cart.reduce((a, i) => a + (i.preco * i.qtd), 0);
+      const codigo = 'RM-' + Math.floor(1000 + Math.random() * 9000);
 
-    async function confirmarPedidoSite() {
-      if (!cart.length) return showToast('Adicione ao menos um item ao pedido.');
-      const nome = (document.getElementById('cliNome').value || 'Cliente Site').trim();
-      const fone = (document.getElementById('cliFone').value || '').replace(/\D/g, '');
-      const dataEntrega = document.getElementById('cliData').value || '';
-      const obs = (document.getElementById('cliObs').value || '').trim();
-      const total = cart.reduce((a, i) => a + i.qtd * i.precoUnit, 0);
-      const divisoes = [...new Set(cart.map(i => i.divisao))];
-
-      const pedido = {
+      const novoPedido = {
         id: 'ped_' + Date.now(),
-        codigo: 'RM-' + String(Date.now()).slice(-5),
+        codigo,
         cliente_nome: nome,
-        cliente_telefone: fone,
-        data_entrega: dataEntrega,
+        data_entrega: data || null,
         observacoes: obs,
-        divisao: divisoes.length > 1 ? 'misto' : (divisoes[0] || 'misto'),
-        itens: cart.map(i => ({ id: i.id, nome: i.nome, qtd: i.qtd, preco: i.precoUnit, divisao: i.divisao })),
+        itens: cart.map(i => ({ nome: i.tamanho ? `${i.nome} [${i.tamanho}]` : i.nome, qtd: i.qtd, preco: i.preco })),
         total,
-        status: 'confirmado',
-        lembretes_falta: calcularFaltasEstoque(cart),
+        status: 'novo',
+        lembretes_falta: [],
         created_at: new Date().toISOString()
       };
 
-      let lista = [];
-      try { lista = JSON.parse(localStorage.getItem(PED_KEY) || '[]'); } catch {}
-      lista.unshift(pedido);
-      localStorage.setItem(PED_KEY, JSON.stringify(lista));
-
+      try {
+        const local = JSON.parse(localStorage.getItem(PED_KEY) || '[]');
+        local.unshift(novoPedido);
+        localStorage.setItem(PED_KEY, JSON.stringify(local));
+      } catch {}
       if (hasSupabase) {
-        try { await sb.from(cfg.supabase.ordersTable || 'rm_pedidos').insert([pedido]); } catch (e) { console.warn(e); }
+        try { await sb.from(PED_TABLE).insert([novoPedido]); } catch {}
       }
 
-      trackEvent('confirm_order', { order_code: pedido.codigo, value: total, currency: 'BRL' });
-
-      const linhas = [
-        `Olá! Confirmei o pedido *${pedido.codigo}* na *RM Sabores & Festa*:`,
-        `Cliente: ${nome}`,
-        dataEntrega ? `Data: ${dataEntrega.split('-').reverse().join('/')}` : '',
-        ...cart.map(i => `• ${i.qtd}x ${i.nome}`),
-        `Estimativa: ${fmtBRL(total)}`,
-        obs ? `Obs: ${obs}` : ''
+      const linhas = cart.map(i => `• ${i.qtd}x ${i.nome}${i.tamanho ? ` — ${i.tamanho}` : ''}`);
+      const msg = [
+        `Olá! Gostaria de fazer um pedido (*${codigo}*):`,
+        '',
+        ...linhas,
+        '',
+        total > 0 ? `*Total estimado:* ${R(total)}` : '*Valores:* Sob consulta',
+        `*Nome:* ${nome}`,
+        data ? `*Data:* ${data.split('-').reverse().join('/')}` : '',
+        obs ? `*Observações:* ${obs}` : ''
       ].filter(Boolean).join('\n');
 
-      const zap = (cfg.brand?.whatsappNumber || '').replace(/\D/g, '');
-      const url = `https://wa.me/${zap}?text=${encodeURIComponent(linhas)}`;
-
-      const fb = document.getElementById('orderFeedback');
-      fb.textContent = `Pedido ${pedido.codigo} confirmado e registrado!`;
-      fb.classList.remove('hidden');
-
+      window.open(`https://wa.me/${WHATSAPP_NUM}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
       cart = [];
-      renderCart();
-      window.open(url, '_blank', 'noopener');
+      saveCart();
+      closeCart();
+      $('checkoutForm').reset();
+      showToast('Pedido salvo e aberto no WhatsApp!');
+    });
+
+    // ================= MODAL GUIA DE BOLOS =================
+    function openGuiaModal() {
+      $('guiaModal').classList.remove('hidden');
+      $('guiaModal').classList.add('flex');
+      lucide.createIcons();
+    }
+    function closeGuiaModal() {
+      $('guiaModal').classList.add('hidden');
+      $('guiaModal').classList.remove('flex');
     }
 
-    initAnalytics();
-    applyBrandConfig();
-    loadProducts();
-    renderCart();
+    $('anoAtual').textContent = new Date().getFullYear();
+    loadCart();
+    loadBanners();
+    loadProdutos();
     lucide.createIcons();
   </script>
 </body>
