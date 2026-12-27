@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-PT">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -615,7 +615,9 @@
     }
 
     function cleanHashToken() {
-      if (window.location.hash && window.location.hash.includes('access_token=')) {
+      const hasHash = window.location.hash && window.location.hash.includes('access_token=');
+      const hasCode = new URLSearchParams(window.location.search).has('code');
+      if (hasHash || hasCode) {
         try { history.replaceState(null, '', getAdminRedirectUrl()); } catch {}
       }
     }
@@ -645,7 +647,7 @@
       if (rec && rec.ativo === false) {
         await sb.auth.signOut();
         sessionStorage.removeItem(MFA_KEY);
-        $('loginError').textContent = 'Este usuário está desativado.';
+        $('loginError').textContent = 'Este utilizador está desativado.';
         $('loginError').classList.remove('hidden');
         showStep1();
         return false;
@@ -662,9 +664,14 @@
         showForcePassword(email);
         return false;
       }
-      const cameFromMagicLink = sourceEvent === 'SIGNED_IN' && window.location.hash.includes('access_token=');
+
+      const hasAuthCallback =
+        sourceEvent === 'SIGNED_IN' ||
+        window.location.hash.includes('access_token=') ||
+        new URLSearchParams(window.location.search).has('code');
+
       const verifiedFor = sessionStorage.getItem(MFA_KEY);
-      if (verifiedFor === email || cameFromMagicLink) {
+      if (verifiedFor === email || hasAuthCallback) {
         sessionStorage.setItem(MFA_KEY, email);
         enterAdmin(email);
         return true;
@@ -680,6 +687,10 @@
       }
       if (cfg.adminEmail) $('emailInput').value = cfg.adminEmail;
 
+      const hasCallbackInUrl =
+        window.location.hash.includes('access_token=') ||
+        new URLSearchParams(window.location.search).has('code');
+
       sb.auth.onAuthStateChange(async (event, session) => {
         if (event === 'SIGNED_IN' || event === 'TOKEN_REFRESHED') {
           await handleAuthenticatedSession(session, event);
@@ -687,7 +698,7 @@
       });
 
       const { data: { session } } = await sb.auth.getSession();
-      const ok = await handleAuthenticatedSession(session, window.location.hash.includes('access_token=') ? 'SIGNED_IN' : '');
+      const ok = await handleAuthenticatedSession(session, hasCallbackInUrl ? 'SIGNED_IN' : '');
       if (!ok && $('forcePasswordForm').classList.contains('hidden')) showStep1();
     }
 
@@ -698,7 +709,7 @@
       const btn = $('loginSubmitBtn');
       $('loginError').classList.add('hidden');
       btn.disabled = true;
-      btn.textContent = 'Validando senha...';
+      btn.textContent = 'A validar senha...';
       try {
         const { data, error } = await sb.auth.signInWithPassword({ email, password });
         if (error) throw error;
@@ -706,7 +717,7 @@
         const rec = await getUserRecord(data.user.email);
         if (rec && rec.ativo === false) {
           await sb.auth.signOut();
-          throw new Error('Este usuário está desativado.');
+          throw new Error('Este utilizador está desativado.');
         }
         if (!rec && !isAuthorizedByConfig(data.user.email)) {
           await sb.auth.signOut();
@@ -741,7 +752,7 @@
         return;
       }
       btn.disabled = true;
-      btn.textContent = 'Atualizando senha...';
+      btn.textContent = 'A atualizar senha...';
       try {
         const { error } = await sb.auth.updateUser({ password: p1 });
         if (error) throw error;
@@ -777,7 +788,7 @@
       const btn = $('otpSubmitBtn');
       $('otpError').classList.add('hidden');
       btn.disabled = true;
-      btn.textContent = 'Verificando...';
+      btn.textContent = 'A verificar...';
       try {
         const { data, error } = await sb.auth.verifyOtp({
           email: pendingEmail,
@@ -867,7 +878,7 @@
           .upsert([{ nome, email, perfil, ativo: true, primeiro_acesso: true }], { onConflict: 'email' })
           .select()
           .maybeSingle();
-        if (error) return showToast('Erro ao salvar usuário: ' + error.message);
+        if (error) return showToast('Erro ao salvar utilizador: ' + error.message);
         if (data) novo.id = data.id;
       }
 
@@ -884,7 +895,7 @@
       $('tempInviteBox').classList.remove('hidden');
       $('userForm').reset();
       renderUsuarios();
-      showToast('Usuário cadastrado! Copie a senha temporária.');
+      showToast('Utilizador cadastrado! Copie a senha temporária.');
     });
 
     function copiarConvite() {
@@ -913,7 +924,7 @@
     }
 
     async function deleteUsuario(id) {
-      if (!confirm('Excluir este usuário admin?')) return;
+      if (!confirm('Excluir este utilizador admin?')) return;
       if (hasSupabase) {
         const { error } = await sb.from(USR_TABLE).delete().eq('id', id);
         if (error) return showToast('Erro: ' + error.message);
@@ -921,7 +932,7 @@
       usuarios = usuarios.filter(u => u.id !== id);
       localStorage.setItem(USR_KEY, JSON.stringify(usuarios));
       renderUsuarios();
-      showToast('Usuário removido.');
+      showToast('Utilizador removido.');
     }
 
     function renderUsuarios() {
@@ -943,7 +954,7 @@
             <button onclick="deleteUsuario('${u.id}')" class="p-1.5 rounded-lg bg-red-50 text-red-600 hover:bg-red-100"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
           </div>
         </div>
-      `).join('') : '<div class="bg-white rounded-2xl p-6 text-center text-xs text-cafe/60 border border-dashed border-rosa/40">Nenhum usuário cadastrado.</div>';
+      `).join('') : '<div class="bg-white rounded-2xl p-6 text-center text-xs text-cafe/60 border border-dashed border-rosa/40">Nenhum utilizador cadastrado.</div>';
       lucide.createIcons();
     }
 
@@ -991,7 +1002,7 @@
       e.preventDefault();
       const btn = $('saveBtn');
       btn.disabled = true;
-      btn.textContent = 'Salvando...';
+      btn.textContent = 'A guardar...';
       try {
         const id = $('prodId').value;
         const file = $('prodFile').files[0];
@@ -1027,7 +1038,7 @@
         await loadProdutos();
         showToast(id ? 'Produto atualizado!' : 'Produto cadastrado!');
       } catch (err) {
-        showToast(err.message || 'Erro ao salvar.');
+        showToast(err.message || 'Erro ao guardar.');
       } finally {
         btn.disabled = false;
         btn.innerHTML = '<i data-lucide="save" class="w-4 h-4"></i> Salvar Produto';
@@ -1622,7 +1633,7 @@
       localStorage.setItem(BAN_KEY, JSON.stringify(banners));
       if (hasSupabase) {
         const { error } = await sb.from(BAN_TABLE).upsert(banners, { onConflict: 'slot' });
-        if (error) return showToast('Salvo local, erro no Supabase: ' + error.message);
+        if (error) return showToast('Guardado local, erro no Supabase: ' + error.message);
       }
       showToast('5 banners salvos!');
     }
