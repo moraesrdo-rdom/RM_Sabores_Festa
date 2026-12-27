@@ -99,6 +99,25 @@
     </div>
   </header>
 
+  <!-- Banner de Destaques & Datas Comemorativas (até 5 slots) -->
+  <section id="featuredBanner" aria-label="Destaques e datas comemorativas" class="max-w-6xl mx-auto px-4 pt-4">
+    <div
+      onmouseenter="pauseBanner()"
+      onmouseleave="resumeBanner()"
+      class="relative overflow-hidden rounded-2xl border border-rosa/40 bg-cafe text-creme shadow-sm"
+    >
+      <div id="bannerSlides" class="relative min-h-[190px] md:min-h-[220px]"></div>
+
+      <div class="absolute bottom-3 left-4 right-4 flex items-center justify-between gap-3 z-10">
+        <div id="bannerDots" class="flex items-center gap-1.5"></div>
+        <div class="flex items-center gap-1.5">
+          <button type="button" onclick="prevBanner()" aria-label="Slide anterior" class="w-8 h-8 rounded-full bg-creme/90 text-cafeDark hover:bg-white flex items-center justify-center text-sm font-bold">‹</button>
+          <button type="button" onclick="nextBanner()" aria-label="Próximo slide" class="w-8 h-8 rounded-full bg-creme/90 text-cafeDark hover:bg-white flex items-center justify-center text-sm font-bold">›</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Hero Enxuto -->
   <section id="topo" class="max-w-6xl mx-auto px-4 py-8 md:py-10 grid md:grid-cols-12 gap-6 items-center">
     <div class="md:col-span-7 space-y-3">
@@ -266,6 +285,7 @@
     const PROD_KEY = 'rm_sabores_festa_produtos_v1';
     const PED_KEY = 'rm_sabores_festa_pedidos_v1';
     const EST_KEY = 'rm_sabores_festa_estoque_v1';
+    const BAN_KEY = 'rm_sabores_festa_banners_v1';
     const hasSupabase = Boolean(cfg.supabase?.url && cfg.supabase?.anonKey && window.supabase);
     const sb = hasSupabase ? window.supabase.createClient(cfg.supabase.url, cfg.supabase.anonKey) : null;
 
@@ -280,6 +300,9 @@
     let currentDivision = 'sabores';
     let currentCategory = 'Todas';
     let cart = [];
+    let bannerIdx = 0;
+    let bannerTimer = null;
+    let bannerSlidesData = [];
 
     const esc = s => String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const normKey = p => `${String(p.divisao || '').toLowerCase().trim()}::${String(p.nome || '').toLowerCase().replace(/\s+/g, ' ').trim()}`;
@@ -289,6 +312,14 @@
     };
     const fmtBRL = n => (Number(n) || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 
+    function hojeLocal() {
+      const d = new Date();
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
     function showToast(msg) {
       const t = document.getElementById('toast');
       t.textContent = msg;
@@ -297,7 +328,6 @@
       t._h = setTimeout(() => t.classList.add('hidden'), 2400);
     }
 
-    // Telemetria opcional pronta para GA4 e Microsoft Clarity
     function initAnalytics() {
       const gaId = cfg.analytics?.gaMeasurementId;
       if (gaId && !window.__gaLoaded) {
@@ -349,6 +379,145 @@
       if (cfg.brand?.instagramUrl) document.getElementById('igLink').href = cfg.brand.instagramUrl;
     }
 
+    // ================= BANNER SAZONAL (5 SLOTS) =================
+    function getSeasonalDefault() {
+      const m = new Date().getMonth() + 1;
+      if (m === 12 || m === 1) {
+        return {
+          tag: 'Fim de Ano & Ano Novo',
+          titulo: 'Encomendas especiais de celebração',
+          subtitulo: 'Bolos, sobremesas e kits para reunir a família em Sorocaba.',
+          imagem_url: '',
+          cta_texto: 'Ver RM Sabores',
+          divisao: 'sabores'
+        };
+      }
+      return {
+        tag: 'RM Sabores & Festa',
+        titulo: 'Sua festa pronta do sabor à decoração',
+        subtitulo: 'Combine doces artesanais com montagem personalizada.',
+        imagem_url: '',
+        cta_texto: 'Explorar catálogo',
+        divisao: 'sabores'
+      };
+    }
+
+    function bannerVigente(b) {
+      if (!b || !b.ativo || !b.titulo) return false;
+      const h = hojeLocal();
+      if (b.data_inicio && h < b.data_inicio) return false;
+      if (b.data_fim && h > b.data_fim) return false;
+      return true;
+    }
+
+    async function loadBannersPublic() {
+      let list = [];
+      try { list = JSON.parse(localStorage.getItem(BAN_KEY) || '[]'); } catch {}
+      if (hasSupabase) {
+        try {
+          const { data, error } = await sb
+            .from(cfg.supabase?.bannersTable || 'rm_banners')
+            .select('*')
+            .order('slot', { ascending: true });
+          if (!error && Array.isArray(data) && data.length) list = data;
+        } catch {}
+      }
+      return list.slice(0, 5).filter(bannerVigente);
+    }
+
+    async function buildBannerSlides() {
+      const ativos = await loadBannersPublic();
+      const destaques = products
+        .filter(p => p.status === 'destaque')
+        .slice(0, Math.max(0, 5 - ativos.length))
+        .map(p => ({
+          tag: p.divisao === 'sabores' ? 'Destaque · RM Sabores' : 'Destaque · RM Festa',
+          titulo: p.nome,
+          subtitulo: p.descricao || `${p.categoria || 'Especial'} · ${p.preco || 'Sob consulta'}`,
+          imagem_url: p.imagem_url || '',
+          cta_texto: 'Adicionar ao pedido',
+          productId: p.id
+        }));
+
+      const merged = [...ativos, ...destaques].slice(0, 5);
+      bannerSlidesData = merged.length ? merged : [getSeasonalDefault()];
+      if (bannerIdx >= bannerSlidesData.length) bannerIdx = 0;
+    }
+
+    function startBannerTimer() {
+      clearInterval(bannerTimer);
+      if (bannerSlidesData.length > 1) {
+        bannerTimer = setInterval(() => {
+          bannerIdx = (bannerIdx + 1) % bannerSlidesData.length;
+          paintBannerSlide();
+        }, 5500);
+      }
+    }
+
+    function pauseBanner() { clearInterval(bannerTimer); }
+    function resumeBanner() { startBannerTimer(); }
+
+    function paintBannerSlide() {
+      const wrap = document.getElementById('bannerSlides');
+      const dots = document.getElementById('bannerDots');
+      if (!wrap || !bannerSlidesData.length) return;
+
+      const s = bannerSlidesData[bannerIdx];
+      wrap.innerHTML = `
+        <div class="grid md:grid-cols-12 items-center min-h-[190px] md:min-h-[220px]">
+          <div class="md:col-span-7 p-5 md:p-7 pb-12 md:pb-7 space-y-2">
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-dourado/25 text-creme text-[11px] font-semibold">
+              ${esc(s.tag || 'Destaque')}
+            </span>
+            <h2 class="font-serif text-2xl md:text-3xl font-bold text-white leading-tight">
+              ${esc(s.titulo)}
+            </h2>
+            <p class="text-xs md:text-sm text-creme/85 max-w-xl">
+              ${esc(s.subtitulo || '')}
+            </p>
+            <div class="pt-1">
+              <button type="button" onclick="handleBannerCta(${bannerIdx})" class="px-4 py-2 rounded-xl bg-dourado text-cafeDark text-xs md:text-sm font-bold hover:opacity-95">
+                ${esc(s.cta_texto || 'Ver catálogo')}
+              </button>
+            </div>
+          </div>
+          <div class="md:col-span-5 h-44 md:h-full bg-cafeDark/50 overflow-hidden">
+            ${s.imagem_url
+              ? `<img src="${esc(s.imagem_url)}" alt="${esc(s.titulo)}" class="w-full h-full object-cover" fetchpriority="high" />`
+              : `<div class="w-full h-full flex items-center justify-center text-creme/50 text-xs p-4 text-center">Imagem comemorativa ou produto em destaque</div>`}
+          </div>
+        </div>
+      `;
+
+      dots.innerHTML = bannerSlidesData.map((_, i) => `
+        <button type="button" onclick="goBanner(${i})" aria-label="Slide ${i + 1}" class="h-2 rounded-full transition-all ${i === bannerIdx ? 'w-6 bg-dourado' : 'w-2 bg-creme/45'}"></button>
+      `).join('');
+    }
+
+    async function renderFeaturedBanner() {
+      await buildBannerSlides();
+      paintBannerSlide();
+      startBannerTimer();
+    }
+
+    function handleBannerCta(idx) {
+      const s = bannerSlidesData[idx];
+      if (!s) return;
+      trackEvent('banner_cta_click', { title: s.titulo, index: idx });
+      if (s.productId) return addToCart(s.productId);
+      if (s.divisao === 'pedido') return toggleCart(true);
+      if (s.divisao) selectDivision(s.divisao, true);
+    }
+
+    function goBanner(i) {
+      bannerIdx = (i + bannerSlidesData.length) % bannerSlidesData.length;
+      paintBannerSlide();
+      startBannerTimer();
+    }
+    function nextBanner() { goBanner(bannerIdx + 1); }
+    function prevBanner() { goBanner(bannerIdx - 1); }
+
+    // ================= CATÁLOGO =================
     async function loadProducts() {
       let local = [];
       try { local = JSON.parse(localStorage.getItem(PROD_KEY) || '[]'); } catch {}
@@ -359,6 +528,7 @@
           if (!error && Array.isArray(data) && data.length) {
             products = dedupeProducts(data);
             renderCatalog();
+            await renderFeaturedBanner();
             return;
           }
         } catch (e) {
@@ -369,6 +539,7 @@
       const activeLocal = dedupeProducts(local);
       products = activeLocal.length ? activeLocal : dedupeProducts(FALLBACK_PRODUCTS);
       renderCatalog();
+      await renderFeaturedBanner();
     }
 
     function selectDivision(div, shouldScroll = false) {
@@ -429,6 +600,7 @@
       lucide.createIcons();
     }
 
+    // ================= PEDIDO & ESTOQUE =================
     function addToCart(id) {
       const prod = products.find(p => String(p.id) === String(id));
       if (!prod) return;
