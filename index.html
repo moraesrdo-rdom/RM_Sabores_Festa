@@ -3,9 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RM Sabores &amp; Festa — Confeitaria Artesanal e Organização de Festas em Sorocaba</title>
-  <meta name="description" content="RM Sabores & Festa em Sorocaba - SP: confeitaria artesanal, bolos, doces, kits festa, decoração e organização completa de eventos. Peça pelo WhatsApp." />
-  <meta name="robots" content="index, follow" />
+  <title>RM Sabores &amp; Festa — Confeitaria Artesanal e Festas em Sorocaba</title>
+  <meta name="description" content="RM Sabores & Festa em Sorocaba - SP: bolos, doces artesanais, kits festa, decoração e organização completa. Monte seu pedido e confirme no WhatsApp." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://moraesrdo-rdom.github.io/rm-sabores-festa/" />
+
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content="RM Sabores & Festa" />
   <meta property="og:title" content="RM Sabores &amp; Festa — Sorocaba SP" />
   <meta property="og:description" content="Divisão RM Sabores (comida e confeitaria) e RM Festa (decoração e eventos)." />
   <meta property="og:type" content="website" />
@@ -50,13 +54,21 @@
       "addressRegion": "SP",
       "addressCountry": "BR"
     },
-    "sameAs": ["https://www.instagram.com/rm.saboresefesta"]
+    "sameAs": ["https://www.instagram.com/rm.saboresefesta"],
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Catálogo RM Sabores & Festa",
+      "itemListElement": [
+        { "@type": "OfferCatalog", "name": "RM Sabores — Confeitaria e Comida" },
+        { "@type": "OfferCatalog", "name": "RM Festa — Decoração e Eventos" }
+      ]
+    }
   }
   </script>
 </head>
 <body class="bg-creme text-cafeDark font-sans antialiased">
 
-  <!-- Barra de Aviso (sem link para o admin) -->
+  <!-- Barra de Aviso (sem acesso ao admin) -->
   <div id="topBanner" class="bg-cafe text-creme text-xs py-2 px-4 text-center">
     <span id="bannerText">Encomendas abertas em Sorocaba - SP!</span>
   </div>
@@ -72,7 +84,7 @@
         </div>
       </a>
 
-      <nav class="hidden md:flex items-center gap-5 text-sm text-cafe">
+      <nav aria-label="Navegação principal" class="hidden md:flex items-center gap-5 text-sm text-cafe">
         <a href="#catalogo" class="hover:text-dourado">Catálogo</a>
         <a href="#como-funciona" class="hover:text-dourado">Como funciona</a>
         <a href="#avaliacoes" class="hover:text-dourado">Avaliações</a>
@@ -100,47 +112,56 @@
         Escolha entre <strong>RM Sabores</strong> (bolos, doces e encomendas) e <strong>RM Festa</strong> (kits, decoração e organização), monte seu pedido e confirme direto no WhatsApp.
       </p>
       <div class="flex flex-wrap gap-2.5 pt-1">
-        <button onclick="selectDivision('sabores')" class="px-4 py-2.5 rounded-xl bg-cafe text-white text-sm font-semibold hover:bg-cafeDark">
+        <button onclick="selectDivision('sabores', true)" class="px-4 py-2.5 rounded-xl bg-cafe text-white text-sm font-semibold hover:bg-cafeDark">
           Ver RM Sabores
         </button>
-        <button onclick="selectDivision('festa')" class="px-4 py-2.5 rounded-xl border border-cafe text-cafe text-sm font-semibold hover:bg-rosa/15">
+        <button onclick="selectDivision('festa', true)" class="px-4 py-2.5 rounded-xl border border-cafe text-cafe text-sm font-semibold hover:bg-rosa/15">
           Ver RM Festa
         </button>
       </div>
     </div>
     <div class="md:col-span-5 grid grid-cols-2 gap-3">
-      <div class="bg-white rounded-2xl p-4 border border-rosa/30">
+      <button onclick="selectDivision('sabores', true)" class="text-left bg-white rounded-2xl p-4 border border-rosa/30 hover:border-dourado transition">
         <div class="text-xs font-bold text-dourado uppercase">RM Sabores</div>
         <div class="font-serif text-lg font-bold text-cafe mt-1">Comida &amp; Confeitaria</div>
         <p class="text-xs text-cafe/70 mt-1">Bolos caseiros, brigadeiros, sobremesas e kits sabor.</p>
-      </div>
-      <div class="bg-white rounded-2xl p-4 border border-rosa/30">
+      </button>
+      <button onclick="selectDivision('festa', true)" class="text-left bg-white rounded-2xl p-4 border border-rosa/30 hover:border-rosaDark transition">
         <div class="text-xs font-bold text-rosaDark uppercase">RM Festa</div>
         <div class="font-serif text-lg font-bold text-cafe mt-1">Decoração &amp; Eventos</div>
         <p class="text-xs text-cafe/70 mt-1">Montagem temática, lembrancinhas e organização completa.</p>
-      </div>
+      </button>
     </div>
   </section>
 
   <!-- Catálogo Unificado em Abas -->
   <section id="catalogo" class="max-w-6xl mx-auto px-4 py-6">
-    <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-      <div class="inline-flex bg-white p-1 rounded-2xl border border-rosa/40">
-        <button id="tabSabores" onclick="selectDivision('sabores')" class="px-4 py-2 rounded-xl text-sm font-semibold bg-cafe text-white">
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+      <div class="inline-flex bg-white p-1 rounded-2xl border border-rosa/40" role="tablist">
+        <button id="tabSabores" role="tab" onclick="selectDivision('sabores', false)" class="px-4 py-2 rounded-xl text-sm font-semibold bg-cafe text-white">
           RM Sabores
         </button>
-        <button id="tabFesta" onclick="selectDivision('festa')" class="px-4 py-2 rounded-xl text-sm font-semibold text-cafe hover:bg-rosa/15">
+        <button id="tabFesta" role="tab" onclick="selectDivision('festa', false)" class="px-4 py-2 rounded-xl text-sm font-semibold text-cafe hover:bg-rosa/15">
           RM Festa
         </button>
       </div>
-      <input id="catalogSearch" type="search" oninput="renderCatalog()" placeholder="Buscar item..." class="px-3.5 py-2 rounded-xl bg-white border border-rosa/40 text-sm w-full sm:w-64" />
+      <div class="flex items-center gap-2 w-full sm:w-auto">
+        <input id="catalogSearch" type="search" oninput="renderCatalog()" placeholder="Buscar item..." class="px-3.5 py-2 rounded-xl bg-white border border-rosa/40 text-sm flex-1 sm:w-64" />
+        <button id="clearFiltersBtn" onclick="clearFilters()" class="hidden px-3 py-2 rounded-xl border border-rosa/40 bg-white text-xs font-medium text-cafe hover:bg-rosa/10">
+          Limpar
+        </button>
+      </div>
     </div>
 
-    <div id="categoryPills" class="flex flex-wrap gap-2 mb-5"></div>
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+      <div id="categoryPills" class="flex flex-wrap gap-2"></div>
+      <span id="catalogCount" class="text-xs text-cafe/65"></span>
+    </div>
+
     <div id="catalogGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
   </section>
 
-  <!-- Como Funciona (Compacto) -->
+  <!-- Como Funciona -->
   <section id="como-funciona" class="max-w-6xl mx-auto px-4 py-6">
     <div class="bg-white rounded-2xl border border-rosa/30 p-6 grid md:grid-cols-3 gap-5">
       <div>
@@ -169,17 +190,17 @@
     </div>
     <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
       <article class="bg-white rounded-2xl border border-rosa/30 p-4 text-xs space-y-2">
-        <div class="text-dourado">★★★★★</div>
+        <div class="text-dourado" aria-label="5 de 5 estrelas">★★★★★</div>
         <p class="text-cafe/85">“Bolo super molhadinho e entrega pontual. Todo mundo elogiou na confraternização.”</p>
         <div class="font-semibold text-cafe">Camila R. · RM Sabores</div>
       </article>
       <article class="bg-white rounded-2xl border border-rosa/30 p-4 text-xs space-y-2">
-        <div class="text-dourado">★★★★★</div>
+        <div class="text-dourado" aria-label="5 de 5 estrelas">★★★★★</div>
         <p class="text-cafe/85">“Montagem impecável e atendimento rápido pelo WhatsApp. Facilitou demais o aniversário.”</p>
         <div class="font-semibold text-cafe">Bruno M. · RM Festa</div>
       </article>
       <article class="bg-white rounded-2xl border border-rosa/30 p-4 text-xs space-y-2">
-        <div class="text-dourado">★★★★★</div>
+        <div class="text-dourado" aria-label="5 de 5 estrelas">★★★★★</div>
         <p class="text-cafe/85">“Combinamos doces e kit de mesa no mesmo pedido, tudo saiu exatamente como pedimos.”</p>
         <div class="font-semibold text-cafe">Patrícia S. · Sabores &amp; Festa</div>
       </article>
@@ -199,17 +220,18 @@
     </details>
   </section>
 
-  <!-- Footer (sem link para o admin) -->
+  <!-- Footer -->
   <footer class="border-t border-rosa/30 bg-white py-6 px-4 text-center text-xs text-cafe/70">
     <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
       <span>RM Sabores &amp; Festa — Sorocaba, SP</span>
-      <div class="flex items-center gap-4">
-        <a id="igLink" href="https://www.instagram.com/rm.saboresefesta" target="_blank" rel="noopener" class="underline hover:text-cafe">Instagram</a>
-      </div>
+      <a id="igLink" href="https://www.instagram.com/rm.saboresefesta" target="_blank" rel="noopener" class="underline hover:text-cafe">Instagram</a>
     </div>
   </footer>
 
-  <!-- Drawer / Modal de Pedido -->
+  <!-- Toast discreto de UX -->
+  <div id="toast" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 hidden bg-cafeDark text-white text-xs px-4 py-2.5 rounded-xl shadow-lg"></div>
+
+  <!-- Drawer de Pedido -->
   <div id="cartDrawer" class="fixed inset-0 z-50 hidden bg-black/45 flex justify-end">
     <div class="bg-creme w-full max-w-md h-full p-5 flex flex-col justify-between overflow-y-auto">
       <div>
@@ -217,9 +239,7 @@
           <h2 class="font-serif text-xl font-bold text-cafe">Confirmar Pedido</h2>
           <button onclick="toggleCart(false)" class="p-1.5 rounded-lg hover:bg-rosa/20"><i data-lucide="x" class="w-5 h-5"></i></button>
         </div>
-
         <div id="cartItems" class="space-y-2.5 my-4"></div>
-
         <div class="space-y-2.5 text-sm">
           <input id="cliNome" type="text" placeholder="Seu nome" class="w-full px-3 py-2 rounded-xl bg-white border border-rosa/40" />
           <input id="cliFone" type="tel" placeholder="Seu WhatsApp (opcional)" class="w-full px-3 py-2 rounded-xl bg-white border border-rosa/40" />
@@ -228,7 +248,6 @@
           <textarea id="cliObs" rows="2" placeholder="Observações, tema, sabor ou endereço..." class="w-full px-3 py-2 rounded-xl bg-white border border-rosa/40"></textarea>
         </div>
       </div>
-
       <div class="pt-4 border-t border-rosa/30 space-y-2">
         <div class="flex justify-between font-bold text-cafe">
           <span>Estimativa</span>
@@ -263,11 +282,66 @@
     let cart = [];
 
     const esc = s => String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const normKey = p => `${String(p.divisao || '').toLowerCase().trim()}::${String(p.nome || '').toLowerCase().replace(/\s+/g, ' ').trim()}`;
     const parsePrice = p => {
       const m = String(p || '').replace(/\./g, '').replace(',', '.').match(/[\d.]+/);
       return m ? parseFloat(m[0]) || 0 : 0;
     };
     const fmtBRL = n => (Number(n) || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(t._h);
+      t._h = setTimeout(() => t.classList.add('hidden'), 2400);
+    }
+
+    // Telemetria opcional pronta para GA4 e Microsoft Clarity
+    function initAnalytics() {
+      const gaId = cfg.analytics?.gaMeasurementId;
+      if (gaId && !window.__gaLoaded) {
+        window.__gaLoaded = true;
+        const s = document.createElement('script');
+        s.async = true;
+        s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaId)}`;
+        document.head.appendChild(s);
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function() { window.dataLayer.push(arguments); };
+        window.gtag('js', new Date());
+        window.gtag('config', gaId, { anonymize_ip: true });
+      }
+      const clarityId = cfg.analytics?.clarityProjectId;
+      if (clarityId && !window.__clarityLoaded) {
+        window.__clarityLoaded = true;
+        (function(c, l, a, r, i, t, y) {
+          c[a] = c[a] || function() { (c[a].q = c[a].q || []).push(arguments); };
+          t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i;
+          y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+        })(window, document, 'clarity', 'script', clarityId);
+      }
+    }
+
+    function trackEvent(name, params = {}) {
+      if (typeof window.gtag === 'function') window.gtag('event', name, params);
+      if (typeof window.clarity === 'function') window.clarity('set', 'last_event', name);
+    }
+
+    function dedupeProducts(list) {
+      const map = new Map();
+      (list || []).filter(p => p && p.status !== 'pausado').forEach(p => {
+        const k = normKey(p);
+        const prev = map.get(k);
+        if (!prev) {
+          map.set(k, p);
+        } else {
+          const betterImg = p.imagem_url && !prev.imagem_url;
+          const betterStatus = p.status === 'destaque' && prev.status !== 'destaque';
+          if (betterImg || betterStatus) map.set(k, { ...prev, ...p });
+        }
+      });
+      return Array.from(map.values());
+    }
 
     function applyBrandConfig() {
       if (cfg.brand?.bannerText) document.getElementById('bannerText').textContent = cfg.brand.bannerText;
@@ -281,12 +355,9 @@
 
       if (hasSupabase) {
         try {
-          const { data, error } = await sb
-            .from(cfg.supabase.table || 'rm_produtos')
-            .select('*')
-            .neq('status', 'pausado');
+          const { data, error } = await sb.from(cfg.supabase.table || 'rm_produtos').select('*').neq('status', 'pausado');
           if (!error && Array.isArray(data) && data.length) {
-            products = data;
+            products = dedupeProducts(data);
             renderCatalog();
             return;
           }
@@ -295,12 +366,12 @@
         }
       }
 
-      const activeLocal = local.filter(p => p.status !== 'pausado');
-      products = activeLocal.length ? activeLocal : FALLBACK_PRODUCTS.filter(p => p.status !== 'pausado');
+      const activeLocal = dedupeProducts(local);
+      products = activeLocal.length ? activeLocal : dedupeProducts(FALLBACK_PRODUCTS);
       renderCatalog();
     }
 
-    function selectDivision(div) {
+    function selectDivision(div, shouldScroll = false) {
       currentDivision = div;
       currentCategory = 'Todas';
       document.getElementById('tabSabores').className = div === 'sabores'
@@ -309,8 +380,15 @@
       document.getElementById('tabFesta').className = div === 'festa'
         ? 'px-4 py-2 rounded-xl text-sm font-semibold bg-cafe text-white'
         : 'px-4 py-2 rounded-xl text-sm font-semibold text-cafe hover:bg-rosa/15';
+      trackEvent('select_division', { division: div });
       renderCatalog();
-      document.getElementById('catalogo').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (shouldScroll) document.getElementById('catalogo').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function clearFilters() {
+      document.getElementById('catalogSearch').value = '';
+      currentCategory = 'Todas';
+      renderCatalog();
     }
 
     function renderCatalog() {
@@ -318,6 +396,7 @@
       const byDiv = products.filter(p => p.divisao === currentDivision);
       const cats = ['Todas', ...new Set(byDiv.map(p => p.categoria).filter(Boolean))];
 
+      document.getElementById('clearFiltersBtn').classList.toggle('hidden', !q && currentCategory === 'Todas');
       document.getElementById('categoryPills').innerHTML = cats.map(c => `
         <button onclick="currentCategory='${esc(c)}';renderCatalog()" class="px-3 py-1 rounded-full text-xs font-medium border ${currentCategory === c ? 'bg-dourado text-white border-dourado' : 'bg-white text-cafe border-rosa/40'}">${esc(c)}</button>
       `).join('');
@@ -325,6 +404,8 @@
       const list = byDiv
         .filter(p => (currentCategory === 'Todas' || p.categoria === currentCategory) && (!q || `${p.nome} ${p.descricao}`.toLowerCase().includes(q)))
         .sort((a, b) => (b.status === 'destaque' ? 1 : 0) - (a.status === 'destaque' ? 1 : 0));
+
+      document.getElementById('catalogCount').textContent = `${list.length} ${list.length === 1 ? 'item' : 'itens'}`;
 
       document.getElementById('catalogGrid').innerHTML = list.length ? list.map(p => `
         <article class="bg-white rounded-2xl border border-rosa/30 overflow-hidden flex flex-col">
@@ -354,8 +435,9 @@
       const existing = cart.find(i => i.id === prod.id);
       if (existing) existing.qtd += 1;
       else cart.push({ id: prod.id, nome: prod.nome, divisao: prod.divisao, precoUnit: parsePrice(prod.preco), precoLabel: prod.preco || 'Sob consulta', qtd: 1 });
+      trackEvent('add_to_cart', { item_name: prod.nome, division: prod.divisao });
       renderCart();
-      toggleCart(true);
+      showToast(`Adicionado: ${prod.nome}`);
     }
 
     function changeQty(idx, delta) {
@@ -366,6 +448,7 @@
 
     function toggleCart(open) {
       document.getElementById('cartDrawer').classList.toggle('hidden', !open);
+      if (open) trackEvent('begin_checkout', { items_count: cart.reduce((a, i) => a + i.qtd, 0) });
       renderCart();
     }
 
@@ -415,7 +498,7 @@
     }
 
     async function confirmarPedidoSite() {
-      if (!cart.length) return alert('Adicione ao menos um item ao pedido.');
+      if (!cart.length) return showToast('Adicione ao menos um item ao pedido.');
       const nome = (document.getElementById('cliNome').value || 'Cliente Site').trim();
       const fone = (document.getElementById('cliFone').value || '').replace(/\D/g, '');
       const dataEntrega = document.getElementById('cliData').value || '';
@@ -444,12 +527,10 @@
       localStorage.setItem(PED_KEY, JSON.stringify(lista));
 
       if (hasSupabase) {
-        try {
-          await sb.from(cfg.supabase.ordersTable || 'rm_pedidos').insert([pedido]);
-        } catch (e) {
-          console.warn('Falha ao salvar pedido no Supabase:', e);
-        }
+        try { await sb.from(cfg.supabase.ordersTable || 'rm_pedidos').insert([pedido]); } catch (e) { console.warn(e); }
       }
+
+      trackEvent('confirm_order', { order_code: pedido.codigo, value: total, currency: 'BRL' });
 
       const linhas = [
         `Olá! Confirmei o pedido *${pedido.codigo}* na *RM Sabores & Festa*:`,
@@ -472,6 +553,7 @@
       window.open(url, '_blank', 'noopener');
     }
 
+    initAnalytics();
     applyBrandConfig();
     loadProducts();
     renderCart();
