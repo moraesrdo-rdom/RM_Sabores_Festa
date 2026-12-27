@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Admin — RM Sabores & Festa</title>
+  <title>Admin — RM Sabores &amp; Festa</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
@@ -50,9 +50,6 @@
           Entrar no Painel
         </button>
       </form>
-      <a href="./index.html" class="inline-flex items-center gap-1 text-xs text-cafe/70 hover:text-cafe mt-4">
-        <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> Voltar para o site
-      </a>
     </div>
   </div>
 
@@ -65,7 +62,7 @@
         <p id="storageBadge" class="text-xs text-cafe/70 mt-0.5 flex items-center gap-1.5"></p>
       </div>
       <div class="flex items-center gap-2">
-        <a href="./index.html" class="px-3 py-2 rounded-xl border border-rosa/50 bg-white text-sm text-cafe hover:bg-rosa/10 inline-flex items-center gap-1.5">
+        <a href="./index.html" target="_blank" rel="noopener" class="px-3 py-2 rounded-xl border border-rosa/50 bg-white text-sm text-cafe hover:bg-rosa/10 inline-flex items-center gap-1.5">
           <i data-lucide="external-link" class="w-4 h-4"></i> Ver Site
         </a>
         <button id="logoutBtn" class="px-3 py-2 rounded-xl bg-cafe/10 text-sm text-cafe hover:bg-cafe/20 inline-flex items-center gap-1.5">
@@ -85,6 +82,9 @@
       </button>
       <button onclick="switchMainTab('estoque')" id="tabBtn-estoque" class="px-4 py-2 rounded-xl text-sm font-semibold bg-white border border-rosa/40 text-cafe hover:bg-rosa/10 inline-flex items-center gap-2">
         <i data-lucide="package" class="w-4 h-4"></i> Estoque &amp; Compras
+      </button>
+      <button onclick="switchMainTab('banners')" id="tabBtn-banners" class="px-4 py-2 rounded-xl text-sm font-semibold bg-white border border-rosa/40 text-cafe hover:bg-rosa/10 inline-flex items-center gap-2">
+        <i data-lucide="image" class="w-4 h-4"></i> Banners (5)
       </button>
       <button onclick="switchMainTab('backup')" id="tabBtn-backup" class="px-4 py-2 rounded-xl text-sm font-semibold bg-white border border-rosa/40 text-cafe hover:bg-rosa/10 inline-flex items-center gap-2">
         <i data-lucide="database-backup" class="w-4 h-4"></i> Backup
@@ -150,7 +150,7 @@
                 <label class="block text-xs font-medium text-cafe/80 mb-1">Status</label>
                 <select id="prodStatus" class="w-full px-3 py-2 rounded-xl border border-rosa/50 bg-creme/40 text-sm">
                   <option value="ativo">Ativo (visível no site)</option>
-                  <option value="destaque">Destaque (topo da aba)</option>
+                  <option value="destaque">Destaque (topo da aba e banner)</option>
                   <option value="pausado">Pausado (oculto no site)</option>
                 </select>
               </div>
@@ -312,11 +312,25 @@
       </div>
     </section>
 
-    <!-- ================= ABA 4: BACKUP ================= -->
+    <!-- ================= ABA 4: BANNERS (ATÉ 5 SLOTS) ================= -->
+    <section id="tab-banners" class="hidden space-y-4">
+      <div class="bg-white rounded-2xl p-4 border border-rosa/30 flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="font-serif text-xl font-bold text-cafe">Banner Sazonal (até 5 slots)</h2>
+          <p class="text-xs text-cafe/70">Defina data de início e fim para datas comemorativas. Fora do período, o slot não aparece no site.</p>
+        </div>
+        <button onclick="salvarTodosBanners()" class="px-4 py-2 rounded-xl bg-cafe text-white text-sm font-semibold hover:bg-cafeDark">
+          Salvar 5 banners
+        </button>
+      </div>
+      <div id="bannersGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- ================= ABA 5: BACKUP ================= -->
     <section id="tab-backup" class="hidden max-w-2xl">
       <div class="bg-white rounded-2xl p-5 border border-rosa/30 space-y-3">
         <h2 class="font-serif text-xl font-bold text-cafe">Backup dos Dados</h2>
-        <p class="text-sm text-cafe/70">Copie o backup completo (Produtos, Pedidos, Estoque e Compras) para guardar ou restaurar em outro aparelho.</p>
+        <p class="text-sm text-cafe/70">Copie o backup completo (Produtos, Pedidos, Banners, Estoque e Compras) para guardar ou restaurar em outro aparelho.</p>
         <button onclick="copiarBackup()" class="px-4 py-2 rounded-xl bg-cafe text-white text-sm font-semibold hover:bg-cafeDark">
           Copiar backup (JSON)
         </button>
@@ -336,13 +350,16 @@
     const LOCAL_KEY = 'rm_sabores_festa_produtos_v1';
     const EST_KEY = 'rm_sabores_festa_estoque_v1';
     const PED_KEY = 'rm_sabores_festa_pedidos_v1';
+    const BAN_KEY = 'rm_sabores_festa_banners_v1';
     const PROD_TABLE = cfg.supabase?.table || 'rm_produtos';
     const PED_TABLE = cfg.supabase?.ordersTable || 'rm_pedidos';
+    const BAN_TABLE = cfg.supabase?.bannersTable || 'rm_banners';
     const hasSupabase = Boolean(cfg.supabase?.url && cfg.supabase?.anonKey && window.supabase);
     const sb = hasSupabase ? window.supabase.createClient(cfg.supabase.url, cfg.supabase.anonKey) : null;
 
     let produtos = [];
     let pedidos = [];
+    let banners = [];
     let currentFilter = 'todos';
     let E = { items: [], compras: [], notas: [] };
     let scan = { msg: '', lista: null, data: '', chave: '' };
@@ -377,7 +394,7 @@
     }
 
     function switchMainTab(tab) {
-      ['vitrine', 'pedidos', 'estoque', 'backup'].forEach(t => {
+      ['vitrine', 'pedidos', 'estoque', 'banners', 'backup'].forEach(t => {
         $('tab-' + t).classList.toggle('hidden', t !== tab);
         $('tabBtn-' + t).className = t === tab
           ? 'px-4 py-2 rounded-xl text-sm font-semibold bg-cafe text-white inline-flex items-center gap-2'
@@ -385,6 +402,7 @@
       });
       if (tab === 'pedidos') renderPedidos();
       if (tab === 'estoque') renderEstoque();
+      if (tab === 'banners') renderBannersAdmin();
       lucide.createIcons();
     }
 
@@ -398,6 +416,7 @@
         loadProdutos();
         loadEstoque();
         loadPedidos();
+        loadBanners();
       }
     }
 
@@ -432,8 +451,8 @@
     async function uploadImage(file) {
       if (!file) return null;
       if (hasSupabase) {
-        const ext = file.name.split('.').pop();
-        const fileName = `prod_${Date.now()}.${ext}`;
+        const ext = (file.name.split('.').pop() || 'jpg').toLowerCase();
+        const fileName = `rm_${Date.now()}_${Math.random().toString(36).slice(2, 6)}.${ext}`;
         const { error } = await sb.storage.from(cfg.supabase.bucket || 'rm-produtos').upload(fileName, file, { upsert: true });
         if (error) throw new Error('Falha no upload: ' + error.message);
         return sb.storage.from(cfg.supabase.bucket || 'rm-produtos').getPublicUrl(fileName).data.publicUrl;
@@ -976,9 +995,118 @@
       `).join('') : '<p class="text-xs text-cafe/60">Sem compras registradas.</p>';
     }
 
+    // ================= BANNERS (5 SLOTS) =================
+    function defaultBanners() {
+      return Array.from({ length: 5 }, (_, i) => ({
+        slot: i + 1,
+        ativo: i === 0,
+        tag: i === 0 ? 'Data Comemorativa' : `Destaque ${i + 1}`,
+        titulo: '',
+        subtitulo: '',
+        imagem_url: '',
+        cta_texto: 'Ver catálogo',
+        divisao: i % 2 === 0 ? 'sabores' : 'festa',
+        data_inicio: '',
+        data_fim: ''
+      }));
+    }
+
+    async function loadBanners() {
+      let base = defaultBanners();
+      try {
+        const local = JSON.parse(localStorage.getItem(BAN_KEY) || '[]');
+        if (Array.isArray(local) && local.length) {
+          base = base.map(d => ({ ...d, ...(local.find(x => x.slot === d.slot) || {}) }));
+        }
+      } catch {}
+
+      if (hasSupabase) {
+        try {
+          const { data, error } = await sb.from(BAN_TABLE).select('*').order('slot', { ascending: true });
+          if (!error && Array.isArray(data) && data.length) {
+            base = base.map(d => ({ ...d, ...(data.find(x => x.slot === d.slot) || {}) }));
+          }
+        } catch {}
+      }
+      banners = base;
+      renderBannersAdmin();
+    }
+
+    function renderBannersAdmin() {
+      if (!$('bannersGrid')) return;
+      $('bannersGrid').innerHTML = banners.map(b => `
+        <div class="bg-white rounded-2xl p-4 border border-rosa/30 space-y-2.5 text-xs">
+          <div class="flex items-center justify-between">
+            <b class="text-cafe text-sm">Slot ${b.slot}</b>
+            <label class="inline-flex items-center gap-1.5 font-semibold">
+              <input type="checkbox" id="bAtivo${b.slot}" ${b.ativo ? 'checked' : ''} onchange="banners[${b.slot - 1}].ativo=this.checked" /> Ativo
+            </label>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <input id="bTag${b.slot}" value="${esc(b.tag)}" placeholder="Tag (ex: Ano Novo)" class="px-2.5 py-1.5 rounded-lg border border-rosa/40" />
+            <select id="bDiv${b.slot}" class="px-2.5 py-1.5 rounded-lg border border-rosa/40 bg-creme/40">
+              <option value="sabores" ${b.divisao === 'sabores' ? 'selected' : ''}>RM Sabores</option>
+              <option value="festa" ${b.divisao === 'festa' ? 'selected' : ''}>RM Festa</option>
+              <option value="pedido" ${b.divisao === 'pedido' ? 'selected' : ''}>Abrir Pedido</option>
+            </select>
+          </div>
+          <input id="bTit${b.slot}" value="${esc(b.titulo)}" placeholder="Título do banner" class="w-full px-2.5 py-1.5 rounded-lg border border-rosa/40" />
+          <input id="bSub${b.slot}" value="${esc(b.subtitulo)}" placeholder="Subtítulo curto" class="w-full px-2.5 py-1.5 rounded-lg border border-rosa/40" />
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="text-[10px] text-cafe/60">Data início</label>
+              <input id="bIni${b.slot}" type="date" value="${esc(b.data_inicio || '')}" class="w-full px-2 py-1 rounded-lg border border-rosa/40" />
+            </div>
+            <div>
+              <label class="text-[10px] text-cafe/60">Data fim</label>
+              <input id="bFim${b.slot}" type="date" value="${esc(b.data_fim || '')}" class="w-full px-2 py-1 rounded-lg border border-rosa/40" />
+            </div>
+          </div>
+          <input id="bImg${b.slot}" type="url" value="${esc(b.imagem_url || '')}" placeholder="URL da imagem (Supabase Storage)" class="w-full px-2.5 py-1.5 rounded-lg border border-rosa/40" />
+          <input type="file" accept="image/*" onchange="uploadBannerFile(${b.slot}, this)" class="w-full text-[11px] file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:bg-rosa/30 file:text-cafe" />
+          <input id="bCta${b.slot}" value="${esc(b.cta_texto || 'Ver catálogo')}" placeholder="Texto do botão" class="w-full px-2.5 py-1.5 rounded-lg border border-rosa/40" />
+        </div>
+      `).join('');
+    }
+
+    async function uploadBannerFile(slot, input) {
+      const f = input.files && input.files[0];
+      if (!f) return;
+      try {
+        const url = await uploadImage(f);
+        $('bImg' + slot).value = url;
+        banners[slot - 1].imagem_url = url;
+        showToast(`Imagem do Slot ${slot} enviada!`);
+      } catch (e) {
+        showToast(e.message || 'Erro no upload do banner.');
+      }
+    }
+
+    async function salvarTodosBanners() {
+      banners = banners.map(b => ({
+        slot: b.slot,
+        ativo: $('bAtivo' + b.slot).checked,
+        tag: ($('bTag' + b.slot).value || 'Destaque').trim(),
+        titulo: ($('bTit' + b.slot).value || '').trim(),
+        subtitulo: ($('bSub' + b.slot).value || '').trim(),
+        imagem_url: ($('bImg' + b.slot).value || '').trim(),
+        cta_texto: ($('bCta' + b.slot).value || 'Ver catálogo').trim(),
+        divisao: $('bDiv' + b.slot).value,
+        data_inicio: $('bIni' + b.slot).value || null,
+        data_fim: $('bFim' + b.slot).value || null
+      }));
+
+      localStorage.setItem(BAN_KEY, JSON.stringify(banners));
+      if (hasSupabase) {
+        const { error } = await sb.from(BAN_TABLE).upsert(banners, { onConflict: 'slot' });
+        if (error) return showToast('Salvo local, erro no Supabase: ' + error.message);
+      }
+      showToast('5 banners salvos!');
+    }
+
     // ================= BACKUP =================
     function copiarBackup() {
-      navigator.clipboard.writeText(JSON.stringify({ produtos, pedidos, estoque: E }))
+      navigator.clipboard.writeText(JSON.stringify({ produtos, pedidos, banners, estoque: E }))
         .then(() => showToast('Backup copiado!'), () => showToast('Erro ao copiar.'));
     }
 
@@ -987,8 +1115,9 @@
         const d = JSON.parse($('bkInput').value.trim());
         if (Array.isArray(d.produtos)) { produtos = d.produtos; localStorage.setItem(LOCAL_KEY, JSON.stringify(produtos)); }
         if (Array.isArray(d.pedidos)) { pedidos = d.pedidos; localStorage.setItem(PED_KEY, JSON.stringify(pedidos)); }
+        if (Array.isArray(d.banners)) { banners = d.banners; localStorage.setItem(BAN_KEY, JSON.stringify(banners)); }
         if (d.estoque && Array.isArray(d.estoque.items)) { E = d.estoque; localStorage.setItem(EST_KEY, JSON.stringify(E)); }
-        renderVitrine(); renderPedidos(); renderEstoque();
+        renderVitrine(); renderPedidos(); renderEstoque(); renderBannersAdmin();
         showToast('Backup restaurado com sucesso!');
       } catch {
         showToast('JSON inválido. Cole o backup completo.');
