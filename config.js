@@ -10,7 +10,7 @@ window.RM_CONFIG = {
   },
 
   supabase: {
-    url: "", // Ex: "https://xxxxxxxxxxxx.supabase.co"
+    url: "https://aylqqncyrryjkoeapqni.supabase.co", // Ex: "https://xxxxxxxxxxxx.supabase.co"
     anonKey: "sb_publishable_ScpQODFKoe32iSwt4xfcJg_uZViRZjV", // Chave anon public do projeto Supabase
     bucket: "rm-produtos", // Bucket público no Supabase Storage
     table: "rm_produtos", // Tabela da vitrine
