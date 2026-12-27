@@ -35,7 +35,7 @@
 </head>
 <body class="bg-creme text-cafeDark font-sans min-h-screen">
 
-  <!-- Tela de Login (1.º Fator: E-mail + Senha / 2.º Fator: OTP por E-mail ou Magic Link) -->
+  <!-- Tela de Login (1.º Fator: E-mail + Senha / 1.º Acesso: Troca Senha / 2.º Fator: OTP ou Magic Link) -->
   <div id="loginScreen" class="min-h-screen flex items-center justify-center p-4">
     <div class="bg-white border border-rosa/40 rounded-2xl shadow-lg p-6 w-full max-w-sm text-center">
       <div class="w-14 h-14 mx-auto mb-3 rounded-full bg-rosa/20 flex items-center justify-center text-cafe">
@@ -51,13 +51,33 @@
           <input id="emailInput" type="email" autocomplete="username" placeholder="admin@dominio.com" class="w-full px-4 py-2.5 rounded-xl border border-rosa/50 focus:outline-none focus:ring-2 focus:ring-dourado text-sm" required />
         </div>
         <div>
-          <label class="block text-xs font-medium text-cafe/80 mb-1">Senha</label>
+          <label class="block text-xs font-medium text-cafe/80 mb-1">Senha (ou senha temporária)</label>
           <input id="passwordInput" type="password" autocomplete="current-password" placeholder="Sua senha" class="w-full px-4 py-2.5 rounded-xl border border-rosa/50 focus:outline-none focus:ring-2 focus:ring-dourado text-sm" required />
         </div>
         <p id="loginError" class="text-xs text-red-600 hidden"></p>
         <button id="loginSubmitBtn" type="submit" class="w-full py-2.5 rounded-xl bg-cafe text-white font-medium hover:bg-cafeDark transition">
           Continuar e enviar código 2FA
         </button>
+      </form>
+
+      <!-- Passo 1B: Troca obrigatória de senha no 1.º acesso -->
+      <form id="forcePasswordForm" class="space-y-3 text-left hidden">
+        <p class="text-xs text-amber-900 bg-amber-50 rounded-xl p-3 border border-amber-200">
+          Primeiro acesso detectado para <b id="pwdEmailLabel"></b>. Defina uma nova senha antes de seguir para o 2FA.
+        </p>
+        <div>
+          <label class="block text-xs font-medium text-cafe/80 mb-1">Nova senha (mín. 8 caracteres)</label>
+          <input id="newPasswordInput" type="password" minlength="8" autocomplete="new-password" placeholder="Digite a nova senha" class="w-full px-4 py-2.5 rounded-xl border border-rosa/50 focus:outline-none focus:ring-2 focus:ring-dourado text-sm" required />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-cafe/80 mb-1">Confirmar nova senha</label>
+          <input id="confirmPasswordInput" type="password" minlength="8" autocomplete="new-password" placeholder="Repita a nova senha" class="w-full px-4 py-2.5 rounded-xl border border-rosa/50 focus:outline-none focus:ring-2 focus:ring-dourado text-sm" required />
+        </div>
+        <p id="forcePwdError" class="text-xs text-red-600 hidden"></p>
+        <button id="forcePwdSubmitBtn" type="submit" class="w-full py-2.5 rounded-xl bg-cafe text-white font-medium hover:bg-cafeDark transition">
+          Salvar nova senha e enviar 2FA
+        </button>
+        <button type="button" id="cancelForcePwdBtn" class="w-full text-xs text-cafe/70 hover:underline pt-1">Sair e voltar</button>
       </form>
 
       <!-- Passo 2: Código OTP de 8 dígitos -->
@@ -113,6 +133,9 @@
       </button>
       <button onclick="switchMainTab('banners')" id="tabBtn-banners" class="px-4 py-2 rounded-xl text-sm font-semibold bg-white border border-rosa/40 text-cafe hover:bg-rosa/10 inline-flex items-center gap-2">
         <i data-lucide="image" class="w-4 h-4"></i> Banners (5)
+      </button>
+      <button onclick="switchMainTab('usuarios')" id="tabBtn-usuarios" class="px-4 py-2 rounded-xl text-sm font-semibold bg-white border border-rosa/40 text-cafe hover:bg-rosa/10 inline-flex items-center gap-2">
+        <i data-lucide="users" class="w-4 h-4"></i> Usuários
       </button>
       <button onclick="switchMainTab('backup')" id="tabBtn-backup" class="px-4 py-2 rounded-xl text-sm font-semibold bg-white border border-rosa/40 text-cafe hover:bg-rosa/10 inline-flex items-center gap-2">
         <i data-lucide="database-backup" class="w-4 h-4"></i> Backup
@@ -360,7 +383,57 @@
       <div id="bannersGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
     </section>
 
-    <!-- ================= ABA 5: BACKUP ================= -->
+    <!-- ================= ABA 5: USUÁRIOS ================= -->
+    <section id="tab-usuarios" class="hidden">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <aside class="lg:col-span-5">
+          <div class="bg-white rounded-2xl p-5 border border-rosa/30 space-y-3">
+            <h2 class="font-serif text-xl font-bold text-cafe">Cadastrar Usuário Admin</h2>
+            <p class="text-xs text-cafe/70">
+              Gera uma senha temporária para troca obrigatória no 1.º acesso e ativa 2FA por e-mail. Lembre-se de criar o usuário com o mesmo e-mail e senha temporária no Supabase Auth (ou via Edge Function).
+            </p>
+            <form id="userForm" class="space-y-3">
+              <div>
+                <label class="block text-xs font-medium text-cafe/80 mb-1">Nome</label>
+                <input id="usrNome" type="text" placeholder="Ex: Maria Souza" class="w-full px-3 py-2 rounded-xl border border-rosa/50 text-sm" required />
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-cafe/80 mb-1">E-mail</label>
+                <input id="usrEmail" type="email" placeholder="usuario@dominio.com" class="w-full px-3 py-2 rounded-xl border border-rosa/50 text-sm" required />
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-cafe/80 mb-1">Perfil</label>
+                <select id="usrPerfil" class="w-full px-3 py-2 rounded-xl border border-rosa/50 bg-creme/40 text-sm">
+                  <option value="gerencial">Gerencial (Pedidos, Estoque &amp; Banners)</option>
+                  <option value="admin">Admin (Acesso completo)</option>
+                </select>
+              </div>
+              <button type="submit" class="w-full py-2.5 rounded-xl bg-cafe text-white text-sm font-semibold hover:bg-cafeDark transition">
+                Gerar senha temporária e cadastrar
+              </button>
+            </form>
+
+            <div id="tempInviteBox" class="hidden p-3.5 rounded-xl bg-creme border border-dourado/50 space-y-2 text-xs">
+              <div class="flex items-center justify-between">
+                <b class="text-cafeDark">Convite / Senha temporária</b>
+                <button type="button" onclick="copiarConvite()" class="px-2.5 py-1 rounded-lg bg-dourado text-white font-semibold">Copiar</button>
+              </div>
+              <textarea id="tempInviteText" rows="5" readonly class="w-full p-2 rounded-lg border border-rosa/40 bg-white font-mono text-[11px]"></textarea>
+            </div>
+          </div>
+        </aside>
+
+        <main class="lg:col-span-7 space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="font-serif text-xl font-bold text-cafe">Usuários Cadastrados</h2>
+            <button onclick="loadUsuarios()" class="text-xs px-3 py-1.5 rounded-lg border border-rosa/50 text-cafe hover:bg-rosa/10">Atualizar</button>
+          </div>
+          <div id="usuariosList" class="space-y-2.5"></div>
+        </main>
+      </div>
+    </section>
+
+    <!-- ================= ABA 6: BACKUP ================= -->
     <section id="tab-backup" class="hidden max-w-2xl">
       <div class="bg-white rounded-2xl p-5 border border-rosa/30 space-y-3">
         <h2 class="font-serif text-xl font-bold text-cafe">Backup dos Dados</h2>
@@ -385,16 +458,19 @@
     const EST_KEY = 'rm_sabores_festa_estoque_v1';
     const PED_KEY = 'rm_sabores_festa_pedidos_v1';
     const BAN_KEY = 'rm_sabores_festa_banners_v1';
+    const USR_KEY = 'rm_sabores_festa_usuarios_v1';
     const MFA_KEY = 'rm_admin_2fa_verified_user';
     const PROD_TABLE = cfg.supabase?.table || 'rm_produtos';
     const PED_TABLE = cfg.supabase?.ordersTable || 'rm_pedidos';
     const BAN_TABLE = cfg.supabase?.bannersTable || 'rm_banners';
+    const USR_TABLE = cfg.supabase?.usersTable || 'rm_usuarios_admin';
     const hasSupabase = Boolean(cfg.supabase?.url && cfg.supabase?.anonKey && window.supabase);
     const sb = hasSupabase ? window.supabase.createClient(cfg.supabase.url, cfg.supabase.anonKey) : null;
 
     let produtos = [];
     let pedidos = [];
     let banners = [];
+    let usuarios = [];
     let currentFilter = 'todos';
     let E = { items: [], compras: [], notas: [] };
     let scan = { msg: '', lista: null, data: '', chave: '' };
@@ -461,7 +537,7 @@
     }
 
     function switchMainTab(tab) {
-      ['vitrine', 'pedidos', 'estoque', 'banners', 'backup'].forEach(t => {
+      ['vitrine', 'pedidos', 'estoque', 'banners', 'usuarios', 'backup'].forEach(t => {
         $('tab-' + t).classList.toggle('hidden', t !== tab);
         $('tabBtn-' + t).className = t === tab
           ? 'px-4 py-2 rounded-xl text-sm font-semibold bg-cafe text-white inline-flex items-center gap-2'
@@ -470,23 +546,38 @@
       if (tab === 'pedidos') renderPedidos();
       if (tab === 'estoque') renderEstoque();
       if (tab === 'banners') renderBannersAdmin();
+      if (tab === 'usuarios') renderUsuarios();
       lucide.createIcons();
     }
 
-    // ================= AUTH + 2FA POR E-MAIL / MAGIC LINK =================
+    // ================= AUTH + 1.º ACESSO + 2FA =================
     function getAdminRedirectUrl() {
       return `${window.location.origin}${window.location.pathname}`;
     }
 
-    function isAuthorizedEmail(email) {
+    function isAuthorizedByConfig(email) {
       if (!cfg.adminEmail) return true;
       return String(email || '').trim().toLowerCase() === String(cfg.adminEmail).trim().toLowerCase();
     }
 
+    function showAuthForm(activeId) {
+      ['loginForm', 'forcePasswordForm', 'otpForm'].forEach(id => {
+        $(id).classList.toggle('hidden', id !== activeId);
+      });
+    }
+
     function showStep1() {
-      $('loginForm').classList.remove('hidden');
-      $('otpForm').classList.add('hidden');
-      $('otpError').classList.add('hidden');
+      $('loginError').classList.add('hidden');
+      showAuthForm('loginForm');
+    }
+
+    function showForcePassword(email) {
+      pendingEmail = email;
+      $('pwdEmailLabel').textContent = email;
+      $('newPasswordInput').value = '';
+      $('confirmPasswordInput').value = '';
+      $('forcePwdError').classList.add('hidden');
+      showAuthForm('forcePasswordForm');
     }
 
     function showStep2(email) {
@@ -494,10 +585,22 @@
       $('otpEmailLabel').textContent = email;
       $('loginError').classList.add('hidden');
       $('otpError').classList.add('hidden');
-      $('loginForm').classList.add('hidden');
-      $('otpForm').classList.remove('hidden');
       $('otpInput').value = '';
+      showAuthForm('otpForm');
       $('otpInput').focus();
+    }
+
+    async function getUserRecord(email) {
+      const normalized = String(email || '').trim().toLowerCase();
+      if (!hasSupabase) return null;
+      try {
+        const { data, error } = await sb.from(USR_TABLE).select('*').ilike('email', normalized).maybeSingle();
+        if (!error && data) return data;
+      } catch {}
+      try {
+        const local = JSON.parse(localStorage.getItem(USR_KEY) || '[]');
+        return local.find(u => String(u.email || '').toLowerCase() === normalized) || null;
+      } catch { return null; }
     }
 
     async function sendEmailOtp(email) {
@@ -530,6 +633,7 @@
         loadEstoque();
         loadPedidos();
         loadBanners();
+        loadUsuarios();
       }
       lucide.createIcons();
     }
@@ -537,12 +641,25 @@
     async function handleAuthenticatedSession(session, sourceEvent = '') {
       const email = session?.user?.email;
       if (!email) return false;
-      if (!isAuthorizedEmail(email)) {
+      const rec = await getUserRecord(email);
+      if (rec && rec.ativo === false) {
+        await sb.auth.signOut();
+        sessionStorage.removeItem(MFA_KEY);
+        $('loginError').textContent = 'Este usuário está desativado.';
+        $('loginError').classList.remove('hidden');
+        showStep1();
+        return false;
+      }
+      if (!rec && !isAuthorizedByConfig(email)) {
         await sb.auth.signOut();
         sessionStorage.removeItem(MFA_KEY);
         $('loginError').textContent = 'Este e-mail não está autorizado como administrador.';
         $('loginError').classList.remove('hidden');
         showStep1();
+        return false;
+      }
+      if (rec && rec.primeiro_acesso === true) {
+        showForcePassword(email);
         return false;
       }
       const cameFromMagicLink = sourceEvent === 'SIGNED_IN' && window.location.hash.includes('access_token=');
@@ -571,7 +688,7 @@
 
       const { data: { session } } = await sb.auth.getSession();
       const ok = await handleAuthenticatedSession(session, window.location.hash.includes('access_token=') ? 'SIGNED_IN' : '');
-      if (!ok) showStep1();
+      if (!ok && $('forcePasswordForm').classList.contains('hidden')) showStep1();
     }
 
     $('loginForm').addEventListener('submit', async e => {
@@ -585,9 +702,19 @@
       try {
         const { data, error } = await sb.auth.signInWithPassword({ email, password });
         if (error) throw error;
-        if (!isAuthorizedEmail(data.user.email)) {
+
+        const rec = await getUserRecord(data.user.email);
+        if (rec && rec.ativo === false) {
+          await sb.auth.signOut();
+          throw new Error('Este usuário está desativado.');
+        }
+        if (!rec && !isAuthorizedByConfig(data.user.email)) {
           await sb.auth.signOut();
           throw new Error('Este e-mail não está autorizado como administrador.');
+        }
+        if (rec && rec.primeiro_acesso === true) {
+          showForcePassword(data.user.email);
+          return;
         }
         sessionStorage.removeItem(MFA_KEY);
         await sendEmailOtp(data.user.email);
@@ -600,6 +727,48 @@
         btn.disabled = false;
         btn.textContent = 'Continuar e enviar código 2FA';
       }
+    });
+
+    $('forcePasswordForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      const p1 = $('newPasswordInput').value;
+      const p2 = $('confirmPasswordInput').value;
+      const btn = $('forcePwdSubmitBtn');
+      $('forcePwdError').classList.add('hidden');
+      if (p1 !== p2) {
+        $('forcePwdError').textContent = 'As senhas não coincidem.';
+        $('forcePwdError').classList.remove('hidden');
+        return;
+      }
+      btn.disabled = true;
+      btn.textContent = 'Atualizando senha...';
+      try {
+        const { error } = await sb.auth.updateUser({ password: p1 });
+        if (error) throw error;
+
+        await sb.from(USR_TABLE).update({ primeiro_acesso: false }).ilike('email', pendingEmail);
+        const local = JSON.parse(localStorage.getItem(USR_KEY) || '[]').map(u =>
+          String(u.email || '').toLowerCase() === pendingEmail.toLowerCase() ? { ...u, primeiro_acesso: false } : u
+        );
+        localStorage.setItem(USR_KEY, JSON.stringify(local));
+
+        sessionStorage.removeItem(MFA_KEY);
+        await sendEmailOtp(pendingEmail);
+        showStep2(pendingEmail);
+        showToast('Senha atualizada! Código/link 2FA enviado.');
+      } catch (err) {
+        $('forcePwdError').textContent = err.message || 'Erro ao atualizar senha.';
+        $('forcePwdError').classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Salvar nova senha e enviar 2FA';
+      }
+    });
+
+    $('cancelForcePwdBtn').addEventListener('click', async () => {
+      sessionStorage.removeItem(MFA_KEY);
+      if (hasSupabase) { try { await sb.auth.signOut(); } catch {} }
+      showStep1();
     });
 
     $('otpForm').addEventListener('submit', async e => {
@@ -617,10 +786,6 @@
         });
         if (error) throw error;
         const userEmail = data.user?.email || pendingEmail;
-        if (!isAuthorizedEmail(userEmail)) {
-          await sb.auth.signOut();
-          throw new Error('Este e-mail não está autorizado como administrador.');
-        }
         sessionStorage.setItem(MFA_KEY, userEmail);
         enterAdmin(userEmail);
         showToast('2FA confirmado! Bem-vindo.');
@@ -651,11 +816,136 @@
 
     $('logoutBtn').addEventListener('click', async () => {
       sessionStorage.removeItem(MFA_KEY);
-      if (hasSupabase) {
-        try { await sb.auth.signOut(); } catch {}
-      }
+      if (hasSupabase) { try { await sb.auth.signOut(); } catch {} }
       location.reload();
     });
+
+    // ================= USUÁRIOS ADMIN =================
+    function gerarSenhaTemporaria() {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789@#$!';
+      let pass = 'Rm@';
+      for (let i = 0; i < 9; i++) pass += chars[Math.floor(Math.random() * chars.length)];
+      return pass;
+    }
+
+    async function loadUsuarios() {
+      let local = [];
+      try { local = JSON.parse(localStorage.getItem(USR_KEY) || '[]'); } catch {}
+      if (hasSupabase) {
+        try {
+          const { data, error } = await sb.from(USR_TABLE).select('*').order('created_at', { ascending: false });
+          if (!error && Array.isArray(data)) {
+            usuarios = data;
+            localStorage.setItem(USR_KEY, JSON.stringify(usuarios));
+            renderUsuarios();
+            return;
+          }
+        } catch {}
+      }
+      usuarios = local;
+      renderUsuarios();
+    }
+
+    $('userForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      const nome = $('usrNome').value.trim();
+      const email = $('usrEmail').value.trim().toLowerCase();
+      const perfil = $('usrPerfil').value;
+      const senhaTemp = gerarSenhaTemporaria();
+
+      const novo = {
+        id: 'usr_' + Date.now(),
+        nome,
+        email,
+        perfil,
+        ativo: true,
+        primeiro_acesso: true
+      };
+
+      if (hasSupabase) {
+        const { data, error } = await sb.from(USR_TABLE)
+          .upsert([{ nome, email, perfil, ativo: true, primeiro_acesso: true }], { onConflict: 'email' })
+          .select()
+          .maybeSingle();
+        if (error) return showToast('Erro ao salvar usuário: ' + error.message);
+        if (data) novo.id = data.id;
+      }
+
+      usuarios = [novo, ...usuarios.filter(u => u.email.toLowerCase() !== email)];
+      localStorage.setItem(USR_KEY, JSON.stringify(usuarios));
+
+      const adminUrl = getAdminRedirectUrl();
+      $('tempInviteText').value =
+        `Acesso ao Painel Admin — RM Sabores & Festa\n` +
+        `Link: ${adminUrl}\n` +
+        `E-mail: ${email}\n` +
+        `Senha temporária: ${senhaTemp}\n` +
+        `No 1.º acesso será obrigatório trocar a senha e confirmar o 2FA por e-mail.`;
+      $('tempInviteBox').classList.remove('hidden');
+      $('userForm').reset();
+      renderUsuarios();
+      showToast('Usuário cadastrado! Copie a senha temporária.');
+    });
+
+    function copiarConvite() {
+      navigator.clipboard.writeText($('tempInviteText').value).then(() => showToast('Convite copiado!'));
+    }
+
+    async function toggleUsuarioAtivo(id, ativo) {
+      if (hasSupabase) {
+        const { error } = await sb.from(USR_TABLE).update({ ativo }).eq('id', id);
+        if (error) return showToast('Erro: ' + error.message);
+      }
+      usuarios = usuarios.map(u => u.id === id ? { ...u, ativo } : u);
+      localStorage.setItem(USR_KEY, JSON.stringify(usuarios));
+      renderUsuarios();
+    }
+
+    async function resetPrimeiroAcesso(id) {
+      if (hasSupabase) {
+        const { error } = await sb.from(USR_TABLE).update({ primeiro_acesso: true }).eq('id', id);
+        if (error) return showToast('Erro: ' + error.message);
+      }
+      usuarios = usuarios.map(u => u.id === id ? { ...u, primeiro_acesso: true } : u);
+      localStorage.setItem(USR_KEY, JSON.stringify(usuarios));
+      renderUsuarios();
+      showToast('Troca de senha exigida no próximo acesso.');
+    }
+
+    async function deleteUsuario(id) {
+      if (!confirm('Excluir este usuário admin?')) return;
+      if (hasSupabase) {
+        const { error } = await sb.from(USR_TABLE).delete().eq('id', id);
+        if (error) return showToast('Erro: ' + error.message);
+      }
+      usuarios = usuarios.filter(u => u.id !== id);
+      localStorage.setItem(USR_KEY, JSON.stringify(usuarios));
+      renderUsuarios();
+      showToast('Usuário removido.');
+    }
+
+    function renderUsuarios() {
+      if (!$('usuariosList')) return;
+      $('usuariosList').innerHTML = usuarios.length ? usuarios.map(u => `
+        <div class="bg-white rounded-2xl p-4 border border-rosa/30 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <b class="text-cafe text-sm">${esc(u.nome)}</b>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-rosa/30 text-cafeDark">${esc(u.perfil)}</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${u.ativo !== false ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-700'}">${u.ativo !== false ? 'Ativo' : 'Inativo'}</span>
+              ${u.primeiro_acesso ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-100 text-amber-800">Troca pendente</span>' : ''}
+            </div>
+            <p class="text-xs text-cafe/70 mt-0.5">${esc(u.email)}</p>
+          </div>
+          <div class="flex items-center gap-1.5 text-xs">
+            <button onclick="toggleUsuarioAtivo('${u.id}', ${u.ativo === false})" class="px-2.5 py-1.5 rounded-lg border border-rosa/50 text-cafe hover:bg-rosa/10">${u.ativo !== false ? 'Desativar' : 'Ativar'}</button>
+            <button onclick="resetPrimeiroAcesso('${u.id}')" class="px-2.5 py-1.5 rounded-lg border border-dourado text-cafe hover:bg-amber-50">Exigir troca</button>
+            <button onclick="deleteUsuario('${u.id}')" class="p-1.5 rounded-lg bg-red-50 text-red-600 hover:bg-red-100"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+          </div>
+        </div>
+      `).join('') : '<div class="bg-white rounded-2xl p-6 text-center text-xs text-cafe/60 border border-dashed border-rosa/40">Nenhum usuário cadastrado.</div>';
+      lucide.createIcons();
+    }
 
     // ================= VITRINE CRUD =================
     async function loadProdutos() {
@@ -1339,7 +1629,7 @@
 
     // ================= BACKUP =================
     function copiarBackup() {
-      navigator.clipboard.writeText(JSON.stringify({ produtos, pedidos, banners, estoque: E }))
+      navigator.clipboard.writeText(JSON.stringify({ produtos, pedidos, banners, usuarios, estoque: E }))
         .then(() => showToast('Backup copiado!'), () => showToast('Erro ao copiar.'));
     }
 
@@ -1349,8 +1639,9 @@
         if (Array.isArray(d.produtos)) { produtos = d.produtos; localStorage.setItem(LOCAL_KEY, JSON.stringify(produtos)); }
         if (Array.isArray(d.pedidos)) { pedidos = d.pedidos; localStorage.setItem(PED_KEY, JSON.stringify(pedidos)); }
         if (Array.isArray(d.banners)) { banners = d.banners; localStorage.setItem(BAN_KEY, JSON.stringify(banners)); }
+        if (Array.isArray(d.usuarios)) { usuarios = d.usuarios; localStorage.setItem(USR_KEY, JSON.stringify(usuarios)); }
         if (d.estoque && Array.isArray(d.estoque.items)) { E = d.estoque; localStorage.setItem(EST_KEY, JSON.stringify(E)); }
-        renderVitrine(); renderPedidos(); renderEstoque(); renderBannersAdmin();
+        renderVitrine(); renderPedidos(); renderEstoque(); renderBannersAdmin(); renderUsuarios();
         showToast('Backup restaurado com sucesso!');
       } catch {
         showToast('JSON inválido. Cole o backup completo.');
