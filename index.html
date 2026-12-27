@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>RM Sabores &amp; Festa — Bolos, Doces e Decoração</title>
   <meta name="description" content="Catálogo RM Sabores & Festa: bolos artesanais, doces, salgados e decoração para festas sob encomenda em Sorocaba." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%236B4F4B'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' fill='%23FDF8F5' font-family='Georgia,serif' font-size='28' font-weight='bold'%3ERM%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
@@ -55,7 +56,7 @@
       </nav>
 
       <div class="flex items-center gap-2">
-        <button onclick="openCart()" class="relative px-3.5 py-2 rounded-xl bg-cafe text-white text-sm font-medium hover:bg-cafeDark transition inline-flex items-center gap-2">
+        <button type="button" onclick="openCart()" class="relative px-3.5 py-2 rounded-xl bg-cafe text-white text-sm font-medium hover:bg-cafeDark transition inline-flex items-center gap-2">
           <i data-lucide="shopping-bag" class="w-4 h-4"></i>
           <span class="hidden sm:inline">Pedido</span>
           <span id="cartCount" class="px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-dourado text-white">0</span>
@@ -67,9 +68,7 @@
   <main id="topo" class="flex-1">
     <!-- Banner Sazonal (até 5 slots configuráveis no Admin) -->
     <section id="bannerSection" class="max-w-6xl mx-auto px-4 pt-5">
-      <div id="bannerCarousel" class="relative rounded-3xl overflow-hidden border border-rosa/40 bg-white shadow-sm min-h-[210px] md:min-h-[280px] flex items-center">
-        <!-- Preenchido via JS -->
-      </div>
+      <div id="bannerCarousel" class="relative rounded-3xl overflow-hidden border border-rosa/40 bg-white shadow-sm min-h-[210px] md:min-h-[280px] flex items-center"></div>
       <div id="bannerDots" class="flex justify-center gap-1.5 mt-3 hidden"></div>
     </section>
 
@@ -83,9 +82,9 @@
         </div>
 
         <div class="inline-flex bg-white p-1 rounded-2xl border border-rosa/40 shadow-sm self-start">
-          <button data-div="todos" class="div-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-cafe text-white transition">Todos</button>
-          <button data-div="sabores" class="div-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-cafe hover:bg-rosa/10 transition">RM Sabores</button>
-          <button data-div="festa" class="div-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-cafe hover:bg-rosa/10 transition">RM Festa</button>
+          <button type="button" data-div="todos" class="div-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-cafe text-white transition">Todos</button>
+          <button type="button" data-div="sabores" class="div-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-cafe hover:bg-rosa/10 transition">RM Sabores</button>
+          <button type="button" data-div="festa" class="div-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-cafe hover:bg-rosa/10 transition">RM Festa</button>
         </div>
       </div>
 
@@ -141,7 +140,7 @@
             <h2 class="font-serif text-2xl md:text-3xl font-bold text-cafe mt-1">Guia de Tamanhos (Bolos Redondos)</h2>
             <p class="text-sm text-cafe/70 mt-1">Referência padrão festa para ajudar você a escolher sem faltar nem sobrar demais.</p>
           </div>
-          <button onclick="openGuiaModal()" class="px-4 py-2.5 rounded-xl bg-cafe text-white text-sm font-medium hover:bg-cafeDark transition inline-flex items-center gap-2 self-start">
+          <button type="button" onclick="openGuiaModal()" class="px-4 py-2.5 rounded-xl bg-cafe text-white text-sm font-medium hover:bg-cafeDark transition inline-flex items-center gap-2 self-start">
             <i data-lucide="scissors" class="w-4 h-4"></i> Ver esquema de corte
           </button>
         </div>
@@ -211,13 +210,12 @@
           <h3 class="font-serif text-xl md:text-2xl font-bold text-cafe">Esquema de Corte Padrão Festa</h3>
           <p class="text-xs text-cafe/70">Porções médias de ~100 g por pessoa. O modo de cortar influencia diretamente o rendimento.</p>
         </div>
-        <button onclick="closeGuiaModal()" class="p-2 rounded-xl hover:bg-rosa/20 text-cafe" aria-label="Fechar">
+        <button type="button" onclick="closeGuiaModal()" class="p-2 rounded-xl hover:bg-rosa/20 text-cafe" aria-label="Fechar">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 my-5">
-        <!-- PP -->
         <div class="bg-creme/60 border border-rosa/30 rounded-2xl p-4 text-center">
           <p class="font-serif text-lg font-bold text-cafe">PP <span class="font-sans text-xs font-medium text-cafe/70">(10 cm)</span></p>
           <svg viewBox="0 0 120 120" class="w-28 h-28 mx-auto my-3">
@@ -230,7 +228,6 @@
           <p class="text-[11px] text-cafe/70">600 g a 900 g</p>
         </div>
 
-        <!-- P -->
         <div class="bg-creme/60 border border-rosa/30 rounded-2xl p-4 text-center">
           <p class="font-serif text-lg font-bold text-cafe">P <span class="font-sans text-xs font-medium text-cafe/70">(15 cm)</span></p>
           <svg viewBox="0 0 120 120" class="w-28 h-28 mx-auto my-3">
@@ -250,7 +247,6 @@
           <p class="text-[11px] text-cafe/70">1,2 kg a 1,8 kg</p>
         </div>
 
-        <!-- M -->
         <div class="bg-creme/60 border border-rosa/30 rounded-2xl p-4 text-center">
           <p class="font-serif text-lg font-bold text-cafe">M <span class="font-sans text-xs font-medium text-cafe/70">(20 cm)</span></p>
           <svg viewBox="0 0 120 120" class="w-28 h-28 mx-auto my-3">
@@ -273,7 +269,6 @@
           <p class="text-[11px] text-cafe/70">2,2 kg a 3,0 kg</p>
         </div>
 
-        <!-- G -->
         <div class="bg-creme/60 border border-rosa/30 rounded-2xl p-4 text-center">
           <p class="font-serif text-lg font-bold text-cafe">G <span class="font-sans text-xs font-medium text-cafe/70">(25 cm)</span></p>
           <svg viewBox="0 0 120 120" class="w-28 h-28 mx-auto my-3">
@@ -310,7 +305,7 @@
     <aside class="bg-white w-full max-w-md h-full flex flex-col shadow-2xl">
       <div class="p-4 border-b border-rosa/30 flex items-center justify-between">
         <h2 class="font-serif text-xl font-bold text-cafe">Seu Pedido</h2>
-        <button onclick="closeCart()" class="p-2 rounded-xl hover:bg-rosa/20 text-cafe"><i data-lucide="x" class="w-5 h-5"></i></button>
+        <button type="button" onclick="closeCart()" class="p-2 rounded-xl hover:bg-rosa/20 text-cafe"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
 
       <div id="cartItems" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
@@ -427,25 +422,35 @@
             ${b.tag ? `<span class="inline-block px-3 py-1 rounded-full text-[11px] font-semibold ${b.imagem_url ? 'bg-white/20 backdrop-blur text-white' : 'bg-white text-cafe border border-rosa/40'} mb-2">${esc(b.tag)}</span>` : ''}
             ${b.titulo ? `<h2 class="font-serif text-2xl md:text-4xl font-bold leading-tight">${esc(b.titulo)}</h2>` : ''}
             ${b.subtitulo ? `<p class="text-sm mt-2 opacity-90">${esc(b.subtitulo)}</p>` : ''}
-            <button onclick="bannerAction('${esc(b.divisao)}')" class="mt-4 px-4 py-2 rounded-xl ${b.imagem_url ? 'bg-dourado text-white' : 'bg-cafe text-white'} text-xs font-semibold hover:opacity-95 transition">
+            <button type="button" data-div-action="${esc(b.divisao || 'sabores')}" class="banner-cta mt-4 px-4 py-2 rounded-xl ${b.imagem_url ? 'bg-dourado text-white' : 'bg-cafe text-white'} text-xs font-semibold hover:opacity-95 transition">
               ${esc(b.cta_texto || 'Ver catálogo')}
             </button>
           </div>
         </div>`;
 
+      box.querySelector('.banner-cta')?.addEventListener('click', e => {
+        bannerAction(e.currentTarget.dataset.divAction);
+      });
+
       if (banners.length > 1) {
         dots.classList.remove('hidden');
         dots.innerHTML = banners.map((_, i) => `
-          <button onclick="goBanner(${i})" class="h-2 rounded-full transition-all ${i === bannerIdx ? 'w-6 bg-cafe' : 'w-2 bg-rosa/60'}" aria-label="Banner ${i + 1}"></button>
+          <button type="button" data-bidx="${i}" class="bdot h-2 rounded-full transition-all ${i === bannerIdx ? 'w-6 bg-cafe' : 'w-2 bg-rosa/60'}" aria-label="Banner ${i + 1}"></button>
         `).join('');
+        dots.querySelectorAll('.bdot').forEach(btn => {
+          btn.addEventListener('click', () => {
+            bannerIdx = Number(btn.dataset.bidx);
+            renderBanner();
+          });
+        });
         clearInterval(bannerTimer);
         bannerTimer = setInterval(() => { bannerIdx = (bannerIdx + 1) % banners.length; renderBanner(); }, 6000);
       } else {
         dots.classList.add('hidden');
       }
+      lucide.createIcons();
     }
 
-    function goBanner(i) { bannerIdx = i; renderBanner(); }
     function bannerAction(div) {
       if (div === 'pedido') return openCart();
       setDiv(div === 'festa' ? 'festa' : 'sabores');
@@ -464,7 +469,6 @@
       if (!list.length) {
         try { list = JSON.parse(localStorage.getItem(LOCAL_KEY) || '[]').filter(p => p.status !== 'pausado'); } catch {}
       }
-      // Remove eventuais duplicados por nome + divisão
       const seen = new Set();
       produtos = (list || []).filter(p => {
         const k = `${String(p.divisao || '').toLowerCase()}|${String(p.nome || '').trim().toLowerCase()}`;
@@ -494,21 +498,37 @@
     function renderCategories() {
       const base = produtos.filter(p => currentDiv === 'todos' || p.divisao === currentDiv);
       const cats = ['Todas', ...new Set(base.map(p => String(p.categoria || '').trim()).filter(Boolean))];
-      $('categoryPills').innerHTML = cats.map(c => `
-        <button onclick="currentCat=${JSON.stringify(c)};renderCategories();renderProdutos()" class="px-3.5 py-1.5 rounded-full text-xs font-semibold border transition ${currentCat === c ? 'bg-dourado text-white border-dourado' : 'bg-white text-cafe border-rosa/40 hover:bg-rosa/10'}">
+      if (!cats.includes(currentCat)) currentCat = 'Todas';
+
+      const pillBox = $('categoryPills');
+      pillBox.innerHTML = cats.map(c => `
+        <button type="button" data-cat="${esc(c)}" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold border transition ${currentCat === c ? 'bg-dourado text-white border-dourado' : 'bg-white text-cafe border-rosa/40 hover:bg-rosa/10'}">
           ${esc(c)}
         </button>
       `).join('');
+
+      pillBox.querySelectorAll('.cat-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentCat = btn.dataset.cat;
+          renderCategories();
+          renderProdutos();
+        });
+      });
     }
 
     function renderProdutos() {
       const q = $('searchInput').value.trim().toLowerCase();
       const list = produtos
-        .filter(p => (currentDiv === 'todos' || p.divisao === currentDiv) && (currentCat === 'Todas' || String(p.categoria || '').trim() === currentCat) && (!q || `${p.nome} ${p.categoria} ${p.descricao}`.toLowerCase().includes(q)))
+        .filter(p =>
+          (currentDiv === 'todos' || p.divisao === currentDiv) &&
+          (currentCat === 'Todas' || String(p.categoria || '').trim() === currentCat) &&
+          (!q || `${p.nome} ${p.categoria} ${p.descricao}`.toLowerCase().includes(q))
+        )
         .sort((a, b) => (b.status === 'destaque') - (a.status === 'destaque'));
 
       $('emptyState').classList.toggle('hidden', list.length > 0);
-      $('productsGrid').innerHTML = list.map(p => {
+      const grid = $('productsGrid');
+      grid.innerHTML = list.map(p => {
         const bolo = isBolo(p);
         return `
           <article class="bg-white rounded-3xl border border-rosa/30 overflow-hidden shadow-sm hover:shadow-md transition flex flex-col">
@@ -527,7 +547,7 @@
               ${p.descricao ? `<p class="text-xs text-cafe/75 mt-1.5 line-clamp-3 flex-1">${esc(p.descricao)}</p>` : '<div class="flex-1"></div>'}
               ${bolo ? `
                 <div class="mt-3">
-                  <select id="sz_${esc(p.id)}" class="w-full px-2.5 py-1.5 rounded-xl border border-rosa/40 bg-creme/50 text-xs text-cafe font-medium">
+                  <select data-size-for="${esc(p.id)}" class="prod-size w-full px-2.5 py-1.5 rounded-xl border border-rosa/40 bg-creme/50 text-xs text-cafe font-medium">
                     <option value="">Tamanho: Consultar</option>
                     <option value="PP (10 cm · até 6 fatias)">PP — 10 cm (até 6 fatias)</option>
                     <option value="P (15 cm · até 14 fatias)">P — 15 cm (até 14 fatias)</option>
@@ -537,13 +557,17 @@
                 </div>` : ''}
               <div class="flex items-center justify-between gap-2 mt-3 pt-3 border-t border-rosa/20">
                 <span class="text-sm font-bold text-dourado">${esc(p.preco || 'Sob consulta')}</span>
-                <button onclick="addToCart('${esc(p.id)}')" class="px-3.5 py-2 rounded-xl bg-cafe text-white text-xs font-semibold hover:bg-cafeDark transition">
+                <button type="button" data-add-id="${esc(p.id)}" class="add-cart-btn px-3.5 py-2 rounded-xl bg-cafe text-white text-xs font-semibold hover:bg-cafeDark transition">
                   + Adicionar
                 </button>
               </div>
             </div>
           </article>`;
       }).join('');
+
+      grid.querySelectorAll('.add-cart-btn').forEach(btn => {
+        btn.addEventListener('click', () => addToCart(btn.dataset.addId, btn.closest('article')));
+      });
     }
 
     // ================= CARRINHO & WHATSAPP =================
@@ -559,10 +583,10 @@
     function updateCartBadge() {
       $('cartCount').textContent = cart.reduce((a, i) => a + (i.qtd || 1), 0);
     }
-    function addToCart(id) {
+    function addToCart(id, cardEl) {
       const p = produtos.find(x => String(x.id) === String(id));
       if (!p) return;
-      const sel = $('sz_' + id);
+      const sel = cardEl ? cardEl.querySelector('.prod-size') : null;
       const tamanho = sel ? sel.value : '';
       const key = `${p.id}|${tamanho}`;
       const ex = cart.find(i => i.key === key);
@@ -602,12 +626,16 @@
             <p class="text-xs text-cafe/70 mt-0.5">${i.preco > 0 ? R(i.preco) : esc(i.precoStr)}</p>
           </div>
           <div class="flex items-center gap-1.5">
-            <button onclick="changeQty('${esc(i.key)}', -1)" class="w-7 h-7 rounded-lg bg-white border border-rosa/40 text-cafe font-bold">-</button>
+            <button type="button" data-qkey="${esc(i.key)}" data-delta="-1" class="q-btn w-7 h-7 rounded-lg bg-white border border-rosa/40 text-cafe font-bold">-</button>
             <span class="w-6 text-center text-xs font-bold">${i.qtd}</span>
-            <button onclick="changeQty('${esc(i.key)}', 1)" class="w-7 h-7 rounded-lg bg-white border border-rosa/40 text-cafe font-bold">+</button>
+            <button type="button" data-qkey="${esc(i.key)}" data-delta="1" class="q-btn w-7 h-7 rounded-lg bg-white border border-rosa/40 text-cafe font-bold">+</button>
           </div>
         </div>
       `).join('');
+
+      box.querySelectorAll('.q-btn').forEach(btn => {
+        btn.addEventListener('click', () => changeQty(btn.dataset.qkey, Number(btn.dataset.delta)));
+      });
     }
 
     $('checkoutForm').addEventListener('submit', async e => {
