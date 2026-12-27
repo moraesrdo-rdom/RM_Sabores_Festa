@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
   <title>Admin — RM Sabores &amp; Festa</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -131,11 +132,25 @@
               <div class="grid grid-cols-2 gap-2">
                 <div>
                   <label class="block text-xs font-medium text-cafe/80 mb-1">Categoria</label>
-                  <input id="prodCategoria" type="text" placeholder="Ex: Bolos, Kits..." class="w-full px-3 py-2 rounded-xl border border-rosa/50 text-sm" required />
+                  <input id="prodCategoria" type="text" placeholder="Ex: Bolos, Doces..." class="w-full px-3 py-2 rounded-xl border border-rosa/50 text-sm" required />
                 </div>
+                <div>
+                  <label class="block text-xs font-medium text-cafe/80 mb-1">Subcategoria</label>
+                  <input id="prodSubcategoria" type="text" placeholder="Ex: Aniversário..." class="w-full px-3 py-2 rounded-xl border border-rosa/50 text-sm" />
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
                 <div>
                   <label class="block text-xs font-medium text-cafe/80 mb-1">Preço</label>
                   <input id="prodPreco" type="text" placeholder="Ex: R$ 85,00" class="w-full px-3 py-2 rounded-xl border border-rosa/50 text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-cafe/80 mb-1">Status</label>
+                  <select id="prodStatus" class="w-full px-3 py-2 rounded-xl border border-rosa/50 bg-creme/40 text-sm">
+                    <option value="ativo">Ativo</option>
+                    <option value="destaque">Destaque</option>
+                    <option value="pausado">Pausado</option>
+                  </select>
                 </div>
               </div>
               <div>
@@ -145,14 +160,6 @@
               <div>
                 <label class="block text-xs font-medium text-cafe/80 mb-1">Descrição curta</label>
                 <textarea id="prodDescricao" rows="2" placeholder="Detalhes para aparecer no card..." class="w-full px-3 py-2 rounded-xl border border-rosa/50 text-sm"></textarea>
-              </div>
-              <div>
-                <label class="block text-xs font-medium text-cafe/80 mb-1">Status</label>
-                <select id="prodStatus" class="w-full px-3 py-2 rounded-xl border border-rosa/50 bg-creme/40 text-sm">
-                  <option value="ativo">Ativo (visível no site)</option>
-                  <option value="destaque">Destaque (topo da aba e banner)</option>
-                  <option value="pausado">Pausado (oculto no site)</option>
-                </select>
               </div>
               <div>
                 <label class="block text-xs font-medium text-cafe/80 mb-1">Foto do produto (qualquer formato; otimizada no envio)</label>
@@ -212,7 +219,7 @@
 
       <div class="bg-white rounded-2xl p-5 border border-amber-300">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-          <h2 class="font-serif text-xl font-bold text-cafe">🔔 Lembretes de Estoque Insuficiente</h2>
+          <h2 class="font-serif text-xl font-bold text-cafe">Lembretes de Estoque Insuficiente</h2>
           <button onclick="recalcularTodosPedidos()" class="text-xs px-3 py-1.5 rounded-lg border border-rosa/50 text-cafe hover:bg-rosa/10">
             Revalidar com estoque atual
           </button>
@@ -274,7 +281,7 @@
           </div>
 
           <div class="bg-white rounded-2xl p-5 border border-rosa/30">
-            <h2 class="font-serif text-lg font-bold text-cafe mb-1">📷 Ler Nota via OCR (Google Lens)</h2>
+            <h2 class="font-serif text-lg font-bold text-cafe mb-1">Ler Nota via OCR (Google Lens)</h2>
             <p class="text-xs text-cafe/70 mb-2">1) Copie o texto da nota no Google Lens. 2) Cole abaixo para extrair itens, preços e EAN.</p>
             <a href="googleapp://lens" class="inline-flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-lg border border-rosa/50 text-cafe hover:bg-rosa/10 mb-2">
               <i data-lucide="camera" class="w-3.5 h-3.5"></i> Abrir Google Lens
@@ -298,7 +305,7 @@
 
           <div class="bg-white rounded-2xl p-5 border border-rosa/30">
             <div class="flex items-center justify-between mb-3">
-              <h2 class="font-serif text-xl font-bold text-cafe">🛒 Lista de Compras</h2>
+              <h2 class="font-serif text-xl font-bold text-cafe">Lista de Compras</h2>
               <span class="text-xs text-cafe/60">Itens ≤ mínimo</span>
             </div>
             <div id="listaComprasBox"></div>
@@ -376,6 +383,13 @@
     const q2 = n => +(+n || 0).toFixed(2);
     const fq = (q, u) => `${q2(q).toLocaleString('pt-BR')} ${u || 'un'}`;
 
+    function splitCat(raw) {
+      const s = String(raw || '').trim();
+      const idx = s.indexOf('>');
+      if (idx === -1) return { cat: s, sub: '' };
+      return { cat: s.slice(0, idx).trim(), sub: s.slice(idx + 1).trim() };
+    }
+
     function showToast(msg) {
       const t = $('toast');
       t.textContent = msg;
@@ -393,7 +407,6 @@
       });
     }
 
-    // Redimensiona e comprime no navegador para aceitar qualquer formato sem estourar o Storage
     async function prepareUploadImage(file, maxSide = 1280) {
       if (!file || !file.type.startsWith('image/')) return file;
       const dataUrl = await fileToBase64(file);
@@ -511,9 +524,13 @@
         let imagem_url = $('prodImageUrl').value.trim();
         if (file) imagem_url = await uploadImage(file);
 
+        const cat = $('prodCategoria').value.trim();
+        const sub = $('prodSubcategoria').value.trim();
+        const categoriaFull = sub ? `${cat} > ${sub}` : cat;
+
         const payload = {
           divisao: $('prodDivisao').value,
-          categoria: $('prodCategoria').value.trim(),
+          categoria: categoriaFull,
           nome: $('prodNome').value.trim(),
           descricao: $('prodDescricao').value.trim(),
           preco: $('prodPreco').value.trim() || 'Sob consulta',
@@ -547,9 +564,11 @@
     function editProduto(id) {
       const p = produtos.find(x => x.id === id);
       if (!p) return;
+      const { cat, sub } = splitCat(p.categoria);
       $('prodId').value = p.id;
       $('prodDivisao').value = p.divisao;
-      $('prodCategoria').value = p.categoria;
+      $('prodCategoria').value = cat;
+      $('prodSubcategoria').value = sub;
       $('prodNome').value = p.nome;
       $('prodDescricao').value = p.descricao || '';
       $('prodPreco').value = p.preco || '';
@@ -605,7 +624,10 @@
 
       const list = produtos.filter(p => (currentFilter === 'todos' || p.divisao === currentFilter) && (!q || `${p.nome} ${p.categoria} ${p.descricao}`.toLowerCase().includes(q)));
       $('emptyState').classList.toggle('hidden', list.length > 0);
-      $('productsGrid').innerHTML = list.map(p => `
+      $('productsGrid').innerHTML = list.map(p => {
+        const { cat, sub } = splitCat(p.categoria);
+        const catLabel = sub ? `${cat} · ${sub}` : cat;
+        return `
         <article class="bg-white rounded-2xl border border-rosa/30 overflow-hidden flex flex-col">
           ${p.imagem_url
             ? `<div class="w-full aspect-[4/3] bg-creme overflow-hidden"><img src="${esc(p.imagem_url)}" class="w-full h-full object-cover object-center" /></div>`
@@ -614,7 +636,7 @@
             <div class="flex items-center gap-1.5 mb-2 flex-wrap">
               <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${p.divisao === 'sabores' ? 'bg-dourado/20' : 'bg-rosa/30'} text-cafeDark">${p.divisao === 'sabores' ? 'RM Sabores' : 'RM Festa'}</span>
               <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${p.status === 'destaque' ? 'bg-emerald-100 text-emerald-800' : p.status === 'pausado' ? 'bg-gray-200 text-gray-700' : 'bg-blue-50 text-blue-700'}">${p.status}</span>
-              <span class="text-[11px] text-cafe/60 ml-auto">${esc(p.categoria)}</span>
+              <span class="text-[11px] text-cafe/60 ml-auto">${esc(catLabel)}</span>
             </div>
             <h3 class="font-semibold text-cafe text-sm">${esc(p.nome)}</h3>
             <p class="text-xs text-cafe/70 mt-1 line-clamp-2 flex-1">${esc(p.descricao || '')}</p>
@@ -626,8 +648,8 @@
               </div>
             </div>
           </div>
-        </article>
-      `).join('');
+        </article>`;
+      }).join('');
       lucide.createIcons();
     }
 
@@ -726,7 +748,7 @@
         });
       });
       if (!linhas.length) return showToast('Nenhum lembrete de falta pendente.');
-      navigator.clipboard.writeText('🔔 Lembretes de Estoque — RM Sabores & Festa:\n\n' + linhas.join('\n')).then(() => showToast('Lembretes copiados!'));
+      navigator.clipboard.writeText('Lembretes de Estoque — RM Sabores & Festa:\n\n' + linhas.join('\n')).then(() => showToast('Lembretes copiados!'));
     }
 
     function renderPedidos() {
