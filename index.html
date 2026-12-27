@@ -342,7 +342,7 @@
     const PROD_TABLE = cfg.supabase?.table || 'rm_produtos';
     const PED_TABLE = cfg.supabase?.ordersTable || 'rm_pedidos';
     const BAN_TABLE = cfg.supabase?.bannersTable || 'rm_banners';
-    const WHATSAPP_NUM = String(cfg.whatsapp || '5515999999999').replace(/\D/g, '');
+    const WHATSAPP_NUM = String(cfg.brand?.whatsappNumber || cfg.whatsapp || '5511913536697').replace(/\D/g, '');
     const hasSupabase = Boolean(cfg.supabase?.url && cfg.supabase?.anonKey && window.supabase);
     const sb = hasSupabase ? window.supabase.createClient(cfg.supabase.url, cfg.supabase.anonKey) : null;
 
