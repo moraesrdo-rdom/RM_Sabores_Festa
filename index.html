@@ -3,17 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RM Sabores &amp; Festa — Confeitaria Artesanal e Festas em Sorocaba</title>
-  <meta name="description" content="RM Sabores & Festa em Sorocaba - SP: bolos, doces artesanais, kits festa, decoração e organização completa. Monte seu pedido e confirme no WhatsApp." />
-  <meta name="robots" content="index, follow, max-image-preview:large" />
-  <link rel="canonical" href="https://moraesrdo-rdom.github.io/rm-sabores-festa/" />
-
-  <meta property="og:locale" content="pt_BR" />
-  <meta property="og:site_name" content="RM Sabores & Festa" />
-  <meta property="og:title" content="RM Sabores &amp; Festa — Sorocaba SP" />
-  <meta property="og:description" content="Divisão RM Sabores (comida e confeitaria) e RM Festa (decoração e eventos)." />
-  <meta property="og:type" content="website" />
-
+  <title>Admin — RM Sabores &amp; Festa</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
@@ -21,7 +11,6 @@
   <script src="https://unpkg.com/lucide@latest"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="./config.js"></script>
-
   <script>
     tailwind.config = {
       theme: {
@@ -42,626 +31,624 @@
       }
     };
   </script>
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    "name": "RM Sabores & Festa",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Sorocaba",
-      "addressRegion": "SP",
-      "addressCountry": "BR"
-    },
-    "sameAs": ["https://www.instagram.com/rm.saboresefesta"],
-    "hasOfferCatalog": {
-      "@type": "OfferCatalog",
-      "name": "Catálogo RM Sabores & Festa",
-      "itemListElement": [
-        { "@type": "OfferCatalog", "name": "RM Sabores — Confeitaria e Comida" },
-        { "@type": "OfferCatalog", "name": "RM Festa — Decoração e Eventos" }
-      ]
-    }
-  }
-  </script>
 </head>
-<body class="bg-creme text-cafeDark font-sans antialiased">
+<body class="bg-creme text-cafeDark font-sans min-h-screen">
 
-  <!-- Barra de Aviso (sem acesso ao admin) -->
-  <div id="topBanner" class="bg-cafe text-creme text-xs py-2 px-4 text-center">
-    <span id="bannerText">Encomendas abertas em Sorocaba - SP!</span>
-  </div>
-
-  <!-- Header Compacto -->
-  <header class="sticky top-0 z-30 bg-creme/95 backdrop-blur border-b border-rosa/30">
-    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
-      <a href="#topo" class="flex items-center gap-2.5">
-        <span class="w-9 h-9 rounded-full bg-rosa/25 text-cafe font-serif font-bold flex items-center justify-center">RM</span>
-        <div class="leading-tight">
-          <div class="font-serif font-bold text-cafe text-lg">RM Sabores &amp; Festa</div>
-          <div id="igHandle" class="text-[11px] text-cafe/65">@rm.saboresefesta</div>
-        </div>
-      </a>
-
-      <nav aria-label="Navegação principal" class="hidden md:flex items-center gap-5 text-sm text-cafe">
-        <a href="#catalogo" class="hover:text-dourado">Catálogo</a>
-        <a href="#como-funciona" class="hover:text-dourado">Como funciona</a>
-        <a href="#avaliacoes" class="hover:text-dourado">Avaliações</a>
-        <a href="#faq" class="hover:text-dourado">Dúvidas</a>
-      </nav>
-
-      <button onclick="toggleCart(true)" class="relative px-3.5 py-2 rounded-xl bg-cafe text-white text-sm font-semibold hover:bg-cafeDark inline-flex items-center gap-2">
-        <i data-lucide="shopping-bag" class="w-4 h-4"></i>
-        <span>Pedido</span>
-        <span id="cartCount" class="px-1.5 py-0.5 text-[11px] rounded-full bg-dourado text-cafeDark font-bold">0</span>
-      </button>
-    </div>
-  </header>
-
-  <!-- Banner de Destaques & Datas Comemorativas (até 5 slots) -->
-  <section id="featuredBanner" aria-label="Destaques e datas comemorativas" class="max-w-6xl mx-auto px-4 pt-4">
-    <div
-      onmouseenter="pauseBanner()"
-      onmouseleave="resumeBanner()"
-      class="relative overflow-hidden rounded-2xl border border-rosa/40 bg-cafe text-creme shadow-sm"
-    >
-      <div id="bannerSlides" class="relative min-h-[190px] md:min-h-[220px]"></div>
-
-      <div class="absolute bottom-3 left-4 right-4 flex items-center justify-between gap-3 z-10">
-        <div id="bannerDots" class="flex items-center gap-1.5"></div>
-        <div class="flex items-center gap-1.5">
-          <button type="button" onclick="prevBanner()" aria-label="Slide anterior" class="w-8 h-8 rounded-full bg-creme/90 text-cafeDark hover:bg-white flex items-center justify-center text-sm font-bold">‹</button>
-          <button type="button" onclick="nextBanner()" aria-label="Próximo slide" class="w-8 h-8 rounded-full bg-creme/90 text-cafeDark hover:bg-white flex items-center justify-center text-sm font-bold">›</button>
-        </div>
+  <!-- Tela de Login (PIN) -->
+  <div id="loginScreen" class="min-h-screen flex items-center justify-center p-4">
+    <div class="bg-white border border-rosa/40 rounded-2xl shadow-lg p-6 w-full max-w-sm text-center">
+      <div class="w-14 h-14 mx-auto mb-3 rounded-full bg-rosa/20 flex items-center justify-center text-cafe">
+        <i data-lucide="lock" class="w-6 h-6"></i>
       </div>
-    </div>
-  </section>
+      <h1 class="font-serif text-2xl font-bold text-cafe">Painel Admin</h1>
+      <p class="text-sm text-cafe/70 mt-1 mb-5">RM Sabores &amp; Festa</p>
 
-  <!-- Hero Enxuto -->
-  <section id="topo" class="max-w-6xl mx-auto px-4 py-8 md:py-10 grid md:grid-cols-12 gap-6 items-center">
-    <div class="md:col-span-7 space-y-3">
-      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rosa/20 text-cafe text-xs font-semibold">
-        <i data-lucide="sparkles" class="w-3.5 h-3.5 text-dourado"></i> Confeitaria Artesanal &amp; Festas em Sorocaba
-      </span>
-      <h1 class="font-serif text-3xl md:text-5xl font-bold text-cafe leading-tight">
-        Sabores que marcam. Festas que encantam.
-      </h1>
-      <p class="text-sm md:text-base text-cafe/80 max-w-xl">
-        Escolha entre <strong>RM Sabores</strong> (bolos, doces e encomendas) e <strong>RM Festa</strong> (kits, decoração e organização), monte seu pedido e confirme direto no WhatsApp.
-      </p>
-      <div class="flex flex-wrap gap-2.5 pt-1">
-        <button onclick="selectDivision('sabores', true)" class="px-4 py-2.5 rounded-xl bg-cafe text-white text-sm font-semibold hover:bg-cafeDark">
-          Ver RM Sabores
+      <form id="loginForm" class="space-y-3">
+        <input id="pinInput" type="password" placeholder="Digite o PIN de acesso" class="w-full px-4 py-2.5 rounded-xl border border-rosa/50 focus:outline-none focus:ring-2 focus:ring-dourado text-center tracking-widest" required />
+        <p id="loginError" class="text-xs text-red-600 hidden">PIN incorreto. Tente novamente.</p>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-cafe text-white font-medium hover:bg-cafeDark transition">
+          Entrar no Painel
         </button>
-        <button onclick="selectDivision('festa', true)" class="px-4 py-2.5 rounded-xl border border-cafe text-cafe text-sm font-semibold hover:bg-rosa/15">
-          Ver RM Festa
-        </button>
-      </div>
-    </div>
-    <div class="md:col-span-5 grid grid-cols-2 gap-3">
-      <button onclick="selectDivision('sabores', true)" class="text-left bg-white rounded-2xl p-4 border border-rosa/30 hover:border-dourado transition">
-        <div class="text-xs font-bold text-dourado uppercase">RM Sabores</div>
-        <div class="font-serif text-lg font-bold text-cafe mt-1">Comida &amp; Confeitaria</div>
-        <p class="text-xs text-cafe/70 mt-1">Bolos caseiros, brigadeiros, sobremesas e kits sabor.</p>
-      </button>
-      <button onclick="selectDivision('festa', true)" class="text-left bg-white rounded-2xl p-4 border border-rosa/30 hover:border-rosaDark transition">
-        <div class="text-xs font-bold text-rosaDark uppercase">RM Festa</div>
-        <div class="font-serif text-lg font-bold text-cafe mt-1">Decoração &amp; Eventos</div>
-        <p class="text-xs text-cafe/70 mt-1">Montagem temática, lembrancinhas e organização completa.</p>
-      </button>
-    </div>
-  </section>
-
-  <!-- Catálogo Unificado em Abas -->
-  <section id="catalogo" class="max-w-6xl mx-auto px-4 py-6">
-    <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
-      <div class="inline-flex bg-white p-1 rounded-2xl border border-rosa/40" role="tablist">
-        <button id="tabSabores" role="tab" onclick="selectDivision('sabores', false)" class="px-4 py-2 rounded-xl text-sm font-semibold bg-cafe text-white">
-          RM Sabores
-        </button>
-        <button id="tabFesta" role="tab" onclick="selectDivision('festa', false)" class="px-4 py-2 rounded-xl text-sm font-semibold text-cafe hover:bg-rosa/15">
-          RM Festa
-        </button>
-      </div>
-      <div class="flex items-center gap-2 w-full sm:w-auto">
-        <input id="catalogSearch" type="search" oninput="renderCatalog()" placeholder="Buscar item..." class="px-3.5 py-2 rounded-xl bg-white border border-rosa/40 text-sm flex-1 sm:w-64" />
-        <button id="clearFiltersBtn" onclick="clearFilters()" class="hidden px-3 py-2 rounded-xl border border-rosa/40 bg-white text-xs font-medium text-cafe hover:bg-rosa/10">
-          Limpar
-        </button>
-      </div>
-    </div>
-
-    <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
-      <div id="categoryPills" class="flex flex-wrap gap-2"></div>
-      <span id="catalogCount" class="text-xs text-cafe/65"></span>
-    </div>
-
-    <div id="catalogGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
-  </section>
-
-  <!-- Como Funciona -->
-  <section id="como-funciona" class="max-w-6xl mx-auto px-4 py-6">
-    <div class="bg-white rounded-2xl border border-rosa/30 p-6 grid md:grid-cols-3 gap-5">
-      <div>
-        <span class="text-xs font-bold text-dourado">01. ESCOLHA</span>
-        <h2 class="font-serif text-lg font-bold text-cafe mt-0.5">Monte seu pedido</h2>
-        <p class="text-xs text-cafe/75 mt-1">Adicione itens de Sabores, Festa ou ambos no mesmo carrinho.</p>
-      </div>
-      <div>
-        <span class="text-xs font-bold text-dourado">02. CONFIRME</span>
-        <h2 class="font-serif text-lg font-bold text-cafe mt-0.5">Registro automático</h2>
-        <p class="text-xs text-cafe/75 mt-1">Ao confirmar, o pedido entra na gestão e checa o estoque.</p>
-      </div>
-      <div>
-        <span class="text-xs font-bold text-dourado">03. WHATSAPP</span>
-        <h2 class="font-serif text-lg font-bold text-cafe mt-0.5">Atendimento direto</h2>
-        <p class="text-xs text-cafe/75 mt-1">Envie o resumo pronto para combinar entrega ou montagem.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Avaliações de Clientes -->
-  <section id="avaliacoes" class="max-w-6xl mx-auto px-4 py-6">
-    <div class="flex items-baseline justify-between gap-2 mb-3">
-      <h2 class="font-serif text-2xl font-bold text-cafe">O que dizem os clientes</h2>
-      <span class="text-xs font-semibold text-dourado">★ 4,9 · Sorocaba e região</span>
-    </div>
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-      <article class="bg-white rounded-2xl border border-rosa/30 p-4 text-xs space-y-2">
-        <div class="text-dourado" aria-label="5 de 5 estrelas">★★★★★</div>
-        <p class="text-cafe/85">“Bolo super molhadinho e entrega pontual. Todo mundo elogiou na confraternização.”</p>
-        <div class="font-semibold text-cafe">Camila R. · RM Sabores</div>
-      </article>
-      <article class="bg-white rounded-2xl border border-rosa/30 p-4 text-xs space-y-2">
-        <div class="text-dourado" aria-label="5 de 5 estrelas">★★★★★</div>
-        <p class="text-cafe/85">“Montagem impecável e atendimento rápido pelo WhatsApp. Facilitou demais o aniversário.”</p>
-        <div class="font-semibold text-cafe">Bruno M. · RM Festa</div>
-      </article>
-      <article class="bg-white rounded-2xl border border-rosa/30 p-4 text-xs space-y-2">
-        <div class="text-dourado" aria-label="5 de 5 estrelas">★★★★★</div>
-        <p class="text-cafe/85">“Combinamos doces e kit de mesa no mesmo pedido, tudo saiu exatamente como pedimos.”</p>
-        <div class="font-semibold text-cafe">Patrícia S. · Sabores &amp; Festa</div>
-      </article>
-    </div>
-  </section>
-
-  <!-- FAQ SEO -->
-  <section id="faq" class="max-w-6xl mx-auto px-4 pb-12 space-y-2">
-    <h2 class="font-serif text-2xl font-bold text-cafe mb-3">Perguntas frequentes</h2>
-    <details class="bg-white rounded-xl border border-rosa/30 p-4">
-      <summary class="font-semibold text-sm text-cafe cursor-pointer">Vocês atendem em quais regiões de Sorocaba?</summary>
-      <p class="text-xs text-cafe/75 mt-2">Atendemos Sorocaba e região mediante agendamento e taxa de deslocamento conforme o bairro.</p>
-    </details>
-    <details class="bg-white rounded-xl border border-rosa/30 p-4">
-      <summary class="font-semibold text-sm text-cafe cursor-pointer">Posso combinar encomenda de doces com decoração de festa?</summary>
-      <p class="text-xs text-cafe/75 mt-2">Sim! Você pode adicionar itens de RM Sabores e RM Festa no mesmo pedido.</p>
-    </details>
-  </section>
-
-  <!-- Footer -->
-  <footer class="border-t border-rosa/30 bg-white py-6 px-4 text-center text-xs text-cafe/70">
-    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
-      <span>RM Sabores &amp; Festa — Sorocaba, SP</span>
-      <a id="igLink" href="https://www.instagram.com/rm.saboresefesta" target="_blank" rel="noopener" class="underline hover:text-cafe">Instagram</a>
-    </div>
-  </footer>
-
-  <!-- Toast discreto de UX -->
-  <div id="toast" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 hidden bg-cafeDark text-white text-xs px-4 py-2.5 rounded-xl shadow-lg"></div>
-
-  <!-- Drawer de Pedido -->
-  <div id="cartDrawer" class="fixed inset-0 z-50 hidden bg-black/45 flex justify-end">
-    <div class="bg-creme w-full max-w-md h-full p-5 flex flex-col justify-between overflow-y-auto">
-      <div>
-        <div class="flex items-center justify-between pb-3 border-b border-rosa/30">
-          <h2 class="font-serif text-xl font-bold text-cafe">Confirmar Pedido</h2>
-          <button onclick="toggleCart(false)" class="p-1.5 rounded-lg hover:bg-rosa/20"><i data-lucide="x" class="w-5 h-5"></i></button>
-        </div>
-        <div id="cartItems" class="space-y-2.5 my-4"></div>
-        <div class="space-y-2.5 text-sm">
-          <input id="cliNome" type="text" placeholder="Seu nome" class="w-full px-3 py-2 rounded-xl bg-white border border-rosa/40" />
-          <input id="cliFone" type="tel" placeholder="Seu WhatsApp (opcional)" class="w-full px-3 py-2 rounded-xl bg-white border border-rosa/40" />
-          <label class="block text-xs text-cafe/70">Data desejada para entrega/evento</label>
-          <input id="cliData" type="date" class="w-full px-3 py-2 rounded-xl bg-white border border-rosa/40" />
-          <textarea id="cliObs" rows="2" placeholder="Observações, tema, sabor ou endereço..." class="w-full px-3 py-2 rounded-xl bg-white border border-rosa/40"></textarea>
-        </div>
-      </div>
-      <div class="pt-4 border-t border-rosa/30 space-y-2">
-        <div class="flex justify-between font-bold text-cafe">
-          <span>Estimativa</span>
-          <span id="cartTotal">R$ 0,00</span>
-        </div>
-        <button id="confirmOrderBtn" onclick="confirmarPedidoSite()" class="w-full py-3 rounded-xl bg-cafe text-white font-semibold hover:bg-cafeDark">
-          Confirmar pedido e abrir WhatsApp
-        </button>
-        <p id="orderFeedback" class="text-xs text-emerald-700 hidden"></p>
-      </div>
+      </form>
     </div>
   </div>
 
-  <script>
-    const cfg = window.RM_CONFIG || {};
-    const PROD_KEY = 'rm_sabores_festa_produtos_v1';
-    const PED_KEY = 'rm_sabores_festa_pedidos_v1';
-    const EST_KEY = 'rm_sabores_festa_estoque_v1';
-    const BAN_KEY = 'rm_sabores_festa_banners_v1';
-    const hasSupabase = Boolean(cfg.supabase?.url && cfg.supabase?.anonKey && window.supabase);
-    const sb = hasSupabase ? window.supabase.createClient(cfg.supabase.url, cfg.supabase.anonKey) : null;
+  <!-- Painel Principal -->
+  <div id="adminApp" class="hidden max-w-6xl mx-auto px-4 py-6">
+    <!-- Cabeçalho -->
+    <header class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-rosa/30">
+      <div>
+        <h1 class="font-serif text-2xl md:text-3xl font-bold text-cafe">Gestão RM Sabores &amp; Festa</h1>
+        <p id="storageBadge" class="text-xs text-cafe/70 mt-0.5 flex items-center gap-1.5"></p>
+      </div>
+      <div class="flex items-center gap-2">
+        <a href="./index.html" target="_blank" rel="noopener" class="px-3 py-2 rounded-xl border border-rosa/50 bg-white text-sm text-cafe hover:bg-rosa/10 inline-flex items-center gap-1.5">
+          <i data-lucide="external-link" class="w-4 h-4"></i> Ver Site
+        </a>
+        <button id="logoutBtn" class="px-3 py-2 rounded-xl bg-cafe/10 text-sm text-cafe hover:bg-cafe/20 inline-flex items-center gap-1.5">
+          <i data-lucide="log-out" class="w-4 h-4"></i> Sair
+        </button>
+      </div>
+    </header>
 
-    const FALLBACK_PRODUCTS = [
-      { id: 'f1', divisao: 'sabores', categoria: 'Bolos', nome: 'Bolo de Cenoura com Brigadeiro', descricao: 'Massa fofinha com cobertura cremosa.', preco: 'R$ 75,00', status: 'destaque', imagem_url: '' },
-      { id: 'f2', divisao: 'sabores', categoria: 'Doces', nome: 'Cento de Brigadeiro Gourmet', descricao: 'Chocolate meio amargo e granulado.', preco: 'R$ 140,00', status: 'ativo', imagem_url: '' },
-      { id: 'f3', divisao: 'festa', categoria: 'Kits', nome: 'Kit Pocket Festa', descricao: 'Painel compacto, cilindros e suporte de doces.', preco: 'R$ 380,00', status: 'destaque', imagem_url: '' },
-      { id: 'f4', divisao: 'festa', categoria: 'Decoração', nome: 'Arco Orgânico & Lembrancinhas', descricao: 'Paleta personalizada para o tema.', preco: 'Sob consulta', status: 'ativo', imagem_url: '' }
-    ];
+    <!-- Abas Principais -->
+    <div class="flex flex-wrap gap-2 my-5 border-b border-rosa/30 pb-3">
+      <button onclick="switchMainTab('vitrine')" id="tabBtn-vitrine" class="px-4 py-2 rounded-xl text-sm font-semibold bg-cafe text-white inline-flex items-center gap-2">
+        <i data-lucide="store" class="w-4 h-4"></i> Vitrine &amp; Produtos
+      </button>
+      <button onclick="switchMainTab('pedidos')" id="tabBtn-pedidos" class="px-4 py-2 rounded-xl text-sm font-semibold bg-white border border-rosa/40 text-cafe hover:bg-rosa/10 inline-flex items-center gap-2">
+        <i data-lucide="clipboard-check" class="w-4 h-4"></i> Pedidos
+        <span id="badgePedidos" class="px-1.5 py-0.5 text-[10px] rounded-full bg-rosa/30 text-cafeDark">0</span>
+      </button>
+      <button onclick="switchMainTab('estoque')" id="tabBtn-estoque" class="px-4 py-2 rounded-xl text-sm font-semibold bg-white border border-rosa/40 text-cafe hover:bg-rosa/10 inline-flex items-center gap-2">
+        <i data-lucide="package" class="w-4 h-4"></i> Estoque &amp; Compras
+      </button>
+      <button onclick="switchMainTab('banners')" id="tabBtn-banners" class="px-4 py-2 rounded-xl text-sm font-semibold bg-white border border-rosa/40 text-cafe hover:bg-rosa/10 inline-flex items-center gap-2">
+        <i data-lucide="image" class="w-4 h-4"></i> Banners (5)
+      </button>
+      <button onclick="switchMainTab('backup')" id="tabBtn-backup" class="px-4 py-2 rounded-xl text-sm font-semibold bg-white border border-rosa/40 text-cafe hover:bg-rosa/10 inline-flex items-center gap-2">
+        <i data-lucide="database-backup" class="w-4 h-4"></i> Backup
+      </button>
+    </div>
 
-    let products = [];
-    let currentDivision = 'sabores';
-    let currentCategory = 'Todas';
-    let cart = [];
-    let bannerIdx = 0;
-    let bannerTimer = null;
-    let bannerSlidesData = [];
+    <!-- ================= ABA 1: VITRINE & PRODUTOS ================= -->
+    <section id="tab-vitrine">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-5">
+        <div class="bg-white rounded-2xl p-4 border border-rosa/30">
+          <p class="text-xs text-cafe/60">Total de Itens</p>
+          <p id="kpiTotal" class="text-2xl font-bold text-cafe mt-1">0</p>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-rosa/30">
+          <p class="text-xs text-cafe/60">RM Sabores</p>
+          <p id="kpiSabores" class="text-2xl font-bold text-dourado mt-1">0</p>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-rosa/30">
+          <p class="text-xs text-cafe/60">RM Festa</p>
+          <p id="kpiFesta" class="text-2xl font-bold text-rosaDark mt-1">0</p>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-rosa/30">
+          <p class="text-xs text-cafe/60">Em Destaque</p>
+          <p id="kpiDestaque" class="text-2xl font-bold text-emerald-700 mt-1">0</p>
+        </div>
+      </div>
 
-    const esc = s => String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-    const normKey = p => `${String(p.divisao || '').toLowerCase().trim()}::${String(p.nome || '').toLowerCase().replace(/\s+/g, ' ').trim()}`;
-    const parsePrice = p => {
-      const m = String(p || '').replace(/\./g, '').replace(',', '.').match(/[\d.]+/);
-      return m ? parseFloat(m[0]) || 0 : 0;
-    };
-    const fmtBRL = n => (Number(n) || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <aside class="lg:col-span-4">
+          <div class="bg-white rounded-2xl p-5 border border-rosa/30 shadow-sm sticky top-4">
+            <div class="flex items-center justify-between mb-4">
+              <h2 id="formTitle" class="font-serif text-xl font-bold text-cafe">Novo Produto</h2>
+              <button id="cancelEditBtn" class="hidden text-xs text-red-600 hover:underline">Cancelar edição</button>
+            </div>
+            <form id="productForm" class="space-y-3">
+              <input type="hidden" id="prodId" />
+              <div>
+                <label class="block text-xs font-medium text-cafe/80 mb-1">Divisão</label>
+                <select id="prodDivisao" class="w-full px-3 py-2 rounded-xl border border-rosa/50 bg-creme/40 text-sm focus:outline-none focus:ring-2 focus:ring-dourado" required>
+                  <option value="sabores">RM Sabores (Comida &amp; Confeitaria)</option>
+                  <option value="festa">RM Festa (Decoração &amp; Eventos)</option>
+                </select>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="block text-xs font-medium text-cafe/80 mb-1">Categoria</label>
+                  <input id="prodCategoria" type="text" placeholder="Ex: Bolos, Kits..." class="w-full px-3 py-2 rounded-xl border border-rosa/50 text-sm" required />
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-cafe/80 mb-1">Preço</label>
+                  <input id="prodPreco" type="text" placeholder="Ex: R$ 85,00" class="w-full px-3 py-2 rounded-xl border border-rosa/50 text-sm" />
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-cafe/80 mb-1">Nome do produto / serviço</label>
+                <input id="prodNome" type="text" placeholder="Ex: Bolo de Cenoura com Brigadeiro" class="w-full px-3 py-2 rounded-xl border border-rosa/50 text-sm" required />
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-cafe/80 mb-1">Descrição curta</label>
+                <textarea id="prodDescricao" rows="2" placeholder="Detalhes para aparecer no card..." class="w-full px-3 py-2 rounded-xl border border-rosa/50 text-sm"></textarea>
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-cafe/80 mb-1">Status</label>
+                <select id="prodStatus" class="w-full px-3 py-2 rounded-xl border border-rosa/50 bg-creme/40 text-sm">
+                  <option value="ativo">Ativo (visível no site)</option>
+                  <option value="destaque">Destaque (topo da aba e banner)</option>
+                  <option value="pausado">Pausado (oculto no site)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-cafe/80 mb-1">Foto do produto (qualquer formato; otimizada no envio)</label>
+                <input id="prodFile" type="file" accept="image/*" class="w-full text-xs text-cafe file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-rosa/30 file:text-cafe file:font-medium cursor-pointer" />
+                <input id="prodImageUrl" type="url" placeholder="Ou cole a URL da imagem (opcional)" class="w-full mt-2 px-3 py-2 rounded-xl border border-rosa/50 text-xs" />
+                <div id="imagePreviewBox" class="mt-2 hidden aspect-[4/3] bg-creme rounded-xl border border-rosa/40 overflow-hidden">
+                  <img id="imagePreview" src="" alt="Pré-visualização" class="w-full h-full object-cover object-center" />
+                </div>
+              </div>
+              <button id="saveBtn" type="submit" class="w-full py-2.5 rounded-xl bg-cafe text-white font-medium hover:bg-cafeDark transition inline-flex items-center justify-center gap-2">
+                <i data-lucide="save" class="w-4 h-4"></i> Salvar Produto
+              </button>
+            </form>
+          </div>
+        </aside>
 
-    function hojeLocal() {
-      const d = new Date();
-      const y = d.getFullYear();
-      const m = String(d.getMonth() + 1).padStart(2, '0');
-      const day = String(d.getDate()).padStart(2, '0');
-      return `${y}-${m}-${day}`;
-    }
+        <main class="lg:col-span-8">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div class="inline-flex bg-white p-1 rounded-xl border border-rosa/30">
+              <button data-filter="todos" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-cafe text-white">Todos</button>
+              <button data-filter="sabores" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium text-cafe hover:bg-rosa/10">RM Sabores</button>
+              <button data-filter="festa" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium text-cafe hover:bg-rosa/10">RM Festa</button>
+            </div>
+            <input id="searchInput" type="search" placeholder="Buscar produto..." class="px-3 py-1.5 rounded-xl border border-rosa/40 bg-white text-sm" />
+          </div>
+          <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+          <div id="emptyState" class="hidden text-center py-12 bg-white rounded-2xl border border-dashed border-rosa/50">
+            <p class="text-sm text-cafe/70">Nenhum item encontrado. Cadastre o primeiro produto ao lado!</p>
+          </div>
+        </main>
+      </div>
+    </section>
 
-    function showToast(msg) {
-      const t = document.getElementById('toast');
-      t.textContent = msg;
-      t.classList.remove('hidden');
-      clearTimeout(t._h);
-      t._h = setTimeout(() => t.classList.add('hidden'), 2400);
-    }
+    <!-- ================= ABA 2: PEDIDOS & LEMBRETES ================= -->
+    <section id="tab-pedidos" class="hidden space-y-5">
+      <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
+        <div class="bg-white rounded-2xl p-4 border border-rosa/30">
+          <p class="text-xs text-cafe/60">Pedidos Confirmados</p>
+          <p id="pedKpiConfirmados" class="text-2xl font-bold text-cafe mt-1">0</p>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-rosa/30">
+          <p class="text-xs text-cafe/60">Lembretes de Falta</p>
+          <p id="pedKpiFaltas" class="text-2xl font-bold text-red-600 mt-1">0</p>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-rosa/30 col-span-2 md:col-span-1 flex flex-col justify-center">
+          <p class="text-xs text-cafe/60">Ações Rápidas</p>
+          <div class="flex flex-wrap gap-1.5 mt-1.5">
+            <button onclick="copiarTodosLembretes()" class="px-3 py-1.5 rounded-xl bg-dourado text-white text-xs font-semibold hover:opacity-90">
+              Copiar lembretes
+            </button>
+            <button onclick="loadPedidos()" class="px-3 py-1.5 rounded-xl border border-rosa/50 text-cafe text-xs font-semibold hover:bg-rosa/10">
+              Atualizar
+            </button>
+          </div>
+        </div>
+      </div>
 
-    function initAnalytics() {
-      const gaId = cfg.analytics?.gaMeasurementId;
-      if (gaId && !window.__gaLoaded) {
-        window.__gaLoaded = true;
-        const s = document.createElement('script');
-        s.async = true;
-        s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaId)}`;
-        document.head.appendChild(s);
-        window.dataLayer = window.dataLayer || [];
-        window.gtag = function() { window.dataLayer.push(arguments); };
-        window.gtag('js', new Date());
-        window.gtag('config', gaId, { anonymize_ip: true });
-      }
-      const clarityId = cfg.analytics?.clarityProjectId;
-      if (clarityId && !window.__clarityLoaded) {
-        window.__clarityLoaded = true;
-        (function(c, l, a, r, i, t, y) {
-          c[a] = c[a] || function() { (c[a].q = c[a].q || []).push(arguments); };
-          t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i;
-          y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
-        })(window, document, 'clarity', 'script', clarityId);
-      }
-    }
+      <div class="bg-white rounded-2xl p-5 border border-amber-300">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <h2 class="font-serif text-xl font-bold text-cafe">🔔 Lembretes de Estoque Insuficiente</h2>
+          <button onclick="recalcularTodosPedidos()" class="text-xs px-3 py-1.5 rounded-lg border border-rosa/50 text-cafe hover:bg-rosa/10">
+            Revalidar com estoque atual
+          </button>
+        </div>
+        <div id="lembretesBox" class="space-y-2"></div>
+      </div>
 
-    function trackEvent(name, params = {}) {
-      if (typeof window.gtag === 'function') window.gtag('event', name, params);
-      if (typeof window.clarity === 'function') window.clarity('set', 'last_event', name);
-    }
+      <div id="pedidosList" class="space-y-3"></div>
+    </section>
 
-    function dedupeProducts(list) {
-      const map = new Map();
-      (list || []).filter(p => p && p.status !== 'pausado').forEach(p => {
-        const k = normKey(p);
-        const prev = map.get(k);
-        if (!prev) {
-          map.set(k, p);
-        } else {
-          const betterImg = p.imagem_url && !prev.imagem_url;
-          const betterStatus = p.status === 'destaque' && prev.status !== 'destaque';
-          if (betterImg || betterStatus) map.set(k, { ...prev, ...p });
-        }
-      });
-      return Array.from(map.values());
-    }
+    <!-- ================= ABA 3: ESTOQUE & COMPRAS ================= -->
+    <section id="tab-estoque" class="hidden">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-5">
+        <div class="bg-white rounded-2xl p-4 border border-rosa/30">
+          <p class="text-xs text-cafe/60">Itens em Estoque</p>
+          <p id="estKpiTotal" class="text-2xl font-bold text-cafe mt-1">0</p>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-rosa/30">
+          <p class="text-xs text-cafe/60">Esgotado / Baixo</p>
+          <p id="estKpiBaixo" class="text-2xl font-bold text-amber-600 mt-1">0</p>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-rosa/30">
+          <p class="text-xs text-cafe/60">Vence em ≤ 7d / Vencido</p>
+          <p id="estKpiVal" class="text-2xl font-bold text-red-600 mt-1">0</p>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-rosa/30">
+          <p class="text-xs text-cafe/60">Compras no Mês</p>
+          <p id="estKpiMes" class="text-xl font-bold text-dourado mt-1">R$ 0,00</p>
+        </div>
+      </div>
 
-    function applyBrandConfig() {
-      if (cfg.brand?.bannerText) document.getElementById('bannerText').textContent = cfg.brand.bannerText;
-      if (cfg.brand?.instagramHandle) document.getElementById('igHandle').textContent = cfg.brand.instagramHandle;
-      if (cfg.brand?.instagramUrl) document.getElementById('igLink').href = cfg.brand.instagramUrl;
-    }
-
-    // ================= BANNER SAZONAL (5 SLOTS) =================
-    function getSeasonalDefault() {
-      const m = new Date().getMonth() + 1;
-      if (m === 12 || m === 1) {
-        return {
-          tag: 'Fim de Ano & Ano Novo',
-          titulo: 'Encomendas especiais de celebração',
-          subtitulo: 'Bolos, sobremesas e kits para reunir a família em Sorocaba.',
-          imagem_url: '',
-          cta_texto: 'Ver RM Sabores',
-          divisao: 'sabores'
-        };
-      }
-      return {
-        tag: 'RM Sabores & Festa',
-        titulo: 'Sua festa pronta do sabor à decoração',
-        subtitulo: 'Combine doces artesanais com montagem personalizada.',
-        imagem_url: '',
-        cta_texto: 'Explorar catálogo',
-        divisao: 'sabores'
-      };
-    }
-
-    function bannerVigente(b) {
-      if (!b || !b.ativo || !b.titulo) return false;
-      const h = hojeLocal();
-      if (b.data_inicio && h < b.data_inicio) return false;
-      if (b.data_fim && h > b.data_fim) return false;
-      return true;
-    }
-
-    async function loadBannersPublic() {
-      let list = [];
-      try { list = JSON.parse(localStorage.getItem(BAN_KEY) || '[]'); } catch {}
-      if (hasSupabase) {
-        try {
-          const { data, error } = await sb
-            .from(cfg.supabase?.bannersTable || 'rm_banners')
-            .select('*')
-            .order('slot', { ascending: true });
-          if (!error && Array.isArray(data) && data.length) list = data;
-        } catch {}
-      }
-      return list.slice(0, 5).filter(bannerVigente);
-    }
-
-    async function buildBannerSlides() {
-      const ativos = await loadBannersPublic();
-      const destaques = products
-        .filter(p => p.status === 'destaque')
-        .slice(0, Math.max(0, 5 - ativos.length))
-        .map(p => ({
-          tag: p.divisao === 'sabores' ? 'Destaque · RM Sabores' : 'Destaque · RM Festa',
-          titulo: p.nome,
-          subtitulo: p.descricao || `${p.categoria || 'Especial'} · ${p.preco || 'Sob consulta'}`,
-          imagem_url: p.imagem_url || '',
-          cta_texto: 'Adicionar ao pedido',
-          productId: p.id
-        }));
-
-      const merged = [...ativos, ...destaques].slice(0, 5);
-      bannerSlidesData = merged.length ? merged : [getSeasonalDefault()];
-      if (bannerIdx >= bannerSlidesData.length) bannerIdx = 0;
-    }
-
-    function startBannerTimer() {
-      clearInterval(bannerTimer);
-      if (bannerSlidesData.length > 1) {
-        bannerTimer = setInterval(() => {
-          bannerIdx = (bannerIdx + 1) % bannerSlidesData.length;
-          paintBannerSlide();
-        }, 5500);
-      }
-    }
-
-    function pauseBanner() { clearInterval(bannerTimer); }
-    function resumeBanner() { startBannerTimer(); }
-
-    function paintBannerSlide() {
-      const wrap = document.getElementById('bannerSlides');
-      const dots = document.getElementById('bannerDots');
-      if (!wrap || !bannerSlidesData.length) return;
-
-      const s = bannerSlidesData[bannerIdx];
-      wrap.innerHTML = `
-        <div class="grid md:grid-cols-12 items-center min-h-[190px] md:min-h-[220px]">
-          <div class="md:col-span-7 p-5 md:p-7 pb-12 md:pb-7 space-y-2">
-            <span class="inline-block px-2.5 py-0.5 rounded-full bg-dourado/25 text-creme text-[11px] font-semibold">
-              ${esc(s.tag || 'Destaque')}
-            </span>
-            <h2 class="font-serif text-2xl md:text-3xl font-bold text-white leading-tight">
-              ${esc(s.titulo)}
-            </h2>
-            <p class="text-xs md:text-sm text-creme/85 max-w-xl">
-              ${esc(s.subtitulo || '')}
-            </p>
-            <div class="pt-1">
-              <button type="button" onclick="handleBannerCta(${bannerIdx})" class="px-4 py-2 rounded-xl bg-dourado text-cafeDark text-xs md:text-sm font-bold hover:opacity-95">
-                ${esc(s.cta_texto || 'Ver catálogo')}
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <aside class="lg:col-span-5 space-y-4">
+          <div class="bg-white rounded-2xl p-5 border border-rosa/30">
+            <h2 class="font-serif text-xl font-bold text-cafe mb-3">+ Novo Item / Reposição</h2>
+            <p class="text-xs text-cafe/70 mb-3">Se o nome ou código EAN já existir, o sistema soma ao estoque automaticamente.</p>
+            <div class="space-y-2.5">
+              <input id="in" type="text" placeholder="Nome (Ex: Leite condensado)" class="w-full px-3 py-2 rounded-xl border border-rosa/50 text-sm" />
+              <div class="grid grid-cols-2 gap-2">
+                <input id="iq" type="number" step="any" inputmode="decimal" placeholder="Quantidade" class="w-full px-3 py-2 rounded-xl border border-rosa/50 text-sm" />
+                <input id="iu" type="text" placeholder="Unid (kg, un, L, g)" class="w-full px-3 py-2 rounded-xl border border-rosa/50 text-sm" />
+                <input id="ip" type="number" step="any" inputmode="decimal" placeholder="Preço unit. (R$)" class="w-full px-3 py-2 rounded-xl border border-rosa/50 text-sm" />
+                <input id="im" type="number" step="any" inputmode="decimal" placeholder="Estoque mínimo" class="w-full px-3 py-2 rounded-xl border border-rosa/50 text-sm" />
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="text-[11px] text-cafe/70">Validade</label>
+                  <input id="iv" type="date" class="w-full px-3 py-2 rounded-xl border border-rosa/50 text-sm" />
+                </div>
+                <div>
+                  <label class="text-[11px] text-cafe/70">Código de barras (EAN)</label>
+                  <input id="ic" type="text" inputmode="numeric" placeholder="Opcional" class="w-full px-3 py-2 rounded-xl border border-rosa/50 text-sm" />
+                </div>
+              </div>
+              <button onclick="addEstItem()" class="w-full py-2.5 rounded-xl bg-cafe text-white text-sm font-semibold hover:bg-cafeDark transition">
+                Salvar no Estoque
               </button>
             </div>
           </div>
-          <div class="md:col-span-5 h-44 md:h-full bg-cafeDark/50 overflow-hidden">
-            ${s.imagem_url
-              ? `<img src="${esc(s.imagem_url)}" alt="${esc(s.titulo)}" class="w-full h-full object-cover" fetchpriority="high" />`
-              : `<div class="w-full h-full flex items-center justify-center text-creme/50 text-xs p-4 text-center">Imagem comemorativa ou produto em destaque</div>`}
+
+          <div class="bg-white rounded-2xl p-5 border border-rosa/30">
+            <h2 class="font-serif text-lg font-bold text-cafe mb-1">📷 Ler Nota via OCR (Google Lens)</h2>
+            <p class="text-xs text-cafe/70 mb-2">1) Copie o texto da nota no Google Lens. 2) Cole abaixo para extrair itens, preços e EAN.</p>
+            <a href="googleapp://lens" class="inline-flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-lg border border-rosa/50 text-cafe hover:bg-rosa/10 mb-2">
+              <i data-lucide="camera" class="w-3.5 h-3.5"></i> Abrir Google Lens
+            </a>
+            <textarea id="lt" rows="4" placeholder="Cole aqui o texto copiado da nota fiscal..." class="w-full px-3 py-2 rounded-xl border border-rosa/50 text-xs"></textarea>
+            <button onclick="lerTextoNota()" class="mt-2 w-full py-2 rounded-xl bg-dourado text-white text-sm font-semibold hover:opacity-90">
+              Ler texto da nota
+            </button>
+            <div id="scanArea" class="mt-3"></div>
           </div>
+        </aside>
+
+        <main class="lg:col-span-7 space-y-5">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <h2 class="font-serif text-xl font-bold text-cafe">Itens em Estoque</h2>
+              <input id="estSearch" type="search" oninput="renderEstoque()" placeholder="Buscar item ou EAN..." class="px-3 py-1.5 rounded-xl border border-rosa/40 bg-white text-sm" />
+            </div>
+            <div id="estoqueList" class="space-y-3"></div>
+          </div>
+
+          <div class="bg-white rounded-2xl p-5 border border-rosa/30">
+            <div class="flex items-center justify-between mb-3">
+              <h2 class="font-serif text-xl font-bold text-cafe">🛒 Lista de Compras</h2>
+              <span class="text-xs text-cafe/60">Itens ≤ mínimo</span>
+            </div>
+            <div id="listaComprasBox"></div>
+          </div>
+
+          <div class="bg-white rounded-2xl p-5 border border-rosa/30">
+            <h2 class="font-serif text-lg font-bold text-cafe mb-3">Histórico de Compras</h2>
+            <div id="comprasHistBox" class="space-y-1.5 text-sm"></div>
+          </div>
+        </main>
+      </div>
+    </section>
+
+    <!-- ================= ABA 4: BANNERS (ATÉ 5 SLOTS) ================= -->
+    <section id="tab-banners" class="hidden space-y-4">
+      <div class="bg-white rounded-2xl p-4 border border-rosa/30 flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="font-serif text-xl font-bold text-cafe">Banner Sazonal (até 5 slots)</h2>
+          <p class="text-xs text-cafe/70">Defina data de início e fim para datas comemorativas. Fora do período, o slot não aparece no site.</p>
         </div>
-      `;
+        <button onclick="salvarTodosBanners()" class="px-4 py-2 rounded-xl bg-cafe text-white text-sm font-semibold hover:bg-cafeDark">
+          Salvar 5 banners
+        </button>
+      </div>
+      <div id="bannersGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
 
-      dots.innerHTML = bannerSlidesData.map((_, i) => `
-        <button type="button" onclick="goBanner(${i})" aria-label="Slide ${i + 1}" class="h-2 rounded-full transition-all ${i === bannerIdx ? 'w-6 bg-dourado' : 'w-2 bg-creme/45'}"></button>
-      `).join('');
+    <!-- ================= ABA 5: BACKUP ================= -->
+    <section id="tab-backup" class="hidden max-w-2xl">
+      <div class="bg-white rounded-2xl p-5 border border-rosa/30 space-y-3">
+        <h2 class="font-serif text-xl font-bold text-cafe">Backup dos Dados</h2>
+        <p class="text-sm text-cafe/70">Copie o backup completo (Produtos, Pedidos, Banners, Estoque e Compras) para guardar ou restaurar em outro aparelho.</p>
+        <button onclick="copiarBackup()" class="px-4 py-2 rounded-xl bg-cafe text-white text-sm font-semibold hover:bg-cafeDark">
+          Copiar backup (JSON)
+        </button>
+        <textarea id="bkInput" rows="5" placeholder="Cole aqui o texto do backup para restaurar..." class="w-full px-3 py-2 rounded-xl border border-rosa/50 text-xs font-mono"></textarea>
+        <button onclick="restaurarBackup()" class="px-4 py-2 rounded-xl border border-red-400 text-red-600 text-sm font-semibold hover:bg-red-50">
+          Restaurar backup
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-4 right-4 bg-cafeDark text-white text-sm px-4 py-2.5 rounded-xl shadow-lg hidden z-50"></div>
+
+  <script>
+    const cfg = window.RM_CONFIG || {};
+    const LOCAL_KEY = 'rm_sabores_festa_produtos_v1';
+    const EST_KEY = 'rm_sabores_festa_estoque_v1';
+    const PED_KEY = 'rm_sabores_festa_pedidos_v1';
+    const BAN_KEY = 'rm_sabores_festa_banners_v1';
+    const PROD_TABLE = cfg.supabase?.table || 'rm_produtos';
+    const PED_TABLE = cfg.supabase?.ordersTable || 'rm_pedidos';
+    const BAN_TABLE = cfg.supabase?.bannersTable || 'rm_banners';
+    const hasSupabase = Boolean(cfg.supabase?.url && cfg.supabase?.anonKey && window.supabase);
+    const sb = hasSupabase ? window.supabase.createClient(cfg.supabase.url, cfg.supabase.anonKey) : null;
+
+    let produtos = [];
+    let pedidos = [];
+    let banners = [];
+    let currentFilter = 'todos';
+    let E = { items: [], compras: [], notas: [] };
+    let scan = { msg: '', lista: null, data: '', chave: '' };
+
+    const $ = id => document.getElementById(id);
+    const uid = () => Math.random().toString(36).slice(2, 9);
+    const esc = s => String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const R = n => (Number(n) || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    const hoje = () => new Date().toISOString().slice(0, 10);
+    const mes = () => new Date().toISOString().slice(0, 7);
+    const N = id => parseFloat(String($(id) && $(id).value).replace(',', '.')) || 0;
+    const T = id => ($(id) && $(id).value || '').trim();
+    const dias = v => v ? Math.ceil((new Date(v + 'T00:00') - new Date(hoje() + 'T00:00')) / 864e5) : null;
+    const q2 = n => +(+n || 0).toFixed(2);
+    const fq = (q, u) => `${q2(q).toLocaleString('pt-BR')} ${u || 'un'}`;
+
+    function showToast(msg) {
+      const t = $('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(t._h);
+      t._h = setTimeout(() => t.classList.add('hidden'), 3000);
     }
 
-    async function renderFeaturedBanner() {
-      await buildBannerSlides();
-      paintBannerSlide();
-      startBannerTimer();
+    function fileToBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
     }
 
-    function handleBannerCta(idx) {
-      const s = bannerSlidesData[idx];
-      if (!s) return;
-      trackEvent('banner_cta_click', { title: s.titulo, index: idx });
-      if (s.productId) return addToCart(s.productId);
-      if (s.divisao === 'pedido') return toggleCart(true);
-      if (s.divisao) selectDivision(s.divisao, true);
+    // Redimensiona e comprime no navegador para aceitar qualquer formato sem estourar o Storage
+    async function prepareUploadImage(file, maxSide = 1280) {
+      if (!file || !file.type.startsWith('image/')) return file;
+      const dataUrl = await fileToBase64(file);
+      const img = new Image();
+      await new Promise((res, rej) => {
+        img.onload = res;
+        img.onerror = rej;
+        img.src = dataUrl;
+      });
+      const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+      const w = Math.max(1, Math.round(img.width * scale));
+      const h = Math.max(1, Math.round(img.height * scale));
+      const canvas = document.createElement('canvas');
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0, w, h);
+      const blob = await new Promise(res => canvas.toBlob(res, 'image/jpeg', 0.84));
+      if (!blob) return file;
+      const baseName = file.name.replace(/\.[^.]+$/, '');
+      return new File([blob], `${baseName}.jpg`, { type: 'image/jpeg' });
     }
 
-    function goBanner(i) {
-      bannerIdx = (i + bannerSlidesData.length) % bannerSlidesData.length;
-      paintBannerSlide();
-      startBannerTimer();
-    }
-    function nextBanner() { goBanner(bannerIdx + 1); }
-    function prevBanner() { goBanner(bannerIdx - 1); }
-
-    // ================= CATÁLOGO =================
-    async function loadProducts() {
-      let local = [];
-      try { local = JSON.parse(localStorage.getItem(PROD_KEY) || '[]'); } catch {}
-
-      if (hasSupabase) {
-        try {
-          const { data, error } = await sb.from(cfg.supabase.table || 'rm_produtos').select('*').neq('status', 'pausado');
-          if (!error && Array.isArray(data) && data.length) {
-            products = dedupeProducts(data);
-            renderCatalog();
-            await renderFeaturedBanner();
-            return;
-          }
-        } catch (e) {
-          console.warn('Fallback local ativado:', e);
-        }
-      }
-
-      const activeLocal = dedupeProducts(local);
-      products = activeLocal.length ? activeLocal : dedupeProducts(FALLBACK_PRODUCTS);
-      renderCatalog();
-      await renderFeaturedBanner();
-    }
-
-    function selectDivision(div, shouldScroll = false) {
-      currentDivision = div;
-      currentCategory = 'Todas';
-      document.getElementById('tabSabores').className = div === 'sabores'
-        ? 'px-4 py-2 rounded-xl text-sm font-semibold bg-cafe text-white'
-        : 'px-4 py-2 rounded-xl text-sm font-semibold text-cafe hover:bg-rosa/15';
-      document.getElementById('tabFesta').className = div === 'festa'
-        ? 'px-4 py-2 rounded-xl text-sm font-semibold bg-cafe text-white'
-        : 'px-4 py-2 rounded-xl text-sm font-semibold text-cafe hover:bg-rosa/15';
-      trackEvent('select_division', { division: div });
-      renderCatalog();
-      if (shouldScroll) document.getElementById('catalogo').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-
-    function clearFilters() {
-      document.getElementById('catalogSearch').value = '';
-      currentCategory = 'Todas';
-      renderCatalog();
-    }
-
-    function renderCatalog() {
-      const q = (document.getElementById('catalogSearch').value || '').trim().toLowerCase();
-      const byDiv = products.filter(p => p.divisao === currentDivision);
-      const cats = ['Todas', ...new Set(byDiv.map(p => p.categoria).filter(Boolean))];
-
-      document.getElementById('clearFiltersBtn').classList.toggle('hidden', !q && currentCategory === 'Todas');
-      document.getElementById('categoryPills').innerHTML = cats.map(c => `
-        <button onclick="currentCategory='${esc(c)}';renderCatalog()" class="px-3 py-1 rounded-full text-xs font-medium border ${currentCategory === c ? 'bg-dourado text-white border-dourado' : 'bg-white text-cafe border-rosa/40'}">${esc(c)}</button>
-      `).join('');
-
-      const list = byDiv
-        .filter(p => (currentCategory === 'Todas' || p.categoria === currentCategory) && (!q || `${p.nome} ${p.descricao}`.toLowerCase().includes(q)))
-        .sort((a, b) => (b.status === 'destaque' ? 1 : 0) - (a.status === 'destaque' ? 1 : 0));
-
-      document.getElementById('catalogCount').textContent = `${list.length} ${list.length === 1 ? 'item' : 'itens'}`;
-
-      document.getElementById('catalogGrid').innerHTML = list.length ? list.map(p => `
-        <article class="bg-white rounded-2xl border border-rosa/30 overflow-hidden flex flex-col">
-          ${p.imagem_url
-            ? `<img src="${esc(p.imagem_url)}" alt="${esc(p.nome)}" class="w-full h-36 object-cover" loading="lazy" />`
-            : `<div class="w-full h-36 bg-creme flex items-center justify-center text-cafe/40 text-xs">${p.divisao === 'sabores' ? 'RM Sabores' : 'RM Festa'}</div>`}
-          <div class="p-3.5 flex-1 flex flex-col">
-            <div class="flex items-center justify-between gap-1 text-[11px] text-cafe/60">
-              <span>${esc(p.categoria || '')}</span>
-              ${p.status === 'destaque' ? '<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-semibold">Destaque</span>' : ''}
-            </div>
-            <h3 class="font-semibold text-cafe text-sm mt-1">${esc(p.nome)}</h3>
-            <p class="text-xs text-cafe/70 mt-1 flex-1">${esc(p.descricao || '')}</p>
-            <div class="flex items-center justify-between mt-3 pt-2.5 border-t border-rosa/20">
-              <span class="text-sm font-bold text-dourado">${esc(p.preco || 'Sob consulta')}</span>
-              <button onclick="addToCart('${esc(p.id)}')" class="px-3 py-1.5 rounded-lg bg-cafe text-white text-xs font-semibold hover:bg-cafeDark">+ Adicionar</button>
-            </div>
-          </div>
-        </article>
-      `).join('') : '<p class="col-span-full text-sm text-cafe/60 py-8 text-center">Nenhum item encontrado nesta categoria.</p>';
+    function switchMainTab(tab) {
+      ['vitrine', 'pedidos', 'estoque', 'banners', 'backup'].forEach(t => {
+        $('tab-' + t).classList.toggle('hidden', t !== tab);
+        $('tabBtn-' + t).className = t === tab
+          ? 'px-4 py-2 rounded-xl text-sm font-semibold bg-cafe text-white inline-flex items-center gap-2'
+          : 'px-4 py-2 rounded-xl text-sm font-semibold bg-white border border-rosa/40 text-cafe hover:bg-rosa/10 inline-flex items-center gap-2';
+      });
+      if (tab === 'pedidos') renderPedidos();
+      if (tab === 'estoque') renderEstoque();
+      if (tab === 'banners') renderBannersAdmin();
       lucide.createIcons();
     }
 
-    // ================= PEDIDO & ESTOQUE =================
-    function addToCart(id) {
-      const prod = products.find(p => String(p.id) === String(id));
-      if (!prod) return;
-      const existing = cart.find(i => i.id === prod.id);
-      if (existing) existing.qtd += 1;
-      else cart.push({ id: prod.id, nome: prod.nome, divisao: prod.divisao, precoUnit: parsePrice(prod.preco), precoLabel: prod.preco || 'Sob consulta', qtd: 1 });
-      trackEvent('add_to_cart', { item_name: prod.nome, division: prod.divisao });
-      renderCart();
-      showToast(`Adicionado: ${prod.nome}`);
+    function checkAuth() {
+      if (sessionStorage.getItem('rm_admin_auth') === 'ok') {
+        $('loginScreen').classList.add('hidden');
+        $('adminApp').classList.remove('hidden');
+        $('storageBadge').innerHTML = hasSupabase
+          ? '<span class="w-2 h-2 rounded-full bg-emerald-500 inline-block"></span> Conectado ao Supabase (Nuvem)'
+          : '<span class="w-2 h-2 rounded-full bg-amber-500 inline-block"></span> Modo Local (localStorage)';
+        loadProdutos();
+        loadEstoque();
+        loadPedidos();
+        loadBanners();
+      }
     }
 
-    function changeQty(idx, delta) {
-      cart[idx].qtd += delta;
-      if (cart[idx].qtd <= 0) cart.splice(idx, 1);
-      renderCart();
+    $('loginForm').addEventListener('submit', e => {
+      e.preventDefault();
+      if ($('pinInput').value.trim() === String(cfg.adminPin || '2026')) {
+        sessionStorage.setItem('rm_admin_auth', 'ok');
+        $('loginError').classList.add('hidden');
+        checkAuth();
+      } else {
+        $('loginError').classList.remove('hidden');
+      }
+    });
+
+    $('logoutBtn').addEventListener('click', () => {
+      sessionStorage.removeItem('rm_admin_auth');
+      location.reload();
+    });
+
+    // ================= VITRINE CRUD =================
+    async function loadProdutos() {
+      if (hasSupabase) {
+        const { data, error } = await sb.from(PROD_TABLE).select('*').order('created_at', { ascending: false });
+        if (error) return showToast('Erro ao carregar produtos: ' + error.message);
+        produtos = data || [];
+      } else {
+        try { produtos = JSON.parse(localStorage.getItem(LOCAL_KEY) || '[]'); } catch { produtos = []; }
+      }
+      renderVitrine();
     }
 
-    function toggleCart(open) {
-      document.getElementById('cartDrawer').classList.toggle('hidden', !open);
-      if (open) trackEvent('begin_checkout', { items_count: cart.reduce((a, i) => a + i.qtd, 0) });
-      renderCart();
+    async function uploadImage(file) {
+      if (!file) return null;
+      const optimized = await prepareUploadImage(file, 1280);
+      if (hasSupabase) {
+        const ext = (optimized.name.split('.').pop() || 'jpg').toLowerCase();
+        const fileName = `rm_${Date.now()}_${Math.random().toString(36).slice(2, 6)}.${ext}`;
+        const { error } = await sb.storage.from(cfg.supabase.bucket || 'rm-produtos').upload(fileName, optimized, { upsert: true });
+        if (error) throw new Error('Falha no upload: ' + error.message);
+        return sb.storage.from(cfg.supabase.bucket || 'rm-produtos').getPublicUrl(fileName).data.publicUrl;
+      }
+      return await fileToBase64(optimized);
     }
 
-    function renderCart() {
-      const totalQtd = cart.reduce((a, i) => a + i.qtd, 0);
-      const totalVal = cart.reduce((a, i) => a + i.qtd * i.precoUnit, 0);
-      document.getElementById('cartCount').textContent = totalQtd;
-      document.getElementById('cartTotal').textContent = fmtBRL(totalVal);
+    $('prodFile').addEventListener('change', async e => {
+      const f = e.target.files[0];
+      if (!f) return;
+      $('imagePreview').src = await fileToBase64(f);
+      $('imagePreviewBox').classList.remove('hidden');
+    });
 
-      document.getElementById('cartItems').innerHTML = cart.length ? cart.map((i, idx) => `
-        <div class="bg-white rounded-xl p-3 border border-rosa/30 flex items-center justify-between gap-2 text-xs">
-          <div>
-            <div class="font-semibold text-cafe">${esc(i.nome)}</div>
-            <div class="text-cafe/60">${esc(i.precoLabel)}</div>
+    $('prodImageUrl').addEventListener('input', e => {
+      const val = e.target.value.trim();
+      if (val) {
+        $('imagePreview').src = val;
+        $('imagePreviewBox').classList.remove('hidden');
+      }
+    });
+
+    $('productForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      const btn = $('saveBtn');
+      btn.disabled = true;
+      btn.textContent = 'Salvando...';
+      try {
+        const id = $('prodId').value;
+        const file = $('prodFile').files[0];
+        let imagem_url = $('prodImageUrl').value.trim();
+        if (file) imagem_url = await uploadImage(file);
+
+        const payload = {
+          divisao: $('prodDivisao').value,
+          categoria: $('prodCategoria').value.trim(),
+          nome: $('prodNome').value.trim(),
+          descricao: $('prodDescricao').value.trim(),
+          preco: $('prodPreco').value.trim() || 'Sob consulta',
+          status: $('prodStatus').value,
+          imagem_url: imagem_url || ''
+        };
+
+        if (hasSupabase) {
+          const res = id
+            ? await sb.from(PROD_TABLE).update(payload).eq('id', id)
+            : await sb.from(PROD_TABLE).insert([payload]);
+          if (res.error) throw res.error;
+        } else {
+          if (id) produtos = produtos.map(p => p.id === id ? { ...p, ...payload } : p);
+          else produtos.unshift({ id: 'loc_' + Date.now(), ...payload });
+          localStorage.setItem(LOCAL_KEY, JSON.stringify(produtos));
+        }
+
+        resetForm();
+        await loadProdutos();
+        showToast(id ? 'Produto atualizado!' : 'Produto cadastrado!');
+      } catch (err) {
+        showToast(err.message || 'Erro ao salvar.');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<i data-lucide="save" class="w-4 h-4"></i> Salvar Produto';
+        lucide.createIcons();
+      }
+    });
+
+    function editProduto(id) {
+      const p = produtos.find(x => x.id === id);
+      if (!p) return;
+      $('prodId').value = p.id;
+      $('prodDivisao').value = p.divisao;
+      $('prodCategoria').value = p.categoria;
+      $('prodNome').value = p.nome;
+      $('prodDescricao').value = p.descricao || '';
+      $('prodPreco').value = p.preco || '';
+      $('prodStatus').value = p.status || 'ativo';
+      $('prodImageUrl').value = p.imagem_url || '';
+      if (p.imagem_url) {
+        $('imagePreview').src = p.imagem_url;
+        $('imagePreviewBox').classList.remove('hidden');
+      }
+      $('formTitle').textContent = 'Editar Produto';
+      $('cancelEditBtn').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    async function deleteProduto(id) {
+      if (!confirm('Deseja realmente excluir este item?')) return;
+      if (hasSupabase) {
+        const { error } = await sb.from(PROD_TABLE).delete().eq('id', id);
+        if (error) return showToast('Erro ao excluir: ' + error.message);
+      } else {
+        produtos = produtos.filter(p => p.id !== id);
+        localStorage.setItem(LOCAL_KEY, JSON.stringify(produtos));
+      }
+      await loadProdutos();
+      showToast('Item removido.');
+    }
+
+    function resetForm() {
+      $('productForm').reset();
+      $('prodId').value = '';
+      $('imagePreviewBox').classList.add('hidden');
+      $('formTitle').textContent = 'Novo Produto';
+      $('cancelEditBtn').classList.add('hidden');
+    }
+
+    $('cancelEditBtn').addEventListener('click', resetForm);
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentFilter = btn.dataset.filter;
+        document.querySelectorAll('.filter-btn').forEach(b => b.className = 'filter-btn px-3 py-1.5 rounded-lg text-xs font-medium text-cafe hover:bg-rosa/10');
+        btn.className = 'filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-cafe text-white';
+        renderVitrine();
+      });
+    });
+    $('searchInput').addEventListener('input', renderVitrine);
+
+    function renderVitrine() {
+      const q = $('searchInput').value.trim().toLowerCase();
+      $('kpiTotal').textContent = produtos.length;
+      $('kpiSabores').textContent = produtos.filter(p => p.divisao === 'sabores').length;
+      $('kpiFesta').textContent = produtos.filter(p => p.divisao === 'festa').length;
+      $('kpiDestaque').textContent = produtos.filter(p => p.status === 'destaque').length;
+
+      const list = produtos.filter(p => (currentFilter === 'todos' || p.divisao === currentFilter) && (!q || `${p.nome} ${p.categoria} ${p.descricao}`.toLowerCase().includes(q)));
+      $('emptyState').classList.toggle('hidden', list.length > 0);
+      $('productsGrid').innerHTML = list.map(p => `
+        <article class="bg-white rounded-2xl border border-rosa/30 overflow-hidden flex flex-col">
+          ${p.imagem_url
+            ? `<div class="w-full aspect-[4/3] bg-creme overflow-hidden"><img src="${esc(p.imagem_url)}" class="w-full h-full object-cover object-center" /></div>`
+            : `<div class="w-full aspect-[4/3] bg-creme flex items-center justify-center text-cafe/40 text-xs">Sem imagem</div>`}
+          <div class="p-4 flex-1 flex flex-col">
+            <div class="flex items-center gap-1.5 mb-2 flex-wrap">
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${p.divisao === 'sabores' ? 'bg-dourado/20' : 'bg-rosa/30'} text-cafeDark">${p.divisao === 'sabores' ? 'RM Sabores' : 'RM Festa'}</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${p.status === 'destaque' ? 'bg-emerald-100 text-emerald-800' : p.status === 'pausado' ? 'bg-gray-200 text-gray-700' : 'bg-blue-50 text-blue-700'}">${p.status}</span>
+              <span class="text-[11px] text-cafe/60 ml-auto">${esc(p.categoria)}</span>
+            </div>
+            <h3 class="font-semibold text-cafe text-sm">${esc(p.nome)}</h3>
+            <p class="text-xs text-cafe/70 mt-1 line-clamp-2 flex-1">${esc(p.descricao || '')}</p>
+            <div class="flex items-center justify-between mt-3 pt-3 border-t border-rosa/20">
+              <span class="text-sm font-bold text-dourado">${esc(p.preco)}</span>
+              <div class="flex items-center gap-1.5">
+                <button onclick="editProduto('${p.id}')" class="p-1.5 rounded-lg bg-creme hover:bg-rosa/20 text-cafe"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
+                <button onclick="deleteProduto('${p.id}')" class="p-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-600"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+              </div>
+            </div>
           </div>
-          <div class="flex items-center gap-1.5">
-            <button onclick="changeQty(${idx}, -1)" class="w-6 h-6 rounded bg-creme border border-rosa/40">-</button>
-            <span class="font-bold w-5 text-center">${i.qtd}</span>
-            <button onclick="changeQty(${idx}, 1)" class="w-6 h-6 rounded bg-creme border border-rosa/40">+</button>
-          </div>
-        </div>
-      `).join('') : '<p class="text-xs text-cafe/60 text-center py-6">Seu pedido está vazio. Adicione itens do catálogo.</p>';
+        </article>
+      `).join('');
+      lucide.createIcons();
     }
 
-    function calcularFaltasEstoque(itens) {
-      let estItems = [];
-      try { estItems = JSON.parse(localStorage.getItem(EST_KEY) || '{}').items || []; } catch {}
+    // ================= PEDIDOS & LEMBRETES =================
+    function avaliarFaltasComEstoque(itens) {
       const lembretes = [];
-      itens.forEach(it => {
-        const match = estItems.find(e => String(e.nome || '').toLowerCase() === String(it.nome || '').toLowerCase());
-        const disp = match ? Number(match.qtd || 0) : 0;
-        const falta = Math.max(0, +(it.qtd - disp).toFixed(3));
-        if (!match || falta > 0) {
+      (itens || []).forEach(it => {
+        const nome = String(it.nome || '').trim();
+        const qtd = Number(it.qtd || it.quantidade || 1);
+        const est = E.items.find(x => String(x.nome || '').toLowerCase() === nome.toLowerCase());
+        const disp = est ? Number(est.qtd || 0) : 0;
+        const falta = Math.max(0, +(qtd - disp).toFixed(3));
+        if (!est || falta > 0) {
           lembretes.push({
             id: 'lem_' + Math.random().toString(36).slice(2, 8),
-            itemNome: match ? match.nome : it.nome,
-            unidade: match ? (match.unid || 'un') : 'un',
-            qtdPedida: it.qtd,
+            itemNome: est ? est.nome : nome,
+            unidade: est ? (est.unid || 'un') : 'un',
+            qtdPedida: qtd,
             qtdDisponivel: disp,
-            qtdFaltante: falta > 0 ? falta : it.qtd,
-            motivo: !match ? 'Item sem cadastro no estoque' : 'Saldo insuficiente no estoque',
+            qtdFaltante: falta > 0 ? falta : qtd,
+            motivo: !est ? 'Não cadastrado no estoque' : 'Estoque abaixo do pedido',
             resolvido: false
           });
         }
@@ -669,67 +656,503 @@
       return lembretes;
     }
 
-    async function confirmarPedidoSite() {
-      if (!cart.length) return showToast('Adicione ao menos um item ao pedido.');
-      const nome = (document.getElementById('cliNome').value || 'Cliente Site').trim();
-      const fone = (document.getElementById('cliFone').value || '').replace(/\D/g, '');
-      const dataEntrega = document.getElementById('cliData').value || '';
-      const obs = (document.getElementById('cliObs').value || '').trim();
-      const total = cart.reduce((a, i) => a + i.qtd * i.precoUnit, 0);
-      const divisoes = [...new Set(cart.map(i => i.divisao))];
-
-      const pedido = {
-        id: 'ped_' + Date.now(),
-        codigo: 'RM-' + String(Date.now()).slice(-5),
-        cliente_nome: nome,
-        cliente_telefone: fone,
-        data_entrega: dataEntrega,
-        observacoes: obs,
-        divisao: divisoes.length > 1 ? 'misto' : (divisoes[0] || 'misto'),
-        itens: cart.map(i => ({ id: i.id, nome: i.nome, qtd: i.qtd, preco: i.precoUnit, divisao: i.divisao })),
-        total,
-        status: 'confirmado',
-        lembretes_falta: calcularFaltasEstoque(cart),
-        created_at: new Date().toISOString()
-      };
-
-      let lista = [];
-      try { lista = JSON.parse(localStorage.getItem(PED_KEY) || '[]'); } catch {}
-      lista.unshift(pedido);
-      localStorage.setItem(PED_KEY, JSON.stringify(lista));
+    async function loadPedidos() {
+      let localList = [];
+      try { localList = JSON.parse(localStorage.getItem(PED_KEY) || '[]'); } catch {}
 
       if (hasSupabase) {
-        try { await sb.from(cfg.supabase.ordersTable || 'rm_pedidos').insert([pedido]); } catch (e) { console.warn(e); }
+        try {
+          const { data, error } = await sb.from(PED_TABLE).select('*').order('created_at', { ascending: false });
+          if (!error && Array.isArray(data)) {
+            const map = new Map();
+            [...data, ...localList].forEach(p => map.set(p.id, p));
+            pedidos = Array.from(map.values());
+            renderPedidos();
+            return;
+          }
+        } catch {}
       }
-
-      trackEvent('confirm_order', { order_code: pedido.codigo, value: total, currency: 'BRL' });
-
-      const linhas = [
-        `Olá! Confirmei o pedido *${pedido.codigo}* na *RM Sabores & Festa*:`,
-        `Cliente: ${nome}`,
-        dataEntrega ? `Data: ${dataEntrega.split('-').reverse().join('/')}` : '',
-        ...cart.map(i => `• ${i.qtd}x ${i.nome}`),
-        `Estimativa: ${fmtBRL(total)}`,
-        obs ? `Obs: ${obs}` : ''
-      ].filter(Boolean).join('\n');
-
-      const zap = (cfg.brand?.whatsappNumber || '').replace(/\D/g, '');
-      const url = `https://wa.me/${zap}?text=${encodeURIComponent(linhas)}`;
-
-      const fb = document.getElementById('orderFeedback');
-      fb.textContent = `Pedido ${pedido.codigo} confirmado e registrado!`;
-      fb.classList.remove('hidden');
-
-      cart = [];
-      renderCart();
-      window.open(url, '_blank', 'noopener');
+      pedidos = localList;
+      renderPedidos();
     }
 
-    initAnalytics();
-    applyBrandConfig();
-    loadProducts();
-    renderCart();
+    function salvarPedidosLocal() {
+      localStorage.setItem(PED_KEY, JSON.stringify(pedidos));
+      renderPedidos();
+    }
+
+    async function recalcularTodosPedidos() {
+      pedidos = pedidos.map(p => p.status === 'entregue' ? p : { ...p, lembretes_falta: avaliarFaltasComEstoque(p.itens) });
+      salvarPedidosLocal();
+      if (hasSupabase) {
+        for (const p of pedidos.filter(x => x.status !== 'entregue')) {
+          try { await sb.from(PED_TABLE).update({ lembretes_falta: p.lembretes_falta }).eq('id', p.id); } catch {}
+        }
+      }
+      showToast('Lembretes revalidados com o estoque atual.');
+    }
+
+    async function alterarStatusPedido(id, novoStatus) {
+      const ped = pedidos.find(p => p.id === id);
+      if (!ped) return;
+      if (novoStatus === 'entregue' && ped.status !== 'entregue') {
+        (ped.itens || []).forEach(it => {
+          const est = E.items.find(x => String(x.nome || '').toLowerCase() === String(it.nome || '').toLowerCase());
+          if (est) est.qtd = Math.max(0, +(est.qtd - Number(it.qtd || 1)).toFixed(3));
+        });
+        saveEstoque();
+      }
+      ped.status = novoStatus;
+      ped.lembretes_falta = novoStatus === 'entregue' ? [] : avaliarFaltasComEstoque(ped.itens);
+      salvarPedidosLocal();
+      if (hasSupabase) {
+        try { await sb.from(PED_TABLE).update({ status: novoStatus, lembretes_falta: ped.lembretes_falta }).eq('id', id); } catch {}
+      }
+      showToast(`Pedido ${ped.codigo} atualizado para ${novoStatus}.`);
+    }
+
+    function resolverLembrete(pedidoId, lembreteId) {
+      const ped = pedidos.find(p => p.id === pedidoId);
+      if (!ped) return;
+      ped.lembretes_falta = (ped.lembretes_falta || []).map(l => l.id === lembreteId ? { ...l, resolvido: true } : l);
+      salvarPedidosLocal();
+    }
+
+    function copiarTodosLembretes() {
+      const linhas = [];
+      pedidos.filter(p => p.status !== 'entregue').forEach(p => {
+        (p.lembretes_falta || []).filter(l => !l.resolvido).forEach(l => {
+          linhas.push(`• [${p.codigo}] ${l.itemNome}: falta ${q2(l.qtdFaltante)} ${l.unidade} (pedido: ${q2(l.qtdPedida)}, estoque: ${q2(l.qtdDisponivel)})`);
+        });
+      });
+      if (!linhas.length) return showToast('Nenhum lembrete de falta pendente.');
+      navigator.clipboard.writeText('🔔 Lembretes de Estoque — RM Sabores & Festa:\n\n' + linhas.join('\n')).then(() => showToast('Lembretes copiados!'));
+    }
+
+    function renderPedidos() {
+      const ativos = pedidos.filter(p => p.status !== 'entregue');
+      const lembretesAtivos = [];
+      ativos.forEach(p => {
+        (p.lembretes_falta || []).filter(l => !l.resolvido).forEach(l => {
+          lembretesAtivos.push({ ...l, pedidoId: p.id, codigo: p.codigo, cliente: p.cliente_nome });
+        });
+      });
+
+      $('badgePedidos').textContent = ativos.length;
+      $('pedKpiConfirmados').textContent = ativos.length;
+      $('pedKpiFaltas').textContent = lembretesAtivos.length;
+
+      $('lembretesBox').innerHTML = lembretesAtivos.length
+        ? lembretesAtivos.map(l => `
+            <div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs">
+              <div>
+                <b class="text-cafeDark">${esc(l.itemNome)}</b> — falta <b class="text-red-700">${q2(l.qtdFaltante)} ${esc(l.unidade)}</b>
+                <span class="text-cafe/70"> (Pedido ${esc(l.codigo)} · ${esc(l.cliente)} · Estoque: ${q2(l.qtdDisponivel)} · ${esc(l.motivo)})</span>
+              </div>
+              <button onclick="resolverLembrete('${l.pedidoId}','${l.id}')" class="px-2.5 py-1 rounded-lg bg-white border border-amber-400 text-cafeDark font-medium">
+                Marcar resolvido
+              </button>
+            </div>
+          `).join('')
+        : '<p class="text-xs text-emerald-700">Tudo certo: nenhum lembrete de falta pendente.</p>';
+
+      $('pedidosList').innerHTML = pedidos.length
+        ? pedidos.map(p => {
+            const faltas = (p.lembretes_falta || []).filter(l => !l.resolvido);
+            return `
+              <article class="bg-white rounded-2xl p-4 border border-rosa/30 space-y-2.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <span class="text-xs font-bold text-dourado">${esc(p.codigo)}</span>
+                    <b class="text-cafe ml-1.5">${esc(p.cliente_nome || 'Cliente')}</b>
+                    ${p.data_entrega ? `<span class="text-xs text-cafe/60 ml-2">Entrega: ${esc(p.data_entrega.split('-').reverse().join('/'))}</span>` : ''}
+                  </div>
+                  <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold ${p.status === 'entregue' ? 'bg-emerald-100 text-emerald-800' : p.status === 'producao' ? 'bg-amber-100 text-amber-800' : 'bg-rosa/30 text-cafeDark'}">${esc(p.status)}</span>
+                </div>
+                <p class="text-xs text-cafe/80">${(p.itens || []).map(i => `${i.qtd || 1}x ${esc(i.nome)}`).join(' · ')}</p>
+                ${p.observacoes ? `<p class="text-[11px] text-cafe/60 italic">Obs: ${esc(p.observacoes)}</p>` : ''}
+                ${faltas.length ? `<div class="p-2.5 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700"><b>Falta estoque:</b> ${faltas.map(f => `${esc(f.itemNome)} (${q2(f.qtdFaltante)} ${esc(f.unidade)})`).join(', ')}</div>` : ''}
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-rosa/20">
+                  <b class="text-sm text-cafe">${R(p.total)}</b>
+                  <div class="flex flex-wrap gap-1.5">
+                    ${p.status !== 'producao' && p.status !== 'entregue' ? `<button onclick="alterarStatusPedido('${p.id}','producao')" class="px-3 py-1.5 rounded-lg bg-amber-600 text-white text-xs font-semibold">Iniciar produção</button>` : ''}
+                    ${p.status !== 'entregue' ? `<button onclick="alterarStatusPedido('${p.id}','entregue')" class="px-3 py-1.5 rounded-lg bg-emerald-700 text-white text-xs font-semibold">Marcar entregue</button>` : ''}
+                  </div>
+                </div>
+              </article>
+            `;
+          }).join('')
+        : '<div class="bg-white rounded-2xl p-6 text-center text-xs text-cafe/60 border border-dashed border-rosa/40">Nenhum pedido confirmado ainda.</div>';
+    }
+
+    // ================= ESTOQUE & COMPRAS =================
+    function loadEstoque() {
+      try {
+        const d = JSON.parse(localStorage.getItem(EST_KEY) || 'null');
+        if (d) E = Object.assign({ items: [], compras: [], notas: [] }, d);
+      } catch {}
+    }
+
+    function saveEstoque() {
+      localStorage.setItem(EST_KEY, JSON.stringify(E));
+      renderEstoque();
+    }
+
+    function eanOk(c) {
+      c = String(c || '');
+      if (!/^\d+$/.test(c) || ![8, 12, 13, 14].includes(c.length)) return false;
+      let sm = 0;
+      for (let k = 0; k < c.length - 1; k++) sm += (+c[c.length - 2 - k]) * (k % 2 === 0 ? 3 : 1);
+      return (10 - sm % 10) % 10 === +c[c.length - 1];
+    }
+    function temCod(it, c) { return !!c && (it.cod === c || (it.cods || []).includes(c)); }
+    function porEan(c) { return c ? E.items.find(i => temCod(i, c)) : null; }
+
+    function addEstItem() {
+      const nome = T('in'), q = N('iq'), p = N('ip'), v = T('iv'), cd = T('ic').replace(/[^0-9]/g, '');
+      if (!nome) return showToast('Informe o nome do item.');
+      const ex = (cd && porEan(cd)) || E.items.find(x => x.nome.toLowerCase() === nome.toLowerCase());
+      if (ex) {
+        const antes = ex.qtd; ex.qtd += q; if (p) ex.preco = p;
+        if (v && !(antes > 0 && ex.val && ex.val < v)) ex.val = v;
+        if (cd && !temCod(ex, cd)) { if (!ex.cod) ex.cod = cd; else (ex.cods = ex.cods || []).push(cd); }
+        if (q && p) E.compras.push({ id: uid(), d: hoje(), v: q * p, n: ex.nome, q, u: ex.unid });
+        showToast('Item já existia: somado ao estoque (' + fq(ex.qtd, ex.unid) + ').');
+      } else {
+        const it = { id: uid(), nome, unid: T('iu') || 'un', qtd: q, preco: p, val: v, min: N('im'), cod: cd, cods: [] };
+        E.items.push(it);
+        if (q && p) E.compras.push({ id: uid(), d: hoje(), v: q * p, n: nome, q, u: it.unid });
+        showToast('Item salvo no estoque!');
+      }
+      ['in', 'iq', 'iu', 'ip', 'im', 'iv', 'ic'].forEach(id => { if ($(id)) $(id).value = ''; });
+      saveEstoque();
+    }
+
+    function reporEst(id) {
+      const it = E.items.find(i => i.id === id);
+      const q = N('rq' + id), p = N('rp' + id) || it.preco, v = T('rv' + id);
+      if (!q) return showToast('Informe a quantidade comprada.');
+      const antes = it.qtd; it.qtd += q; it.preco = p;
+      if (v && !(antes > 0 && it.val && it.val < v)) it.val = v;
+      E.compras.push({ id: uid(), d: hoje(), v: q * p, n: it.nome, q, u: it.unid });
+      showToast('Estoque atualizado: ' + fq(it.qtd, it.unid));
+      saveEstoque();
+    }
+
+    function baixarEst(id) {
+      const it = E.items.find(i => i.id === id);
+      const q = N('bq' + id);
+      if (!q) return showToast('Informe a quantidade usada.');
+      it.qtd = Math.max(0, +(it.qtd - q).toFixed(3));
+      showToast('Baixa registrada: ' + fq(it.qtd, it.unid) + ' restantes.');
+      saveEstoque();
+    }
+
+    function delEst(id) {
+      if (!confirm('Remover este item do estoque?')) return;
+      E.items = E.items.filter(i => i.id !== id);
+      saveEstoque();
+    }
+
+    function numBR(s) {
+      s = String(s).trim();
+      if (s.includes(',')) return parseFloat(s.replace(/\./g, '').replace(',', '.')) || 0;
+      if (/^\d{1,3}(\.\d{3})+$/.test(s)) return parseFloat(s.replace(/\./g, ''));
+      return parseFloat(s) || 0;
+    }
+
+    function juntaItens(l) {
+      const e = {}, n = {}, o = [];
+      l.forEach(x => {
+        const nk = x.nome.toLowerCase().trim() + '|' + x.unid.toLowerCase();
+        let a = (x.ean && e[x.ean]) || n[nk];
+        if (a) { a.tt += x.qtd * x.preco; a.qtd += x.qtd; a.n++; if (!a.ean && x.ean) a.ean = x.ean; }
+        else { a = Object.assign({}, x, { tt: x.qtd * x.preco, n: 1 }); o.push(a); }
+        if (a.ean) e[a.ean] = a;
+        n[nk] = a;
+      });
+      return o.map(a => ({ ...a, preco: a.qtd > 0 ? Math.round(a.tt / a.qtd * 10000) / 10000 : a.preco, total: Math.round(a.tt * 100) / 100 }));
+    }
+
+    const SKIP = /(total|troco|dinheiro|cart[aã]o|cnpj|cpf|chave|protocolo|operador|valor pago|desconto|tribut|icms|pix|nfc|danfe|cupom|consumidor|s[eé]rie|autoriza|obrigad|qtd|c[oó]digo|descri[cç][aã]o|www|http|fone|endere[cç]o|recibo|forma de pag|d[eé]bito|cr[eé]dito|rua |avenida|bairro|cep\b|pagar|itens)/i;
+
+    function parseNota(t) {
+      const L = String(t).split(/\r?\n/).map(x => x.trim()).filter(Boolean), itens = [];
+      const mon = /\d{1,3}(?:\.\d{3})*,\d{2}|\d+,\d{2}/g;
+      const qx = /(\d+(?:[.,]\d+)?)\s*(un|und|unid|kg|g|lt|l|ml|pc|pct|pt|bd|cx|fr)?\s*[xX*]\s*(?:R\$\s*)?(\d+(?:[.,]\d+)?)/i;
+      let pend = '', pendCod = '', data = '';
+      const d0 = String(t).match(/(\d{2})\/(\d{2})\/(\d{4})/); if (d0) data = `${d0[3]}-${d0[2]}-${d0[1]}`;
+      const un = u => { u = (u || 'un').toLowerCase(); return u === 'lt' ? 'l' : /^(und|unid|pt|pct|pc|bd)$/.test(u) ? 'un' : u; };
+      const nm = s => s.replace(/^\s*\d{1,14}\s+/, '').replace(/\b\d{7,14}\b/g, '').replace(/[^\p{L}\p{N}\s%.,\/-]/gu, ' ').replace(/\s+/g, ' ').trim();
+      const tc = s => s.charAt(0).toUpperCase() + s.slice(1).toLowerCase();
+      L.forEach(ln => {
+        if (SKIP.test(ln)) { pend = ''; return; }
+        const v = ln.match(mon) || [], q = ln.match(qx), cd = ((ln.match(/\b\d{8,14}\b/g) || []).find(eanOk)) || '';
+        let d = ln; const cut = q ? ln.search(qx) : (v.length ? ln.search(mon) : -1); if (cut >= 0) d = ln.slice(0, cut);
+        d = nm(d).replace(/\b(un|und|unid|kg|pc|cx|pct)$/i, '').trim();
+        const nome = /[A-Za-zÀ-ú]{3}/.test(d) ? d : '';
+        if (nome && q) { itens.push({ nome: tc(nome), qtd: numBR(q[1]), unid: un(q[2]), preco: numBR(q[3]), ean: cd }); pend = ''; return; }
+        if (nome && v.length) {
+          const pu = numBR(v.length > 1 ? v[v.length - 2] : v[0]), tt = numBR(v[v.length - 1]);
+          const qt = v.length > 1 && pu > 0 ? Math.round(tt / pu * 1000) / 1000 : 1;
+          itens.push({ nome: tc(nome), qtd: qt > 0 ? qt : 1, unid: 'un', preco: pu, ean: cd }); pend = ''; return;
+        }
+        if (!nome && q && pend) { itens.push({ nome: tc(pend), qtd: numBR(q[1]), unid: un(q[2]), preco: numBR(q[3]), ean: pendCod || cd }); pend = ''; return; }
+        if (nome && !v.length) { pend = nome; pendCod = cd; }
+      });
+      return { itens: juntaItens(itens.filter(x => x.nome.length > 2 && x.qtd > 0 && x.preco > 0)), data };
+    }
+
+    function lerTextoNota() {
+      const txt = $('lt').value.trim();
+      if (txt.length < 10) return showToast('Cole o texto copiado do Google Lens.');
+      const r = parseNota(txt);
+      if (!r.itens.length) {
+        $('scanArea').innerHTML = '<div class="p-3 rounded-xl bg-amber-50 text-xs text-amber-800">Não encontrei itens no texto. Confira se copiou a nota inteira.</div>';
+        return;
+      }
+      scan = { lista: r.itens, data: r.data };
+      $('scanArea').innerHTML = `
+        <div class="space-y-2 mt-2">
+          ${r.itens.map((l, i) => `
+            <div class="p-2.5 rounded-xl border border-rosa/40 bg-creme/50 text-xs space-y-1.5">
+              <label class="flex items-center gap-1.5 font-semibold"><input type="checkbox" id="sk${i}" checked> Incluir</label>
+              <input id="sn${i}" value="${esc(l.nome)}" class="w-full px-2 py-1 rounded border border-rosa/40 bg-white" />
+              <div class="grid grid-cols-3 gap-1.5">
+                <input id="sq${i}" type="number" step="any" value="${l.qtd}" placeholder="Qtd" class="px-2 py-1 rounded border border-rosa/40 bg-white" />
+                <input id="su${i}" value="${esc(l.unid)}" placeholder="Unid" class="px-2 py-1 rounded border border-rosa/40 bg-white" />
+                <input id="sp${i}" type="number" step="any" value="${l.preco}" placeholder="R$ unit" class="px-2 py-1 rounded border border-rosa/40 bg-white" />
+              </div>
+              <input id="sv${i}" type="date" class="w-full px-2 py-1 rounded border border-rosa/40 bg-white" />
+            </div>
+          `).join('')}
+          <div class="flex gap-2">
+            <button onclick="salvarNota()" class="flex-1 py-2 rounded-xl bg-emerald-700 text-white text-xs font-semibold">Salvar itens no estoque</button>
+            <button onclick="$('scanArea').innerHTML='';scan={lista:null}" class="px-3 py-2 rounded-xl border border-rosa/40 text-xs">Cancelar</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function salvarNota() {
+      (scan.lista || []).forEach((l, i) => {
+        if (!$('sk' + i).checked) return;
+        const nome = T('sn' + i), q = N('sq' + i), p = N('sp' + i), un = T('su' + i) || l.unid, v = T('sv' + i);
+        if (!nome || !q) return;
+        let it = porEan(l.ean) || E.items.find(x => x.nome.toLowerCase() === nome.toLowerCase());
+        if (it) {
+          const antes = it.qtd; it.qtd += q; if (p) it.preco = p;
+          if (v && !(antes > 0 && it.val && it.val < v)) it.val = v;
+        } else {
+          it = { id: uid(), nome, unid: un, qtd: q, preco: p, val: v, min: 0, cod: l.ean || '', cods: [] };
+          E.items.push(it);
+        }
+        E.compras.push({ id: uid(), d: scan.data || hoje(), v: Math.round(q * p * 100) / 100, n: it.nome, q, u: it.unid });
+      });
+      $('lt').value = '';
+      $('scanArea').innerHTML = '';
+      scan = { lista: null };
+      showToast('Itens da nota adicionados ao estoque!');
+      saveEstoque();
+    }
+
+    function renderEstoque() {
+      const q = ($('estSearch')?.value || '').trim().toLowerCase();
+      const baixo = E.items.filter(i => i.qtd <= i.min);
+      const valAlert = E.items.filter(i => { const d = dias(i.val); return d !== null && d <= 7; });
+      const compMes = E.compras.filter(c => String(c.d).startsWith(mes())).reduce((a, c) => a + c.v, 0);
+
+      $('estKpiTotal').textContent = E.items.length;
+      $('estKpiBaixo').textContent = baixo.length;
+      $('estKpiVal').textContent = valAlert.length;
+      $('estKpiMes').textContent = R(compMes);
+
+      const list = E.items.filter(i => !q || `${i.nome} ${i.cod || ''}`.toLowerCase().includes(q));
+      $('estoqueList').innerHTML = list.length ? list.map(i => {
+        const d = dias(i.val);
+        return `
+          <div class="bg-white rounded-2xl p-4 border border-rosa/30">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <h3 class="font-semibold text-cafe text-sm">${esc(i.nome)}</h3>
+                <p class="text-xs text-cafe/60">${R(i.preco)} por ${esc(i.unid)} · mín. ${i.min}${i.cod ? ' · EAN ' + esc(i.cod) : ''}${i.val ? ' · val. ' + i.val.split('-').reverse().join('/') : ''}</p>
+              </div>
+              <span class="font-bold text-cafe text-sm whitespace-nowrap">${fq(i.qtd, i.unid)}</span>
+            </div>
+            <div class="flex flex-wrap gap-1.5 mt-2">
+              ${i.qtd <= 0 ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-red-100 text-red-700">Esgotado</span>' : i.qtd <= i.min ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-100 text-amber-800">Estoque baixo</span>' : '<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-700">OK</span>'}
+              ${d !== null && d < 0 ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-red-100 text-red-700">Vencido</span>' : d !== null && d <= 7 ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-100 text-amber-800">Vence em ${d}d</span>` : ''}
+            </div>
+            <details class="mt-2.5 text-xs">
+              <summary class="cursor-pointer text-dourado font-semibold">Repor / Dar baixa / Remover</summary>
+              <div class="grid grid-cols-2 gap-2 mt-2">
+                <input id="rq${i.id}" type="number" step="any" placeholder="Qtd comprada" class="px-2.5 py-1.5 rounded-lg border border-rosa/40" />
+                <input id="rp${i.id}" type="number" step="any" placeholder="R$ unit (${i.preco})" class="px-2.5 py-1.5 rounded-lg border border-rosa/40" />
+                <input id="rv${i.id}" type="date" class="col-span-2 px-2.5 py-1.5 rounded-lg border border-rosa/40" />
+              </div>
+              <div class="flex flex-wrap gap-1.5 mt-2">
+                <button onclick="reporEst('${i.id}')" class="px-3 py-1.5 rounded-lg bg-cafe text-white font-medium">+ Repor</button>
+                <input id="bq${i.id}" type="number" step="any" placeholder="Usar qtd" class="w-24 px-2 py-1 rounded-lg border border-rosa/40" />
+                <button onclick="baixarEst('${i.id}')" class="px-3 py-1.5 rounded-lg border border-dourado text-cafe font-medium">- Baixa</button>
+                <button onclick="delEst('${i.id}')" class="ml-auto px-3 py-1.5 rounded-lg text-red-600 border border-red-300 hover:bg-red-50">Remover</button>
+              </div>
+            </details>
+          </div>
+        `;
+      }).join('') : '<div class="bg-white rounded-2xl p-6 text-center text-xs text-cafe/60 border border-dashed border-rosa/40">Nenhum item cadastrado no estoque ainda.</div>';
+
+      if (baixo.length) {
+        const txt = 'Lista de compras RM Sabores & Festa:\n\n' + baixo.map(i => `- ${i.nome}: ${fq(Math.max(i.min * 2 - i.qtd, i.min || 1), i.unid)}`).join('\n');
+        $('listaComprasBox').innerHTML = baixo.map(i => `
+          <div class="flex justify-between text-sm py-1 border-b border-rosa/15 last:border-0">
+            <span>${esc(i.nome)}</span>
+            <b class="text-cafe">${fq(Math.max(i.min * 2 - i.qtd, i.min || 1), i.unid)}</b>
+          </div>
+        `).join('') + `<button onclick="navigator.clipboard.writeText(${JSON.stringify(txt)}).then(()=>showToast('Lista copiada!'))" class="mt-3 px-4 py-2 rounded-xl bg-dourado text-white text-xs font-semibold">Copiar lista de compras</button>`;
+      } else {
+        $('listaComprasBox').innerHTML = '<p class="text-xs text-cafe/60">Nada faltando no estoque por enquanto.</p>';
+      }
+
+      const h = E.compras.slice(-8).reverse();
+      $('comprasHistBox').innerHTML = h.length ? h.map(c => `
+        <div class="flex justify-between py-1 border-b border-rosa/15 last:border-0">
+          <span>${esc(c.n)} <small class="text-cafe/50">(${String(c.d).split('-').reverse().join('/')})</small></span>
+          <b>${R(c.v)}</b>
+        </div>
+      `).join('') : '<p class="text-xs text-cafe/60">Sem compras registradas.</p>';
+    }
+
+    // ================= BANNERS (5 SLOTS) =================
+    function defaultBanners() {
+      return Array.from({ length: 5 }, (_, i) => ({
+        slot: i + 1,
+        ativo: i === 0,
+        tag: i === 0 ? 'Data Comemorativa' : `Destaque ${i + 1}`,
+        titulo: '',
+        subtitulo: '',
+        imagem_url: '',
+        cta_texto: 'Ver catálogo',
+        divisao: i % 2 === 0 ? 'sabores' : 'festa',
+        data_inicio: '',
+        data_fim: ''
+      }));
+    }
+
+    async function loadBanners() {
+      let base = defaultBanners();
+      try {
+        const local = JSON.parse(localStorage.getItem(BAN_KEY) || '[]');
+        if (Array.isArray(local) && local.length) {
+          base = base.map(d => ({ ...d, ...(local.find(x => x.slot === d.slot) || {}) }));
+        }
+      } catch {}
+
+      if (hasSupabase) {
+        try {
+          const { data, error } = await sb.from(BAN_TABLE).select('*').order('slot', { ascending: true });
+          if (!error && Array.isArray(data) && data.length) {
+            base = base.map(d => ({ ...d, ...(data.find(x => x.slot === d.slot) || {}) }));
+          }
+        } catch {}
+      }
+      banners = base;
+      renderBannersAdmin();
+    }
+
+    function renderBannersAdmin() {
+      if (!$('bannersGrid')) return;
+      $('bannersGrid').innerHTML = banners.map(b => `
+        <div class="bg-white rounded-2xl p-4 border border-rosa/30 space-y-2.5 text-xs">
+          <div class="flex items-center justify-between">
+            <b class="text-cafe text-sm">Slot ${b.slot}</b>
+            <label class="inline-flex items-center gap-1.5 font-semibold">
+              <input type="checkbox" id="bAtivo${b.slot}" ${b.ativo ? 'checked' : ''} onchange="banners[${b.slot - 1}].ativo=this.checked" /> Ativo
+            </label>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <input id="bTag${b.slot}" value="${esc(b.tag)}" placeholder="Tag (ex: Ano Novo)" class="px-2.5 py-1.5 rounded-lg border border-rosa/40" />
+            <select id="bDiv${b.slot}" class="px-2.5 py-1.5 rounded-lg border border-rosa/40 bg-creme/40">
+              <option value="sabores" ${b.divisao === 'sabores' ? 'selected' : ''}>RM Sabores</option>
+              <option value="festa" ${b.divisao === 'festa' ? 'selected' : ''}>RM Festa</option>
+              <option value="pedido" ${b.divisao === 'pedido' ? 'selected' : ''}>Abrir Pedido</option>
+            </select>
+          </div>
+          <input id="bTit${b.slot}" value="${esc(b.titulo)}" placeholder="Título do banner" class="w-full px-2.5 py-1.5 rounded-lg border border-rosa/40" />
+          <input id="bSub${b.slot}" value="${esc(b.subtitulo)}" placeholder="Subtítulo curto" class="w-full px-2.5 py-1.5 rounded-lg border border-rosa/40" />
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="text-[10px] text-cafe/60">Data início</label>
+              <input id="bIni${b.slot}" type="date" value="${esc(b.data_inicio || '')}" class="w-full px-2 py-1 rounded-lg border border-rosa/40" />
+            </div>
+            <div>
+              <label class="text-[10px] text-cafe/60">Data fim</label>
+              <input id="bFim${b.slot}" type="date" value="${esc(b.data_fim || '')}" class="w-full px-2 py-1 rounded-lg border border-rosa/40" />
+            </div>
+          </div>
+          <input id="bImg${b.slot}" type="url" value="${esc(b.imagem_url || '')}" placeholder="URL da imagem (Supabase Storage)" class="w-full px-2.5 py-1.5 rounded-lg border border-rosa/40" />
+          <input type="file" accept="image/*" onchange="uploadBannerFile(${b.slot}, this)" class="w-full text-[11px] file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:bg-rosa/30 file:text-cafe" />
+          <input id="bCta${b.slot}" value="${esc(b.cta_texto || 'Ver catálogo')}" placeholder="Texto do botão" class="w-full px-2.5 py-1.5 rounded-lg border border-rosa/40" />
+        </div>
+      `).join('');
+    }
+
+    async function uploadBannerFile(slot, input) {
+      const f = input.files && input.files[0];
+      if (!f) return;
+      try {
+        const url = await uploadImage(f);
+        $('bImg' + slot).value = url;
+        banners[slot - 1].imagem_url = url;
+        showToast(`Imagem do Slot ${slot} otimizada e enviada!`);
+      } catch (e) {
+        showToast(e.message || 'Erro no upload do banner.');
+      }
+    }
+
+    async function salvarTodosBanners() {
+      banners = banners.map(b => ({
+        slot: b.slot,
+        ativo: $('bAtivo' + b.slot).checked,
+        tag: ($('bTag' + b.slot).value || 'Destaque').trim(),
+        titulo: ($('bTit' + b.slot).value || '').trim(),
+        subtitulo: ($('bSub' + b.slot).value || '').trim(),
+        imagem_url: ($('bImg' + b.slot).value || '').trim(),
+        cta_texto: ($('bCta' + b.slot).value || 'Ver catálogo').trim(),
+        divisao: $('bDiv' + b.slot).value,
+        data_inicio: $('bIni' + b.slot).value || null,
+        data_fim: $('bFim' + b.slot).value || null
+      }));
+
+      localStorage.setItem(BAN_KEY, JSON.stringify(banners));
+      if (hasSupabase) {
+        const { error } = await sb.from(BAN_TABLE).upsert(banners, { onConflict: 'slot' });
+        if (error) return showToast('Salvo local, erro no Supabase: ' + error.message);
+      }
+      showToast('5 banners salvos!');
+    }
+
+    // ================= BACKUP =================
+    function copiarBackup() {
+      navigator.clipboard.writeText(JSON.stringify({ produtos, pedidos, banners, estoque: E }))
+        .then(() => showToast('Backup copiado!'), () => showToast('Erro ao copiar.'));
+    }
+
+    function restaurarBackup() {
+      try {
+        const d = JSON.parse($('bkInput').value.trim());
+        if (Array.isArray(d.produtos)) { produtos = d.produtos; localStorage.setItem(LOCAL_KEY, JSON.stringify(produtos)); }
+        if (Array.isArray(d.pedidos)) { pedidos = d.pedidos; localStorage.setItem(PED_KEY, JSON.stringify(pedidos)); }
+        if (Array.isArray(d.banners)) { banners = d.banners; localStorage.setItem(BAN_KEY, JSON.stringify(banners)); }
+        if (d.estoque && Array.isArray(d.estoque.items)) { E = d.estoque; localStorage.setItem(EST_KEY, JSON.stringify(E)); }
+        renderVitrine(); renderPedidos(); renderEstoque(); renderBannersAdmin();
+        showToast('Backup restaurado com sucesso!');
+      } catch {
+        showToast('JSON inválido. Cole o backup completo.');
+      }
+    }
+
     lucide.createIcons();
+    checkAuth();
   </script>
 </body>
 </html>
