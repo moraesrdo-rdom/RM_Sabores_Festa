@@ -227,7 +227,7 @@
         </aside>
 
         <main class="lg:col-span-8">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
             <div class="inline-flex bg-white p-1 rounded-xl border border-rosa/30">
               <button data-filter="todos" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-cafe text-white">Todos</button>
               <button data-filter="sabores" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium text-cafe hover:bg-rosa/10">RM Sabores</button>
@@ -235,7 +235,21 @@
             </div>
             <input id="searchInput" type="search" placeholder="Buscar produto..." class="px-3 py-1.5 rounded-xl border border-rosa/40 bg-white text-sm" />
           </div>
-          <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+
+          <div class="flex flex-wrap items-center gap-2 mb-4">
+            <select id="catFilterSelect" onchange="onCatFilterChange()" class="px-3 py-1.5 rounded-xl border border-rosa/40 bg-white text-xs text-cafe">
+              <option value="">Todas as categorias</option>
+            </select>
+            <select id="subFilterSelect" onchange="renderVitrine()" class="px-3 py-1.5 rounded-xl border border-rosa/40 bg-white text-xs text-cafe">
+              <option value="">Todas as subcategorias</option>
+            </select>
+            <div class="ml-auto flex gap-1.5">
+              <button type="button" onclick="toggleAllCatGroups(true)" class="px-2.5 py-1.5 rounded-lg border border-rosa/40 bg-white text-[11px] font-medium text-cafe hover:bg-rosa/10">Expandir tudo</button>
+              <button type="button" onclick="toggleAllCatGroups(false)" class="px-2.5 py-1.5 rounded-lg border border-rosa/40 bg-white text-[11px] font-medium text-cafe hover:bg-rosa/10">Recolher tudo</button>
+            </div>
+          </div>
+
+          <div id="productsGrid" class="space-y-4"></div>
           <div id="emptyState" class="hidden text-center py-12 bg-white rounded-2xl border border-dashed border-rosa/50">
             <p class="text-sm text-cafe/70">Nenhum item encontrado. Cadastre o primeiro produto ao lado!</p>
           </div>
@@ -1021,7 +1035,7 @@
       lucide.createIcons();
     }
 
-    // ================= VITRINE CRUD =================
+    // ================= VITRINE CRUD + AGRUPAMENTO POR CATEGORIA / SUBCATEGORIA =================
     async function loadProdutos() {
       if (hasSupabase) {
         const { data, error } = await sb.from(PROD_TABLE).select('*').order('created_at', { ascending: false });
@@ -1159,37 +1173,59 @@
         currentFilter = btn.dataset.filter;
         document.querySelectorAll('.filter-btn').forEach(b => b.className = 'filter-btn px-3 py-1.5 rounded-lg text-xs font-medium text-cafe hover:bg-rosa/10');
         btn.className = 'filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-cafe text-white';
+        if ($('catFilterSelect')) $('catFilterSelect').value = '';
+        if ($('subFilterSelect')) $('subFilterSelect').value = '';
         renderVitrine();
       });
     });
     $('searchInput').addEventListener('input', renderVitrine);
 
-    function renderVitrine() {
-      const q = $('searchInput').value.trim().toLowerCase();
-      $('kpiTotal').textContent = produtos.length;
-      $('kpiSabores').textContent = produtos.filter(p => p.divisao === 'sabores').length;
-      $('kpiFesta').textContent = produtos.filter(p => p.divisao === 'festa').length;
-      $('kpiDestaque').textContent = produtos.filter(p => p.status === 'destaque').length;
+    function updateVitrineFilterOptions(baseList) {
+      const catSel = $('catFilterSelect');
+      const subSel = $('subFilterSelect');
+      if (!catSel || !subSel) return;
 
-      const list = produtos.filter(p => (currentFilter === 'todos' || p.divisao === currentFilter) && (!q || `${p.nome} ${p.categoria} ${p.descricao}`.toLowerCase().includes(q)));
-      $('emptyState').classList.toggle('hidden', list.length > 0);
-      $('productsGrid').innerHTML = list.map(p => {
-        const { cat, sub } = splitCat(p.categoria);
-        const catLabel = sub ? `${cat} · ${sub}` : cat;
-        return `
+      const selectedCat = catSel.value;
+      const selectedSub = subSel.value;
+
+      const cats = [...new Set(baseList.map(p => splitCat(p.categoria).cat || 'Sem categoria'))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
+      catSel.innerHTML = `<option value="">Todas as categorias (${cats.length})</option>` +
+        cats.map(c => `<option value="${esc(c)}" ${c === selectedCat ? 'selected' : ''}>${esc(c)}</option>`).join('');
+
+      const activeCat = catSel.value;
+      const subSource = activeCat
+        ? baseList.filter(p => (splitCat(p.categoria).cat || 'Sem categoria') === activeCat)
+        : baseList;
+      const subs = [...new Set(subSource.map(p => splitCat(p.categoria).sub || 'Geral'))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
+      subSel.innerHTML = `<option value="">Todas as subcategorias (${subs.length})</option>` +
+        subs.map(s => `<option value="${esc(s)}" ${s === selectedSub ? 'selected' : ''}>${esc(s)}</option>`).join('');
+    }
+
+    function onCatFilterChange() {
+      if ($('subFilterSelect')) $('subFilterSelect').value = '';
+      renderVitrine();
+    }
+
+    function toggleAllCatGroups(open) {
+      document.querySelectorAll('#productsGrid details[data-cat-group]').forEach(el => {
+        el.open = open;
+      });
+    }
+
+    function renderProdutoCard(p) {
+      return `
         <article class="bg-white rounded-2xl border border-rosa/30 overflow-hidden flex flex-col">
           ${p.imagem_url
-            ? `<div class="w-full aspect-[4/3] bg-creme overflow-hidden"><img src="${esc(p.imagem_url)}" class="w-full h-full object-cover object-center" /></div>`
+            ? `<div class="w-full aspect-[4/3] bg-creme overflow-hidden"><img src="${esc(p.imagem_url)}" loading="lazy" class="w-full h-full object-cover object-center" /></div>`
             : `<div class="w-full aspect-[4/3] bg-creme flex items-center justify-center text-cafe/40 text-xs">Sem imagem</div>`}
-          <div class="p-4 flex-1 flex flex-col">
+          <div class="p-3.5 flex-1 flex flex-col">
             <div class="flex items-center gap-1.5 mb-2 flex-wrap">
               <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${p.divisao === 'sabores' ? 'bg-dourado/20' : 'bg-rosa/30'} text-cafeDark">${p.divisao === 'sabores' ? 'RM Sabores' : 'RM Festa'}</span>
-              <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${p.status === 'destaque' ? 'bg-emerald-100 text-emerald-800' : p.status === 'pausado' ? 'bg-gray-200 text-gray-700' : 'bg-blue-50 text-blue-700'}">${p.status}</span>
-              <span class="text-[11px] text-cafe/60 ml-auto">${esc(catLabel)}</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${p.status === 'destaque' ? 'bg-emerald-100 text-emerald-800' : p.status === 'pausado' ? 'bg-gray-200 text-gray-700' : 'bg-blue-50 text-blue-700'}">${esc(p.status)}</span>
             </div>
-            <h3 class="font-semibold text-cafe text-sm">${esc(p.nome)}</h3>
+            <h4 class="font-semibold text-cafe text-sm">${esc(p.nome)}</h4>
             <p class="text-xs text-cafe/70 mt-1 line-clamp-2 flex-1">${esc(p.descricao || '')}</p>
-            <div class="flex items-center justify-between mt-3 pt-3 border-t border-rosa/20">
+            <div class="flex items-center justify-between mt-3 pt-2.5 border-t border-rosa/20">
               <span class="text-sm font-bold text-dourado">${esc(p.preco)}</span>
               <div class="flex items-center gap-1.5">
                 <button onclick="editProduto('${p.id}')" class="p-1.5 rounded-lg bg-creme hover:bg-rosa/20 text-cafe"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
@@ -1198,7 +1234,79 @@
             </div>
           </div>
         </article>`;
+    }
+
+    function renderVitrine() {
+      const q = $('searchInput').value.trim().toLowerCase();
+      $('kpiTotal').textContent = produtos.length;
+      $('kpiSabores').textContent = produtos.filter(p => p.divisao === 'sabores').length;
+      $('kpiFesta').textContent = produtos.filter(p => p.divisao === 'festa').length;
+      $('kpiDestaque').textContent = produtos.filter(p => p.status === 'destaque').length;
+
+      const byDiv = produtos.filter(p => currentFilter === 'todos' || p.divisao === currentFilter);
+      updateVitrineFilterOptions(byDiv);
+
+      const catFilter = $('catFilterSelect')?.value || '';
+      const subFilter = $('subFilterSelect')?.value || '';
+
+      const list = byDiv.filter(p => {
+        const { cat, sub } = splitCat(p.categoria);
+        const cName = cat || 'Sem categoria';
+        const sName = sub || 'Geral';
+        const matchText = !q || `${p.nome} ${p.categoria} ${p.descricao}`.toLowerCase().includes(q);
+        const matchCat = !catFilter || cName === catFilter;
+        const matchSub = !subFilter || sName === subFilter;
+        return matchText && matchCat && matchSub;
+      });
+
+      $('emptyState').classList.toggle('hidden', list.length > 0);
+      if (!list.length) {
+        $('productsGrid').innerHTML = '';
+        return;
+      }
+
+      const tree = {};
+      list.forEach(p => {
+        const { cat, sub } = splitCat(p.categoria);
+        const cName = cat || 'Sem categoria';
+        const sName = sub || 'Geral';
+        if (!tree[cName]) tree[cName] = {};
+        if (!tree[cName][sName]) tree[cName][sName] = [];
+        tree[cName][sName].push(p);
+      });
+
+      const catNames = Object.keys(tree).sort((a, b) => a.localeCompare(b, 'pt-BR'));
+      $('productsGrid').innerHTML = catNames.map(catName => {
+        const subsMap = tree[catName];
+        const subNames = Object.keys(subsMap).sort((a, b) => a.localeCompare(b, 'pt-BR'));
+        const totalCat = subNames.reduce((acc, s) => acc + subsMap[s].length, 0);
+
+        return `
+          <details data-cat-group open class="bg-white/70 rounded-2xl border border-rosa/40 overflow-hidden">
+            <summary class="cursor-pointer list-none px-4 py-3 bg-white flex items-center justify-between gap-2 border-b border-rosa/20 hover:bg-creme/60">
+              <div class="flex items-center gap-2">
+                <i data-lucide="folder" class="w-4 h-4 text-dourado"></i>
+                <h3 class="font-serif text-lg font-bold text-cafe">${esc(catName)}</h3>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-rosa/25 text-cafeDark">${totalCat} ${totalCat === 1 ? 'item' : 'itens'}</span>
+            </summary>
+            <div class="p-4 space-y-4">
+              ${subNames.map(subName => `
+                <div>
+                  <div class="flex items-center justify-between mb-2 pb-1 border-b border-rosa/20">
+                    <span class="text-xs font-semibold uppercase tracking-wide text-cafe/80">${esc(subName)}</span>
+                    <span class="text-[11px] text-cafe/60">${subsMap[subName].length}</span>
+                  </div>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    ${subsMap[subName].map(renderProdutoCard).join('')}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </details>
+        `;
       }).join('');
+
       lucide.createIcons();
     }
 
