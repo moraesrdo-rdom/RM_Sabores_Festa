@@ -155,11 +155,11 @@
                 </select>
               </div>
               <div>
-                <label class="block text-xs font-medium text-cafe/80 mb-1">Foto do produto</label>
+                <label class="block text-xs font-medium text-cafe/80 mb-1">Foto do produto (qualquer formato; otimizada no envio)</label>
                 <input id="prodFile" type="file" accept="image/*" class="w-full text-xs text-cafe file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-rosa/30 file:text-cafe file:font-medium cursor-pointer" />
                 <input id="prodImageUrl" type="url" placeholder="Ou cole a URL da imagem (opcional)" class="w-full mt-2 px-3 py-2 rounded-xl border border-rosa/50 text-xs" />
-                <div id="imagePreviewBox" class="mt-2 hidden">
-                  <img id="imagePreview" src="" alt="Pré-visualização" class="w-full h-36 object-cover rounded-xl border border-rosa/40" />
+                <div id="imagePreviewBox" class="mt-2 hidden aspect-[4/3] bg-creme rounded-xl border border-rosa/40 overflow-hidden">
+                  <img id="imagePreview" src="" alt="Pré-visualização" class="w-full h-full object-cover object-center" />
                 </div>
               </div>
               <button id="saveBtn" type="submit" class="w-full py-2.5 rounded-xl bg-cafe text-white font-medium hover:bg-cafeDark transition inline-flex items-center justify-center gap-2">
@@ -393,6 +393,30 @@
       });
     }
 
+    // Redimensiona e comprime no navegador para aceitar qualquer formato sem estourar o Storage
+    async function prepareUploadImage(file, maxSide = 1280) {
+      if (!file || !file.type.startsWith('image/')) return file;
+      const dataUrl = await fileToBase64(file);
+      const img = new Image();
+      await new Promise((res, rej) => {
+        img.onload = res;
+        img.onerror = rej;
+        img.src = dataUrl;
+      });
+      const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+      const w = Math.max(1, Math.round(img.width * scale));
+      const h = Math.max(1, Math.round(img.height * scale));
+      const canvas = document.createElement('canvas');
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0, w, h);
+      const blob = await new Promise(res => canvas.toBlob(res, 'image/jpeg', 0.84));
+      if (!blob) return file;
+      const baseName = file.name.replace(/\.[^.]+$/, '');
+      return new File([blob], `${baseName}.jpg`, { type: 'image/jpeg' });
+    }
+
     function switchMainTab(tab) {
       ['vitrine', 'pedidos', 'estoque', 'banners', 'backup'].forEach(t => {
         $('tab-' + t).classList.toggle('hidden', t !== tab);
@@ -450,14 +474,15 @@
 
     async function uploadImage(file) {
       if (!file) return null;
+      const optimized = await prepareUploadImage(file, 1280);
       if (hasSupabase) {
-        const ext = (file.name.split('.').pop() || 'jpg').toLowerCase();
+        const ext = (optimized.name.split('.').pop() || 'jpg').toLowerCase();
         const fileName = `rm_${Date.now()}_${Math.random().toString(36).slice(2, 6)}.${ext}`;
-        const { error } = await sb.storage.from(cfg.supabase.bucket || 'rm-produtos').upload(fileName, file, { upsert: true });
+        const { error } = await sb.storage.from(cfg.supabase.bucket || 'rm-produtos').upload(fileName, optimized, { upsert: true });
         if (error) throw new Error('Falha no upload: ' + error.message);
         return sb.storage.from(cfg.supabase.bucket || 'rm-produtos').getPublicUrl(fileName).data.publicUrl;
       }
-      return await fileToBase64(file);
+      return await fileToBase64(optimized);
     }
 
     $('prodFile').addEventListener('change', async e => {
@@ -582,7 +607,9 @@
       $('emptyState').classList.toggle('hidden', list.length > 0);
       $('productsGrid').innerHTML = list.map(p => `
         <article class="bg-white rounded-2xl border border-rosa/30 overflow-hidden flex flex-col">
-          ${p.imagem_url ? `<img src="${esc(p.imagem_url)}" class="w-full h-36 object-cover" />` : `<div class="w-full h-36 bg-creme flex items-center justify-center text-cafe/40 text-xs">Sem imagem</div>`}
+          ${p.imagem_url
+            ? `<div class="w-full aspect-[4/3] bg-creme overflow-hidden"><img src="${esc(p.imagem_url)}" class="w-full h-full object-cover object-center" /></div>`
+            : `<div class="w-full aspect-[4/3] bg-creme flex items-center justify-center text-cafe/40 text-xs">Sem imagem</div>`}
           <div class="p-4 flex-1 flex flex-col">
             <div class="flex items-center gap-1.5 mb-2 flex-wrap">
               <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${p.divisao === 'sabores' ? 'bg-dourado/20' : 'bg-rosa/30'} text-cafeDark">${p.divisao === 'sabores' ? 'RM Sabores' : 'RM Festa'}</span>
@@ -1076,7 +1103,7 @@
         const url = await uploadImage(f);
         $('bImg' + slot).value = url;
         banners[slot - 1].imagem_url = url;
-        showToast(`Imagem do Slot ${slot} enviada!`);
+        showToast(`Imagem do Slot ${slot} otimizada e enviada!`);
       } catch (e) {
         showToast(e.message || 'Erro no upload do banner.');
       }
