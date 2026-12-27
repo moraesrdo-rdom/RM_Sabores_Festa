@@ -11,13 +11,14 @@
   <meta property="og:url" content="https://moraesrdo-rdom.github.io/RM_Sabores_Festa/" />
   <meta property="og:title" content="Bolos e Doces para Festas em Sorocaba | RM Sabores &amp; Festa" />
   <meta property="og:description" content="Bolos artesanais, doces, salgados e decoração para festas em Sorocaba - SP. Monte seu pedido e envie pelo WhatsApp." />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Bakery","name":"RM Sabores & Festa","url":"https://moraesrdo-rdom.github.io/RM_Sabores_Festa/","telephone":"+5511913536697","address":{"@type":"PostalAddress","addressLocality":"Sorocaba","addressRegion":"SP","addressCountry":"BR"},"sameAs":["https://www.instagram.com/rm.saboresefesta"]}</script>
+  <meta property="og:image" content="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='630' viewBox='0 0 1200 630'%3E%3Crect width='1200' height='630' fill='%23FDF8F5'/%3E%3Ccircle cx='600' cy='250' r='110' fill='%236B4F4B'/%3E%3Ctext x='600' y='282' text-anchor='middle' fill='%23FDF8F5' font-family='Georgia,serif' font-size='88' font-weight='bold'%3ERM%3C/text%3E%3Ctext x='600' y='430' text-anchor='middle' fill='%234E3835' font-family='Georgia,serif' font-size='54' font-weight='bold'%3ERM Sabores %26 Festa%3C/text%3E%3Ctext x='600' y='490' text-anchor='middle' fill='%238A6236' font-family='sans-serif' font-size='28'%3EBolos, Doces e Festas em Sorocaba - SP%3C/text%3E%3C/svg%3E" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Bakery","name":"RM Sabores & Festa","url":"https://moraesrdo-rdom.github.io/RM_Sabores_Festa/","telephone":"+5511913536697","priceRange":"$$","areaServed":"Sorocaba, SP","address":{"@type":"PostalAddress","addressLocality":"Sorocaba","addressRegion":"SP","addressCountry":"BR"},"sameAs":["https://www.instagram.com/rm.saboresefesta"]}</script>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%236B4F4B'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' fill='%23FDF8F5' font-family='Georgia,serif' font-size='28' font-weight='bold'%3ERM%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://unpkg.com/lucide@0.469.0"></script>
+  <script defer src="https://unpkg.com/lucide@0.469.0"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="./config.js"></script>
   <script>
@@ -42,6 +43,7 @@
     };
   </script>
   <style>section[id]{scroll-margin-top:110px}</style>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
 </head>
 <body class="bg-creme text-cafeDark font-sans min-h-screen flex flex-col">
 
@@ -58,7 +60,7 @@
         </div>
       </a>
 
-      <nav class="hidden md:flex items-center gap-5 text-sm text-cafe font-medium">
+      <nav aria-label="Navegação principal" class="hidden md:flex items-center gap-5 text-sm text-cafe font-medium">
         <a href="#catalogo" class="hover:text-douradoDark transition">Catálogo</a>
         <a href="#como-funciona" class="hover:text-douradoDark transition">Como funciona</a>
         <a href="#guia-bolos" class="hover:text-douradoDark transition">Guia de Bolos</a>
@@ -80,6 +82,12 @@
   </header>
 
   <main id="topo" class="flex-1">
+    <div id="configNotice" class="hidden max-w-6xl mx-auto px-4 pt-4">
+      <div class="rounded-2xl bg-amber-50 border border-amber-300 px-4 py-2.5 text-xs text-amber-950">
+        Configuração externa (<code>config.js</code>) não detectada — exibindo catálogo local.
+      </div>
+    </div>
+
     <!-- Banner Sazonal (até 5 slots configuráveis no Admin) -->
     <section id="bannerSection" class="max-w-6xl mx-auto px-4 pt-5">
       <div id="bannerCarousel" class="relative rounded-3xl overflow-hidden border border-rosa/40 bg-white shadow-sm min-h-[210px] md:min-h-[280px] flex items-center"></div>
@@ -108,6 +116,7 @@
           <div id="categoryPills" class="flex flex-wrap gap-2"></div>
           <div class="relative w-full sm:w-64">
             <i data-lucide="search" class="w-4 h-4 text-cafe/50 absolute left-3 top-1/2 -translate-y-1/2"></i>
+            <label for="searchInput" class="sr-only">Buscar no catálogo</label>
             <input id="searchInput" type="search" placeholder="Buscar no catálogo..." class="w-full pl-9 pr-3 py-2 rounded-xl border border-rosa/40 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-dourado" />
           </div>
         </div>
@@ -212,23 +221,25 @@
   </main>
 
   <!-- Rodapé -->
-  <footer class="border-t border-rosa/30 bg-white mt-auto">
+  <footer class="pb-24 border-t border-rosa/30 bg-white mt-auto">
     <div class="max-w-6xl mx-auto px-4 py-6 flex flex-wrap items-center justify-between gap-3 text-xs text-cafe/70">
       <p>© <span id="anoAtual"></span> <strong>RM Sabores &amp; Festa</strong> — Todos os direitos reservados.</p>
-      <p class="flex flex-wrap gap-4 text-sm font-semibold text-cafe">
-        <a href="https://wa.me/5511913536697" target="_blank" rel="noopener" class="underline">WhatsApp</a>
-        <a href="https://www.instagram.com/rm.saboresefesta" target="_blank" rel="noopener" class="underline">Instagram</a>
+      <p class="flex flex-wrap items-center gap-3 text-sm font-semibold text-cafe">
+        <a href="https://wa.me/5511913536697" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp" class="w-11 h-11 rounded-full border border-rosa/50 flex items-center justify-center text-xl hover:bg-rosa/20"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a>
+        <a href="https://www.instagram.com/rm.saboresefesta" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram" class="w-11 h-11 rounded-full border border-rosa/50 flex items-center justify-center text-xl hover:bg-rosa/20"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
         <span>Sorocaba - SP</span>
       </p>
     </div>
   </footer>
 
+  <a href="https://wa.me/5511913536697?text=Ol%C3%A1!%20Tenho%20uma%20d%C3%BAvida%20sobre%20uma%20encomenda." target="_blank" rel="noopener" aria-label="Tirar dúvida pelo WhatsApp" title="Tirar dúvida pelo WhatsApp" class="fixed right-4 bottom-4 z-20 w-14 h-14 rounded-full bg-emerald-700 text-white text-3xl shadow-lg flex items-center justify-center hover:bg-emerald-800"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a>
+
   <!-- Modal: Esquema de Corte Padrão Festa -->
-  <div id="guiaModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/55 p-4" onclick="if(event.target===this) closeGuiaModal()">
+  <div id="guiaModal" role="dialog" aria-modal="true" aria-labelledby="guiaModalTitle" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/55 p-4" onclick="if(event.target===this) closeGuiaModal()">
     <div class="bg-white rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-rosa/40 p-5 md:p-6">
       <div class="flex items-center justify-between gap-3 pb-3 border-b border-rosa/30">
         <div>
-          <h3 class="font-serif text-xl md:text-2xl font-bold text-cafe">Esquema de Corte Padrão Festa</h3>
+          <h3 id="guiaModalTitle" class="font-serif text-xl md:text-2xl font-bold text-cafe">Esquema de Corte Padrão Festa</h3>
           <p class="text-xs text-cafe/70">Porções médias de ~100 g por pessoa. O modo de cortar influencia diretamente o rendimento.</p>
         </div>
         <button type="button" onclick="closeGuiaModal()" class="p-2 rounded-xl hover:bg-rosa/20 text-cafe" aria-label="Fechar">
@@ -322,22 +333,22 @@
   </div>
 
   <!-- Drawer / Modal do Carrinho -->
-  <div id="cartDrawer" class="fixed inset-0 z-50 hidden justify-end bg-black/45" onclick="if(event.target===this) closeCart()">
+  <div id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartDrawerTitle" class="fixed inset-0 z-50 hidden justify-end bg-black/45" onclick="if(event.target===this) closeCart()">
     <aside class="bg-white w-full max-w-md h-full flex flex-col shadow-2xl">
       <div class="p-4 border-b border-rosa/30 flex items-center justify-between">
-        <h2 class="font-serif text-xl font-bold text-cafe">Seu Pedido</h2>
+        <h2 id="cartDrawerTitle" class="font-serif text-xl font-bold text-cafe">Seu Pedido</h2>
         <button type="button" aria-label="Fechar pedido" onclick="closeCart()" class="p-2 rounded-xl hover:bg-rosa/20 text-cafe"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
 
       <div id="cartItems" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
 
       <form id="checkoutForm" class="p-4 border-t border-rosa/30 bg-creme/50 space-y-2.5">
-        <label class="block text-xs font-semibold text-cafe">Seu nome *<input id="cliNome" type="text" placeholder="Seu nome *" required class="w-full px-3 py-2 rounded-xl border border-rosa/50 bg-white text-sm" /></label>
+        <label class="block text-xs font-semibold text-cafe">Seu nome *<input id="cliNome" type="text" placeholder="Seu nome *" required class="mt-1 w-full px-3 py-2 rounded-xl border border-rosa/50 bg-white text-sm" /></label>
         <div class="grid grid-cols-2 gap-2">
-          <label class="block text-xs font-semibold text-cafe">Data da festa *<input id="cliData" type="date" required class="w-full px-3 py-2 rounded-xl border border-rosa/50 bg-white text-sm" /></label>
-          <label class="block text-xs font-semibold text-cafe">WhatsApp (opcional)<input id="cliFone" type="tel" placeholder="WhatsApp (opcional)" class="w-full px-3 py-2 rounded-xl border border-rosa/50 bg-white text-sm" /></label>
+          <label class="block text-xs font-semibold text-cafe">Data da festa *<input id="cliData" type="date" required class="mt-1 w-full px-3 py-2 rounded-xl border border-rosa/50 bg-white text-sm" /></label>
+          <label class="block text-xs font-semibold text-cafe">WhatsApp (opcional)<input id="cliFone" type="tel" placeholder="(15) 99999-9999" class="mt-1 w-full px-3 py-2 rounded-xl border border-rosa/50 bg-white text-sm" /></label>
         </div>
-        <label class="block text-xs font-semibold text-cafe">Observações<textarea id="cliObs" rows="2" placeholder="Observações (sabor, tema, horário...)" class="w-full px-3 py-2 rounded-xl border border-rosa/50 bg-white text-sm"></textarea></label>
+        <label class="block text-xs font-semibold text-cafe">Observações<textarea id="cliObs" rows="2" placeholder="Observações (sabor, tema, horário...)" class="mt-1 w-full px-3 py-2 rounded-xl border border-rosa/50 bg-white text-sm"></textarea></label>
         <div class="flex items-center justify-between text-sm font-bold text-cafe pt-1">
           <span>Total estimado</span>
           <span id="cartTotal">R$ 0,00</span>
@@ -350,10 +361,11 @@
   </div>
 
   <!-- Toast -->
-  <div id="toast" class="fixed bottom-4 left-1/2 -translate-x-1/2 bg-cafeDark text-white text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-lg hidden z-50"></div>
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-4 left-1/2 -translate-x-1/2 bg-cafeDark text-white text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-lg hidden z-50"></div>
 
   <script>
     const cfg = window.RM_CONFIG || {};
+    if (!window.RM_CONFIG) document.getElementById('configNotice')?.classList.remove('hidden');
     const LOCAL_KEY = 'rm_sabores_festa_produtos_v1';
     const PED_KEY = 'rm_sabores_festa_pedidos_v1';
     const BAN_KEY = 'rm_sabores_festa_banners_v1';
@@ -399,7 +411,6 @@
       t._h = setTimeout(() => t.classList.add('hidden'), 2600);
     }
 
-    // ================= BANNERS (5 SLOTS) =================
     async function loadBanners() {
       let list = [];
       if (hasSupabase) {
@@ -431,13 +442,18 @@
               <span class="inline-block px-3 py-1 rounded-full text-[11px] font-semibold bg-white text-cafe border border-rosa/40 mb-2">Feito com carinho</span>
               <h2 class="font-serif text-2xl md:text-4xl font-bold text-cafe">RM Sabores &amp; Festa</h2>
               <p class="text-sm text-cafe/80 mt-2">Bolos artesanais, docinhos e decoração para deixar a sua comemoração inesquecível.</p>
-              <a href="#guia-bolos" class="inline-flex items-center gap-1.5 mt-4 px-4 py-2 rounded-xl bg-cafe text-white text-xs font-semibold hover:bg-cafeDark transition">
-                Ver guia de tamanhos <i data-lucide="arrow-down" class="w-3.5 h-3.5"></i>
-              </a>
+              <div class="flex flex-wrap items-center gap-2 mt-4">
+                <a href="#catalogo" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-cafe text-white text-xs font-semibold hover:bg-cafeDark transition">
+                  Explorar catálogo
+                </a>
+                <a href="#guia-bolos" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white text-cafe border border-rosa/50 text-xs font-semibold hover:bg-rosa/10 transition">
+                  Ver guia de tamanhos
+                </a>
+              </div>
             </div>
           </div>`;
         dots.classList.add('hidden');
-        lucide.createIcons();
+        if (window.lucide) lucide.createIcons();
         return;
       }
 
@@ -457,9 +473,7 @@
           </div>
         </div>`;
 
-      box.querySelector('.banner-cta')?.addEventListener('click', e => {
-        bannerAction(e.currentTarget.dataset.divAction);
-      });
+      box.querySelector('.banner-cta')?.addEventListener('click', e => bannerAction(e.currentTarget.dataset.divAction));
 
       if (banners.length > 1) {
         dots.classList.remove('hidden');
@@ -467,17 +481,14 @@
           <button type="button" data-bidx="${i}" class="bdot h-2 rounded-full transition-all ${i === bannerIdx ? 'w-6 bg-cafe' : 'w-2 bg-rosa/60'}" aria-label="Banner ${i + 1}"></button>
         `).join('');
         dots.querySelectorAll('.bdot').forEach(btn => {
-          btn.addEventListener('click', () => {
-            bannerIdx = Number(btn.dataset.bidx);
-            renderBanner();
-          });
+          btn.addEventListener('click', () => { bannerIdx = Number(btn.dataset.bidx); renderBanner(); });
         });
         clearInterval(bannerTimer);
         bannerTimer = setInterval(() => { bannerIdx = (bannerIdx + 1) % banners.length; renderBanner(); }, 6000);
       } else {
         dots.classList.add('hidden');
       }
-      lucide.createIcons();
+      if (window.lucide) lucide.createIcons();
     }
 
     function bannerAction(div) {
@@ -486,7 +497,6 @@
       document.getElementById('catalogo').scrollIntoView({ behavior: 'smooth' });
     }
 
-    // ================= PRODUTOS =================
     async function loadProdutos() {
       let list = [];
       if (hasSupabase) {
@@ -510,16 +520,13 @@
     }
 
     function setDiv(div) {
-      currentDiv = div;
-      currentCat = 'Todas';
-      currentSub = 'Todos';
+      currentDiv = div; currentCat = 'Todas'; currentSub = 'Todos';
       document.querySelectorAll('.div-btn').forEach(b => {
         b.className = b.dataset.div === div
           ? 'div-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-cafe text-white transition'
           : 'div-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-cafe hover:bg-rosa/10 transition';
       });
-      renderCategories();
-      renderProdutos();
+      renderCategories(); renderProdutos();
     }
 
     document.querySelectorAll('.div-btn').forEach(b => b.addEventListener('click', () => setDiv(b.dataset.div)));
@@ -528,46 +535,23 @@
     function renderCategories() {
       const base = produtos.filter(p => currentDiv === 'todos' || p.divisao === currentDiv);
       const cats = ['Todas', ...new Set(base.map(p => splitCat(p.categoria).cat).filter(Boolean))];
-      if (!cats.includes(currentCat)) {
-        currentCat = 'Todas';
-        currentSub = 'Todos';
-      }
+      if (!cats.includes(currentCat)) { currentCat = 'Todas'; currentSub = 'Todos'; }
 
       const pillBox = $('categoryPills');
       pillBox.innerHTML = cats.map(c => `
-        <button type="button" data-cat="${esc(c)}" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold border transition ${currentCat === c ? 'bg-douradoDark text-white border-dourado' : 'bg-white text-cafe border-rosa/40 hover:bg-rosa/10'}">
+        <button type="button" data-cat="${esc(c)}" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold border transition ${currentCat === c ? 'bg-douradoDark text-white border-douradoDark' : 'bg-white text-cafe border-rosa/40 hover:bg-rosa/10'}">
           ${esc(c)}
         </button>
       `).join('');
 
       pillBox.querySelectorAll('.cat-pill').forEach(btn => {
-        btn.addEventListener('click', () => {
-          currentCat = btn.dataset.cat;
-          currentSub = 'Todos';
-          renderCategories();
-          renderProdutos();
-        });
+        btn.addEventListener('click', () => { currentCat = btn.dataset.cat; currentSub = 'Todos'; renderCategories(); renderProdutos(); });
       });
 
       const subBox = $('subCategoryPills');
-      if (currentCat === 'Todas') {
-        subBox.classList.add('hidden');
-        subBox.innerHTML = '';
-        return;
-      }
-
-      const subs = [...new Set(
-        base
-          .map(p => splitCat(p.categoria))
-          .filter(x => x.cat === currentCat && x.sub)
-          .map(x => x.sub)
-      )];
-
-      if (!subs.length) {
-        subBox.classList.add('hidden');
-        subBox.innerHTML = '';
-        return;
-      }
+      if (currentCat === 'Todas') { subBox.classList.add('hidden'); subBox.innerHTML = ''; return; }
+      const subs = [...new Set(base.map(p => splitCat(p.categoria)).filter(x => x.cat === currentCat && x.sub).map(x => x.sub))];
+      if (!subs.length) { subBox.classList.add('hidden'); subBox.innerHTML = ''; return; }
 
       const allSubs = ['Todos', ...subs];
       if (!allSubs.includes(currentSub)) currentSub = 'Todos';
@@ -580,11 +564,7 @@
         `).join('');
 
       subBox.querySelectorAll('.sub-pill').forEach(btn => {
-        btn.addEventListener('click', () => {
-          currentSub = btn.dataset.sub;
-          renderCategories();
-          renderProdutos();
-        });
+        btn.addEventListener('click', () => { currentSub = btn.dataset.sub; renderCategories(); renderProdutos(); });
       });
     }
 
@@ -624,7 +604,7 @@
               ${p.descricao ? `<p class="text-xs text-cafe/75 mt-1.5 line-clamp-3 flex-1">${esc(p.descricao)}</p>` : '<div class="flex-1"></div>'}
               ${bolo ? `
                 <div class="mt-3">
-                  <select data-size-for="${esc(p.id)}" class="prod-size w-full px-2.5 py-1.5 rounded-xl border border-rosa/40 bg-creme/50 text-xs text-cafe font-medium">
+                  <select aria-label="Tamanho do bolo" data-size-for="${esc(p.id)}" class="prod-size w-full px-2.5 py-1.5 rounded-xl border border-rosa/40 bg-creme/50 text-xs text-cafe font-medium">
                     <option value="">Tamanho: Consultar</option>
                     <option value="PP (10 cm · até 6 fatias)">PP — 10 cm (até 6 fatias)</option>
                     <option value="P (15 cm · até 14 fatias)">P — 15 cm (até 14 fatias)</option>
@@ -647,52 +627,24 @@
       });
     }
 
-    // ================= CARRINHO & WHATSAPP =================
-    function loadCart() {
-      try { cart = JSON.parse(localStorage.getItem(CART_KEY) || '[]'); } catch { cart = []; }
-      updateCartBadge();
-    }
-    function saveCart() {
-      localStorage.setItem(CART_KEY, JSON.stringify(cart));
-      updateCartBadge();
-      renderCart();
-    }
-    function updateCartBadge() {
-      $('cartCount').textContent = cart.reduce((a, i) => a + (i.qtd || 1), 0);
-    }
+    function loadCart() { try { cart = JSON.parse(localStorage.getItem(CART_KEY) || '[]'); } catch { cart = []; } updateCartBadge(); }
+    function saveCart() { localStorage.setItem(CART_KEY, JSON.stringify(cart)); updateCartBadge(); renderCart(); }
+    function updateCartBadge() { $('cartCount').textContent = cart.reduce((a, i) => a + (i.qtd || 1), 0); }
     function addToCart(id, cardEl) {
-      const p = produtos.find(x => String(x.id) === String(id));
-      if (!p) return;
-      const sel = cardEl ? cardEl.querySelector('.prod-size') : null;
-      const tamanho = sel ? sel.value : '';
+      const p = produtos.find(x => String(x.id) === String(id)); if (!p) return;
+      const tamanho = cardEl ? (cardEl.querySelector('.prod-size')?.value || '') : '';
       const key = `${p.id}|${tamanho}`;
       const ex = cart.find(i => i.key === key);
       if (ex) ex.qtd += 1;
       else cart.push({ key, id: p.id, nome: p.nome, precoStr: p.preco || 'Sob consulta', preco: parsePrice(p.preco), tamanho, qtd: 1, bolo: isBolo(p) });
-      saveCart();
-      showToast(`"${p.nome}" adicionado ao pedido!`);
+      saveCart(); showToast(`"${p.nome}" adicionado ao pedido!`);
     }
-    function changeQty(key, delta) {
-      cart = cart.map(i => i.key === key ? { ...i, qtd: i.qtd + delta } : i).filter(i => i.qtd > 0);
-      saveCart();
-    }
-    function openCart() {
-      renderCart();
-      $('cartDrawer').classList.remove('hidden');
-      $('cartDrawer').classList.add('flex');
-      lucide.createIcons();
-    }
-    function closeCart() {
-      $('cartDrawer').classList.add('hidden');
-      $('cartDrawer').classList.remove('flex');
-    }
+    function changeQty(key, delta) { cart = cart.map(i => i.key === key ? { ...i, qtd: i.qtd + delta } : i).filter(i => i.qtd > 0); saveCart(); }
+    function openCart() { renderCart(); $('cartDrawer').classList.remove('hidden'); $('cartDrawer').classList.add('flex'); if (window.lucide) lucide.createIcons(); }
+    function closeCart() { $('cartDrawer').classList.add('hidden'); $('cartDrawer').classList.remove('flex'); }
     function renderCart() {
       const box = $('cartItems');
-      if (!cart.length) {
-        box.innerHTML = '<p class="text-sm text-cafe/60 text-center py-10">Seu pedido ainda está vazio.</p>';
-        $('cartTotal').textContent = 'R$ 0,00';
-        return;
-      }
+      if (!cart.length) { box.innerHTML = '<p class="text-sm text-cafe/60 text-center py-10">Seu pedido ainda está vazio.</p>'; $('cartTotal').textContent = 'R$ 0,00'; return; }
       const total = cart.reduce((a, i) => a + (i.preco * i.qtd), 0);
       $('cartTotal').textContent = total > 0 ? (cart.some(i => i.bolo) ? 'A partir de ' : '') + R(total) : 'Sob consulta';
       box.innerHTML = cart.map(i => `
@@ -709,84 +661,43 @@
           </div>
         </div>
       `).join('');
-
-      box.querySelectorAll('.q-btn').forEach(btn => {
-        btn.addEventListener('click', () => changeQty(btn.dataset.qkey, Number(btn.dataset.delta)));
-      });
+      box.querySelectorAll('.q-btn').forEach(btn => btn.addEventListener('click', () => changeQty(btn.dataset.qkey, Number(btn.dataset.delta))));
     }
 
     $('checkoutForm').addEventListener('submit', async e => {
       e.preventDefault();
       if (!cart.length) return showToast('Adicione pelo menos 1 item ao pedido.');
-      const nome = $('cliNome').value.trim();
-      const data = $('cliData').value;
-      const obs = $('cliObs').value.trim();
+      const nome = $('cliNome').value.trim(), data = $('cliData').value, fone = $('cliFone').value.trim(), obs = $('cliObs').value.trim();
       const total = cart.reduce((a, i) => a + (i.preco * i.qtd), 0);
       const codigo = 'RM-' + Math.floor(1000 + Math.random() * 9000);
-
-      const novoPedido = {
-        id: 'ped_' + Date.now(),
-        codigo,
-        cliente_nome: nome,
-        data_entrega: data || null,
-        observacoes: obs,
-        itens: cart.map(i => ({ nome: i.tamanho ? `${i.nome} [${i.tamanho}]` : i.nome, qtd: i.qtd, preco: i.preco })),
-        total,
-        status: 'novo',
-        lembretes_falta: [],
-        created_at: new Date().toISOString()
-      };
-
-      try {
-        const local = JSON.parse(localStorage.getItem(PED_KEY) || '[]');
-        local.unshift(novoPedido);
-        localStorage.setItem(PED_KEY, JSON.stringify(local));
-      } catch {}
-
+      const novoPedido = { id: 'ped_' + Date.now(), codigo, cliente_nome: nome, cliente_fone: fone || null, data_entrega: data || null, observacoes: obs, itens: cart.map(i => ({ nome: i.tamanho ? `${i.nome} [${i.tamanho}]` : i.nome, qtd: i.qtd, preco: i.preco })), total, status: 'novo', lembretes_falta: [], created_at: new Date().toISOString() };
+      try { const local = JSON.parse(localStorage.getItem(PED_KEY) || '[]'); local.unshift(novoPedido); localStorage.setItem(PED_KEY, JSON.stringify(local)); } catch {}
       const linhas = cart.map(i => `• ${i.qtd}x ${i.nome}${i.tamanho ? ` — ${i.tamanho}` : ''}`);
       const msg = [
-        `Olá! Gostaria de fazer um pedido (*${codigo}*):`,
-        '',
-        ...linhas,
-        '',
+        `Olá! Gostaria de fazer um pedido (*${codigo}*):`, '', ...linhas, '',
         total > 0 ? `*Total estimado:* ${cart.some(i => i.bolo) ? 'a partir de ' : ''}${R(total)}` : '*Valores:* Sob consulta',
         `*Nome:* ${nome}`,
+        fone ? `*WhatsApp:* ${fone}` : '',
         data ? `*Data:* ${data.split('-').reverse().join('/')}` : '',
         obs ? `*Observações:* ${obs}` : ''
       ].filter(Boolean).join('\n');
-
-      // abre o WhatsApp no mesmo instante do toque, antes de qualquer espera
       const url = `https://wa.me/${WHATSAPP_NUM}?text=${encodeURIComponent(msg)}`;
       const janela = window.open(url, '_blank');
       if (janela) janela.opener = null;
       const salvar = hasSupabase ? sb.from(PED_TABLE).insert([novoPedido]) : null;
-      cart = [];
-      saveCart();
-      closeCart();
-      $('checkoutForm').reset();
-      showToast('Abrindo o WhatsApp...');
+      cart = []; saveCart(); closeCart(); $('checkoutForm').reset(); showToast('Abrindo o WhatsApp...');
       try { await salvar; } catch {}
       if (!janela) location.href = url;
     });
 
-    // ================= MODAL GUIA DE BOLOS =================
-    function openGuiaModal() {
-      $('guiaModal').classList.remove('hidden');
-      $('guiaModal').classList.add('flex');
-      lucide.createIcons();
-    }
-    function closeGuiaModal() {
-      $('guiaModal').classList.add('hidden');
-      $('guiaModal').classList.remove('flex');
-    }
+    function openGuiaModal() { $('guiaModal').classList.remove('hidden'); $('guiaModal').classList.add('flex'); if (window.lucide) lucide.createIcons(); }
+    function closeGuiaModal() { $('guiaModal').classList.add('hidden'); $('guiaModal').classList.remove('flex'); }
 
     $('cliData').min = new Date().toLocaleDateString('en-CA');
     document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeCart(); closeGuiaModal(); } });
     $('anoAtual').textContent = new Date().getFullYear();
-    loadCart();
-    loadBanners();
-    loadProdutos();
-    lucide.createIcons();
+    loadCart(); loadBanners(); loadProdutos();
+    if (window.lucide) lucide.createIcons();
   </script>
 </body>
 </html>
