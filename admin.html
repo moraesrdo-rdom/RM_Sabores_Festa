@@ -35,21 +35,48 @@
 </head>
 <body class="bg-creme text-cafeDark font-sans min-h-screen">
 
-  <!-- Tela de Login (PIN) -->
+  <!-- Tela de Login (1.º Fator: E-mail + Senha / 2.º Fator: OTP por E-mail) -->
   <div id="loginScreen" class="min-h-screen flex items-center justify-center p-4">
     <div class="bg-white border border-rosa/40 rounded-2xl shadow-lg p-6 w-full max-w-sm text-center">
       <div class="w-14 h-14 mx-auto mb-3 rounded-full bg-rosa/20 flex items-center justify-center text-cafe">
-        <i data-lucide="lock" class="w-6 h-6"></i>
+        <i data-lucide="shield-check" class="w-6 h-6"></i>
       </div>
       <h1 class="font-serif text-2xl font-bold text-cafe">Painel Admin</h1>
-      <p class="text-sm text-cafe/70 mt-1 mb-5">RM Sabores &amp; Festa</p>
+      <p class="text-sm text-cafe/70 mt-1 mb-5">RM Sabores &amp; Festa · 2FA por E-mail</p>
 
-      <form id="loginForm" class="space-y-3">
-        <input id="pinInput" type="password" placeholder="Digite o PIN de acesso" class="w-full px-4 py-2.5 rounded-xl border border-rosa/50 focus:outline-none focus:ring-2 focus:ring-dourado text-center tracking-widest" required />
-        <p id="loginError" class="text-xs text-red-600 hidden">PIN incorreto. Tente novamente.</p>
-        <button type="submit" class="w-full py-2.5 rounded-xl bg-cafe text-white font-medium hover:bg-cafeDark transition">
-          Entrar no Painel
+      <!-- Passo 1 -->
+      <form id="loginForm" class="space-y-3 text-left">
+        <div>
+          <label class="block text-xs font-medium text-cafe/80 mb-1">E-mail de administração</label>
+          <input id="emailInput" type="email" autocomplete="username" placeholder="admin@dominio.com" class="w-full px-4 py-2.5 rounded-xl border border-rosa/50 focus:outline-none focus:ring-2 focus:ring-dourado text-sm" required />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-cafe/80 mb-1">Senha</label>
+          <input id="passwordInput" type="password" autocomplete="current-password" placeholder="Sua senha" class="w-full px-4 py-2.5 rounded-xl border border-rosa/50 focus:outline-none focus:ring-2 focus:ring-dourado text-sm" required />
+        </div>
+        <p id="loginError" class="text-xs text-red-600 hidden"></p>
+        <button id="loginSubmitBtn" type="submit" class="w-full py-2.5 rounded-xl bg-cafe text-white font-medium hover:bg-cafeDark transition">
+          Continuar e enviar código 2FA
         </button>
+      </form>
+
+      <!-- Passo 2: Código OTP de 8 dígitos -->
+      <form id="otpForm" class="space-y-3 text-left hidden">
+        <p class="text-xs text-cafe/80 bg-creme rounded-xl p-3 border border-rosa/30">
+          Enviámos um código de verificação para <b id="otpEmailLabel" class="text-cafeDark"></b>.
+        </p>
+        <div>
+          <label class="block text-xs font-medium text-cafe/80 mb-1">Código de 8 dígitos</label>
+          <input id="otpInput" type="text" inputmode="numeric" maxlength="8" pattern="[0-9]{6,8}" placeholder="00000000" class="w-full px-4 py-2.5 rounded-xl border border-rosa/50 focus:outline-none focus:ring-2 focus:ring-dourado text-center tracking-[0.25em] font-mono text-base" required />
+        </div>
+        <p id="otpError" class="text-xs text-red-600 hidden"></p>
+        <button id="otpSubmitBtn" type="submit" class="w-full py-2.5 rounded-xl bg-emerald-700 text-white font-medium hover:bg-emerald-800 transition">
+          Confirmar código e entrar
+        </button>
+        <div class="flex items-center justify-between text-xs pt-1">
+          <button type="button" id="resendOtpBtn" class="text-dourado font-semibold hover:underline">Reenviar código</button>
+          <button type="button" id="backLoginBtn" class="text-cafe/70 hover:underline">Voltar</button>
+        </div>
       </form>
     </div>
   </div>
@@ -358,6 +385,7 @@
     const EST_KEY = 'rm_sabores_festa_estoque_v1';
     const PED_KEY = 'rm_sabores_festa_pedidos_v1';
     const BAN_KEY = 'rm_sabores_festa_banners_v1';
+    const MFA_KEY = 'rm_admin_2fa_verified_user';
     const PROD_TABLE = cfg.supabase?.table || 'rm_produtos';
     const PED_TABLE = cfg.supabase?.ordersTable || 'rm_pedidos';
     const BAN_TABLE = cfg.supabase?.bannersTable || 'rm_banners';
@@ -370,6 +398,8 @@
     let currentFilter = 'todos';
     let E = { items: [], compras: [], notas: [] };
     let scan = { msg: '', lista: null, data: '', chave: '' };
+    let pendingEmail = '';
+    let dataLoaded = false;
 
     const $ = id => document.getElementById(id);
     const uid = () => Math.random().toString(36).slice(2, 9);
@@ -443,33 +473,141 @@
       lucide.createIcons();
     }
 
-    function checkAuth() {
-      if (sessionStorage.getItem('rm_admin_auth') === 'ok') {
-        $('loginScreen').classList.add('hidden');
-        $('adminApp').classList.remove('hidden');
-        $('storageBadge').innerHTML = hasSupabase
-          ? '<span class="w-2 h-2 rounded-full bg-emerald-500 inline-block"></span> Conectado ao Supabase (Nuvem)'
-          : '<span class="w-2 h-2 rounded-full bg-amber-500 inline-block"></span> Modo Local (localStorage)';
+    // ================= AUTH + 2FA POR E-MAIL =================
+    function showStep1() {
+      $('loginForm').classList.remove('hidden');
+      $('otpForm').classList.add('hidden');
+      $('otpError').classList.add('hidden');
+    }
+
+    function showStep2(email) {
+      pendingEmail = email;
+      $('otpEmailLabel').textContent = email;
+      $('loginError').classList.add('hidden');
+      $('otpError').classList.add('hidden');
+      $('loginForm').classList.add('hidden');
+      $('otpForm').classList.remove('hidden');
+      $('otpInput').value = '';
+      $('otpInput').focus();
+    }
+
+    async function sendEmailOtp(email) {
+      const { error } = await sb.auth.signInWithOtp({
+        email,
+        options: { shouldCreateUser: false }
+      });
+      if (error) throw error;
+    }
+
+    function enterAdmin(userEmail) {
+      $('loginScreen').classList.add('hidden');
+      $('adminApp').classList.remove('hidden');
+      $('storageBadge').innerHTML = hasSupabase
+        ? `<span class="w-2 h-2 rounded-full bg-emerald-500 inline-block"></span> Supabase Auth + 2FA (${esc(userEmail)})`
+        : '<span class="w-2 h-2 rounded-full bg-amber-500 inline-block"></span> Modo Local (localStorage)';
+      if (!dataLoaded) {
+        dataLoaded = true;
         loadProdutos();
         loadEstoque();
         loadPedidos();
         loadBanners();
       }
+      lucide.createIcons();
     }
 
-    $('loginForm').addEventListener('submit', e => {
-      e.preventDefault();
-      if ($('pinInput').value.trim() === String(cfg.adminPin || '2026')) {
-        sessionStorage.setItem('rm_admin_auth', 'ok');
-        $('loginError').classList.add('hidden');
-        checkAuth();
-      } else {
+    async function checkAuth() {
+      if (!hasSupabase) {
+        $('loginError').textContent = 'Supabase não configurado no config.js.';
         $('loginError').classList.remove('hidden');
+        return;
+      }
+      if (cfg.adminEmail) $('emailInput').value = cfg.adminEmail;
+
+      const { data: { session } } = await sb.auth.getSession();
+      const verifiedFor = sessionStorage.getItem(MFA_KEY);
+      if (session?.user && verifiedFor === session.user.email) {
+        enterAdmin(session.user.email);
+      } else {
+        showStep1();
+      }
+    }
+
+    $('loginForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      const email = $('emailInput').value.trim().toLowerCase();
+      const password = $('passwordInput').value;
+      const btn = $('loginSubmitBtn');
+      $('loginError').classList.add('hidden');
+      btn.disabled = true;
+      btn.textContent = 'Validando senha...';
+      try {
+        const { data, error } = await sb.auth.signInWithPassword({ email, password });
+        if (error) throw error;
+        if (cfg.adminEmail && email !== String(cfg.adminEmail).toLowerCase()) {
+          await sb.auth.signOut();
+          throw new Error('Este e-mail não está autorizado como administrador.');
+        }
+        sessionStorage.removeItem(MFA_KEY);
+        await sendEmailOtp(data.user.email);
+        showStep2(data.user.email);
+        showToast('Código 2FA enviado para o seu e-mail.');
+      } catch (err) {
+        $('loginError').textContent = err.message || 'Falha no login.';
+        $('loginError').classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Continuar e enviar código 2FA';
       }
     });
 
-    $('logoutBtn').addEventListener('click', () => {
-      sessionStorage.removeItem('rm_admin_auth');
+    $('otpForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      const token = $('otpInput').value.trim();
+      const btn = $('otpSubmitBtn');
+      $('otpError').classList.add('hidden');
+      btn.disabled = true;
+      btn.textContent = 'Verificando...';
+      try {
+        const { data, error } = await sb.auth.verifyOtp({
+          email: pendingEmail,
+          token,
+          type: 'email'
+        });
+        if (error) throw error;
+        const userEmail = data.user?.email || pendingEmail;
+        sessionStorage.setItem(MFA_KEY, userEmail);
+        enterAdmin(userEmail);
+        showToast('2FA confirmado! Bem-vindo.');
+      } catch (err) {
+        $('otpError').textContent = err.message || 'Código inválido ou expirado.';
+        $('otpError').classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Confirmar código e entrar';
+      }
+    });
+
+    $('resendOtpBtn').addEventListener('click', async () => {
+      if (!pendingEmail) return;
+      try {
+        await sendEmailOtp(pendingEmail);
+        showToast('Novo código enviado para ' + pendingEmail);
+      } catch (err) {
+        $('otpError').textContent = err.message || 'Erro ao reenviar código.';
+        $('otpError').classList.remove('hidden');
+      }
+    });
+
+    $('backLoginBtn').addEventListener('click', () => {
+      sessionStorage.removeItem(MFA_KEY);
+      showStep1();
+    });
+
+    $('logoutBtn').addEventListener('click', async () => {
+      sessionStorage.removeItem(MFA_KEY);
+      if (hasSupabase) {
+        try { await sb.auth.signOut(); } catch {}
+      }
       location.reload();
     });
 
