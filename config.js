@@ -4,7 +4,7 @@ window.RM_CONFIG = {
     name: "RM Sabores & Festa",
     instagramHandle: "@rm.saboresefesta",
     instagramUrl: "https://www.instagram.com/rm.saboresefesta",
-    whatsappNumber: "5515999999999", // DDI + DDD + número
+    whatsappNumber: "5511913536697", // DDI + DDD + número
     city: "Sorocaba - SP",
     bannerText: "Encomendas abertas em Sorocaba - SP! Peça com antecedência."
   },
