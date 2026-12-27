@@ -1,5 +1,7 @@
 // config.js — Configurações gerais da RM Sabores & Festa
 window.RM_CONFIG = {
+  adminEmail: "moraesrdo@gmail.com",
+
   brand: {
     name: "RM Sabores & Festa",
     instagramHandle: "@rm.saboresefesta",
@@ -10,20 +12,16 @@ window.RM_CONFIG = {
   },
 
   supabase: {
-    url: "https://aylqqncyrryjkoeapqni.supabase.co", // Ex: "https://xxxxxxxxxxxx.supabase.co"
-    anonKey: "sb_publishable_ScpQODFKoe32iSwt4xfcJg_uZViRZjV", // Chave anon public do projeto Supabase
-    bucket: "rm-produtos", // Bucket público no Supabase Storage
-    table: "rm_produtos", // Tabela da vitrine
-    ordersTable: "rm_pedidos", // Tabela de pedidos confirmados
-    bannersTable: "rm_banners" // Tabela dos 5 banners sazonais
+    url: "https://aylqqncyrryjkoeapqni.supabase.co",
+    anonKey: "sb_publishable_ScpQODFKoe32iSwt4xfcJg_uZViRZjV",
+    bucket: "rm-produtos",
+    table: "rm_produtos",
+    ordersTable: "rm_pedidos",
+    bannersTable: "rm_banners"
   },
 
-  // Ative preenchendo os IDs quando for usar telemetria
   analytics: {
-    gaMeasurementId: "", // Ex: "G-XXXXXXXXXX"
-    clarityProjectId: "" // Ex: "xxxxxxxxxx"
-  },
-
-  // Troque o PIN antes de publicar o admin
-  adminPin: "2026"
+    gaMeasurementId: "",
+    clarityProjectId: ""
+  }
 };
