@@ -88,13 +88,16 @@
         </div>
       </div>
 
-      <!-- Filtros de Categoria + Busca -->
-      <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
-        <div id="categoryPills" class="flex flex-wrap gap-2"></div>
-        <div class="relative w-full sm:w-64">
-          <i data-lucide="search" class="w-4 h-4 text-cafe/50 absolute left-3 top-1/2 -translate-y-1/2"></i>
-          <input id="searchInput" type="search" placeholder="Buscar no catálogo..." class="w-full pl-9 pr-3 py-2 rounded-xl border border-rosa/40 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-dourado" />
+      <!-- Filtros de Categoria + Subcategoria + Busca -->
+      <div class="space-y-3 mb-6">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div id="categoryPills" class="flex flex-wrap gap-2"></div>
+          <div class="relative w-full sm:w-64">
+            <i data-lucide="search" class="w-4 h-4 text-cafe/50 absolute left-3 top-1/2 -translate-y-1/2"></i>
+            <input id="searchInput" type="search" placeholder="Buscar no catálogo..." class="w-full pl-9 pr-3 py-2 rounded-xl border border-rosa/40 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-dourado" />
+          </div>
         </div>
+        <div id="subCategoryPills" class="hidden flex flex-wrap items-center gap-2 pt-1"></div>
       </div>
 
       <!-- Grid de Produtos -->
@@ -349,6 +352,7 @@
     let bannerTimer = null;
     let currentDiv = 'todos';
     let currentCat = 'Todas';
+    let currentSub = 'Todos';
     let cart = [];
 
     const $ = id => document.getElementById(id);
@@ -360,6 +364,13 @@
       return m ? parseFloat(m[0]) : 0;
     };
     const isBolo = p => /bolo/i.test(`${p.categoria || ''} ${p.nome || ''}`);
+
+    function splitCat(raw) {
+      const s = String(raw || '').trim();
+      const idx = s.indexOf('>');
+      if (idx === -1) return { cat: s, sub: '' };
+      return { cat: s.slice(0, idx).trim(), sub: s.slice(idx + 1).trim() };
+    }
 
     function showToast(msg) {
       const t = $('toast');
@@ -482,6 +493,7 @@
     function setDiv(div) {
       currentDiv = div;
       currentCat = 'Todas';
+      currentSub = 'Todos';
       document.querySelectorAll('.div-btn').forEach(b => {
         b.className = b.dataset.div === div
           ? 'div-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-cafe text-white transition'
@@ -496,8 +508,11 @@
 
     function renderCategories() {
       const base = produtos.filter(p => currentDiv === 'todos' || p.divisao === currentDiv);
-      const cats = ['Todas', ...new Set(base.map(p => String(p.categoria || '').trim()).filter(Boolean))];
-      if (!cats.includes(currentCat)) currentCat = 'Todas';
+      const cats = ['Todas', ...new Set(base.map(p => splitCat(p.categoria).cat).filter(Boolean))];
+      if (!cats.includes(currentCat)) {
+        currentCat = 'Todas';
+        currentSub = 'Todos';
+      }
 
       const pillBox = $('categoryPills');
       pillBox.innerHTML = cats.map(c => `
@@ -509,6 +524,45 @@
       pillBox.querySelectorAll('.cat-pill').forEach(btn => {
         btn.addEventListener('click', () => {
           currentCat = btn.dataset.cat;
+          currentSub = 'Todos';
+          renderCategories();
+          renderProdutos();
+        });
+      });
+
+      const subBox = $('subCategoryPills');
+      if (currentCat === 'Todas') {
+        subBox.classList.add('hidden');
+        subBox.innerHTML = '';
+        return;
+      }
+
+      const subs = [...new Set(
+        base
+          .map(p => splitCat(p.categoria))
+          .filter(x => x.cat === currentCat && x.sub)
+          .map(x => x.sub)
+      )];
+
+      if (!subs.length) {
+        subBox.classList.add('hidden');
+        subBox.innerHTML = '';
+        return;
+      }
+
+      const allSubs = ['Todos', ...subs];
+      if (!allSubs.includes(currentSub)) currentSub = 'Todos';
+      subBox.classList.remove('hidden');
+      subBox.innerHTML = `<span class="text-[11px] font-medium text-cafe/60 mr-1">${esc(currentCat)}:</span>` +
+        allSubs.map(s => `
+          <button type="button" data-sub="${esc(s)}" class="sub-pill px-3 py-1 rounded-full text-[11px] font-semibold border transition ${currentSub === s ? 'bg-cafe text-white border-cafe' : 'bg-creme text-cafe border-rosa/40 hover:bg-rosa/10'}">
+            ${esc(s)}
+          </button>
+        `).join('');
+
+      subBox.querySelectorAll('.sub-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentSub = btn.dataset.sub;
           renderCategories();
           renderProdutos();
         });
@@ -518,17 +572,22 @@
     function renderProdutos() {
       const q = $('searchInput').value.trim().toLowerCase();
       const list = produtos
-        .filter(p =>
-          (currentDiv === 'todos' || p.divisao === currentDiv) &&
-          (currentCat === 'Todas' || String(p.categoria || '').trim() === currentCat) &&
-          (!q || `${p.nome} ${p.categoria} ${p.descricao}`.toLowerCase().includes(q))
-        )
+        .filter(p => {
+          const { cat, sub } = splitCat(p.categoria);
+          if (currentDiv !== 'todos' && p.divisao !== currentDiv) return false;
+          if (currentCat !== 'Todas' && cat !== currentCat) return false;
+          if (currentCat !== 'Todas' && currentSub !== 'Todos' && sub !== currentSub) return false;
+          if (q && !`${p.nome} ${p.categoria} ${p.descricao}`.toLowerCase().includes(q)) return false;
+          return true;
+        })
         .sort((a, b) => (b.status === 'destaque') - (a.status === 'destaque'));
 
       $('emptyState').classList.toggle('hidden', list.length > 0);
       const grid = $('productsGrid');
       grid.innerHTML = list.map(p => {
         const bolo = isBolo(p);
+        const { cat, sub } = splitCat(p.categoria);
+        const catLabel = sub ? `${cat} · ${sub}` : (cat || 'Catálogo');
         return `
           <article class="bg-white rounded-3xl border border-rosa/30 overflow-hidden shadow-sm hover:shadow-md transition flex flex-col">
             <div class="relative aspect-[4/3] bg-creme overflow-hidden">
@@ -539,7 +598,7 @@
             </div>
             <div class="p-4 flex-1 flex flex-col">
               <div class="flex items-center justify-between gap-2 text-[11px] text-cafe/65 mb-1">
-                <span>${esc(p.categoria || 'Catálogo')}</span>
+                <span>${esc(catLabel)}</span>
                 ${bolo ? `<a href="#guia-bolos" class="text-dourado hover:underline font-medium">Ver fatias</a>` : ''}
               </div>
               <h3 class="font-serif text-lg font-bold text-cafe leading-snug">${esc(p.nome)}</h3>
