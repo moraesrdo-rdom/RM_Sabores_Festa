@@ -134,6 +134,9 @@
       <button onclick="switchMainTab('banners')" id="tabBtn-banners" class="px-4 py-2 rounded-xl text-sm font-semibold bg-white border border-rosa/40 text-cafe hover:bg-rosa/10 inline-flex items-center gap-2">
         <i data-lucide="image" class="w-4 h-4"></i> Banners (5)
       </button>
+      <button onclick="switchMainTab('hype')" id="tabBtn-hype" class="px-4 py-2 rounded-xl text-sm font-semibold bg-white border border-rosa/40 text-cafe hover:bg-rosa/10 inline-flex items-center gap-2">
+        <i data-lucide="flame" class="w-4 h-4 text-dourado"></i> RM Festa · Hype
+      </button>
       <button onclick="switchMainTab('usuarios')" id="tabBtn-usuarios" class="px-4 py-2 rounded-xl text-sm font-semibold bg-white border border-rosa/40 text-cafe hover:bg-rosa/10 inline-flex items-center gap-2">
         <i data-lucide="users" class="w-4 h-4"></i> Usuários
       </button>
@@ -182,11 +185,11 @@
               <div class="grid grid-cols-2 gap-2">
                 <div>
                   <label class="block text-xs font-medium text-cafe/80 mb-1">Categoria</label>
-                  <input id="prodCategoria" type="text" placeholder="Ex: Bolos, Doces..." class="w-full px-3 py-2 rounded-xl border border-rosa/50 text-sm" required />
+                  <input id="prodCategoria" type="text" placeholder="Ex: Bolos, Temas..." class="w-full px-3 py-2 rounded-xl border border-rosa/50 text-sm" required />
                 </div>
                 <div>
                   <label class="block text-xs font-medium text-cafe/80 mb-1">Subcategoria</label>
-                  <input id="prodSubcategoria" type="text" placeholder="Ex: Aniversário..." class="w-full px-3 py-2 rounded-xl border border-rosa/50 text-sm" />
+                  <input id="prodSubcategoria" type="text" placeholder="Ex: Infantil..." class="w-full px-3 py-2 rounded-xl border border-rosa/50 text-sm" />
                 </div>
               </div>
               <div class="grid grid-cols-2 gap-2">
@@ -397,7 +400,46 @@
       <div id="bannersGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
     </section>
 
-    <!-- ================= ABA 5: USUÁRIOS ================= -->
+    <!-- ================= ABA 5: RM FESTA · HYPE ================= -->
+    <section id="tab-hype" class="hidden space-y-5">
+      <div class="bg-white rounded-2xl p-5 border border-rosa/30 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="font-serif text-xl font-bold text-cafe">RM Festa — Temas no Hype</h2>
+            <p class="text-xs text-cafe/70">Pesquise tendências do momento, publique direto no site ou guarde no histórico sem custo extra.</p>
+          </div>
+          <div class="inline-flex bg-creme p-1 rounded-xl border border-rosa/30 text-xs">
+            <button type="button" onclick="setHypeFilter('todos')" id="hf-todos" class="px-3 py-1 rounded-lg font-semibold bg-cafe text-white">Todos</button>
+            <button type="button" onclick="setHypeFilter('publicado')" id="hf-publicado" class="px-3 py-1 rounded-lg font-semibold text-cafe">No site</button>
+            <button type="button" onclick="setHypeFilter('historico')" id="hf-historico" class="px-3 py-1 rounded-lg font-semibold text-cafe">Histórico</button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+          <input id="hypeSearch" type="search" oninput="renderHypeFesta()" placeholder="Pesquisar tema (ex: Capivara, Coquette, Boteco)..." class="flex-1 min-w-[220px] px-3.5 py-2 rounded-xl border border-rosa/50 text-sm" />
+          <button type="button" onclick="abrirRadarHype('trends')" class="px-3 py-2 rounded-xl border border-rosa/40 bg-creme text-xs font-semibold text-cafe hover:bg-rosa/20">Google Trends</button>
+          <button type="button" onclick="abrirRadarHype('pinterest')" class="px-3 py-2 rounded-xl border border-rosa/40 bg-creme text-xs font-semibold text-cafe hover:bg-rosa/20">Pinterest</button>
+          <button type="button" onclick="abrirRadarHype('tiktok')" class="px-3 py-2 rounded-xl border border-rosa/40 bg-creme text-xs font-semibold text-cafe hover:bg-rosa/20">TikTok</button>
+        </div>
+
+        <form id="hypeForm" class="grid grid-cols-1 md:grid-cols-12 gap-2 pt-2 border-t border-rosa/20">
+          <input id="hyTema" type="text" placeholder="Nome do tema *" required class="md:col-span-3 px-3 py-2 rounded-xl border border-rosa/40 text-xs" />
+          <select id="hyPublico" class="md:col-span-2 px-3 py-2 rounded-xl border border-rosa/40 bg-creme/40 text-xs">
+            <option value="Infantil">Infantil</option>
+            <option value="Teen & Adulto">Teen &amp; Adulto</option>
+            <option value="Bebê & Chá">Bebê &amp; Chá</option>
+            <option value="Sazonal">Sazonal</option>
+          </select>
+          <input id="hyPaleta" type="text" placeholder="Paleta de cores" class="md:col-span-2 px-3 py-2 rounded-xl border border-rosa/40 text-xs" />
+          <input id="hySugestao" type="text" placeholder="Descrição / kit sugerido" class="md:col-span-3 px-3 py-2 rounded-xl border border-rosa/40 text-xs" />
+          <button type="submit" class="md:col-span-2 py-2 px-3 rounded-xl bg-dourado text-white text-xs font-semibold hover:opacity-90">+ Histórico</button>
+        </form>
+      </div>
+
+      <div id="hypeGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- ================= ABA 6: USUÁRIOS ================= -->
     <section id="tab-usuarios" class="hidden">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <aside class="lg:col-span-5">
@@ -447,11 +489,11 @@
       </div>
     </section>
 
-    <!-- ================= ABA 6: BACKUP ================= -->
+    <!-- ================= ABA 7: BACKUP ================= -->
     <section id="tab-backup" class="hidden max-w-2xl">
       <div class="bg-white rounded-2xl p-5 border border-rosa/30 space-y-3">
         <h2 class="font-serif text-xl font-bold text-cafe">Backup dos Dados</h2>
-        <p class="text-sm text-cafe/70">Copie o backup completo (Produtos, Pedidos, Banners, Estoque e Compras) para guardar ou restaurar em outro aparelho.</p>
+        <p class="text-sm text-cafe/70">Copie o backup completo (Produtos, Pedidos, Banners, Temas Hype, Estoque e Compras) para guardar ou restaurar em outro aparelho.</p>
         <button onclick="copiarBackup()" class="px-4 py-2 rounded-xl bg-cafe text-white text-sm font-semibold hover:bg-cafeDark">
           Copiar backup (JSON)
         </button>
@@ -475,7 +517,6 @@
     </div>
   </div>
 
-  <!-- Toast (mantido apenas por compatibilidade, redirecionado para pop-up) -->
   <div id="toast" class="hidden"></div>
 
   <script>
@@ -485,11 +526,13 @@
     const PED_KEY = 'rm_sabores_festa_pedidos_v1';
     const BAN_KEY = 'rm_sabores_festa_banners_v1';
     const USR_KEY = 'rm_sabores_festa_usuarios_v1';
+    const HYPE_KEY = 'rm_sabores_festa_hype_v1';
     const MFA_KEY = 'rm_admin_2fa_verified_user';
     const PROD_TABLE = cfg.supabase?.table || 'rm_produtos';
     const PED_TABLE = cfg.supabase?.ordersTable || 'rm_pedidos';
     const BAN_TABLE = cfg.supabase?.bannersTable || 'rm_banners';
     const USR_TABLE = cfg.supabase?.usersTable || 'rm_usuarios_admin';
+    const HYPE_TABLE = 'rm_temas_hype';
     const hasSupabase = Boolean(cfg.supabase?.url && cfg.supabase?.anonKey && window.supabase);
     const sb = hasSupabase ? window.supabase.createClient(cfg.supabase.url, cfg.supabase.anonKey) : null;
 
@@ -497,6 +540,8 @@
     let pedidos = [];
     let banners = [];
     let usuarios = [];
+    let temasHype = [];
+    let hypeFilter = 'todos';
     let currentFilter = 'todos';
     let E = { items: [], compras: [], notas: [] };
     let scan = { msg: '', lista: null, data: '', chave: '' };
@@ -522,7 +567,7 @@
       return { cat: s.slice(0, idx).trim(), sub: s.slice(idx + 1).trim() };
     }
 
-    // ================= POP-UPS GLOBAIS (AVISO E CONFIRMAÇÃO) =================
+    // ================= POP-UPS GLOBAIS =================
     const popupQueue = [];
     let popupActive = false;
 
@@ -534,16 +579,9 @@
       $('popupTitle').textContent = item.title;
       $('popupMessage').textContent = item.message;
       $('popupOkBtn').textContent = item.confirmText;
-
-      if (item.isConfirm) {
-        $('popupCancelBtn').classList.remove('hidden');
-      } else {
-        $('popupCancelBtn').classList.add('hidden');
-      }
-
+      $('popupCancelBtn').classList.toggle('hidden', !item.isConfirm);
       modal.classList.remove('hidden');
       modal.classList.add('flex');
-
       const finish = result => {
         modal.classList.add('hidden');
         modal.classList.remove('flex');
@@ -551,31 +589,18 @@
         if (item.resolve) item.resolve(result);
         processPopupQueue();
       };
-
       $('popupOkBtn').onclick = () => finish(true);
       $('popupCancelBtn').onclick = () => finish(false);
     }
 
     function showToast(msg, title = 'Aviso') {
-      popupQueue.push({
-        title,
-        message: String(msg || ''),
-        confirmText: 'OK',
-        isConfirm: false,
-        resolve: null
-      });
+      popupQueue.push({ title, message: String(msg || ''), confirmText: 'OK', isConfirm: false, resolve: null });
       processPopupQueue();
     }
 
     function showConfirm(msg, title = 'Confirmar ação', confirmText = 'Confirmar') {
       return new Promise(resolve => {
-        popupQueue.push({
-          title,
-          message: String(msg || ''),
-          confirmText,
-          isConfirm: true,
-          resolve
-        });
+        popupQueue.push({ title, message: String(msg || ''), confirmText, isConfirm: true, resolve });
         processPopupQueue();
       });
     }
@@ -593,27 +618,20 @@
       if (!file || !file.type.startsWith('image/')) return file;
       const dataUrl = await fileToBase64(file);
       const img = new Image();
-      await new Promise((res, rej) => {
-        img.onload = res;
-        img.onerror = rej;
-        img.src = dataUrl;
-      });
+      await new Promise((res, rej) => { img.onload = res; img.onerror = rej; img.src = dataUrl; });
       const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
       const w = Math.max(1, Math.round(img.width * scale));
       const h = Math.max(1, Math.round(img.height * scale));
       const canvas = document.createElement('canvas');
-      canvas.width = w;
-      canvas.height = h;
-      const ctx = canvas.getContext('2d');
-      ctx.drawImage(img, 0, 0, w, h);
+      canvas.width = w; canvas.height = h;
+      canvas.getContext('2d').drawImage(img, 0, 0, w, h);
       const blob = await new Promise(res => canvas.toBlob(res, 'image/jpeg', 0.84));
       if (!blob) return file;
-      const baseName = file.name.replace(/\.[^.]+$/, '');
-      return new File([blob], `${baseName}.jpg`, { type: 'image/jpeg' });
+      return new File([blob], `${file.name.replace(/\.[^.]+$/, '')}.jpg`, { type: 'image/jpeg' });
     }
 
     function switchMainTab(tab) {
-      ['vitrine', 'pedidos', 'estoque', 'banners', 'usuarios', 'backup'].forEach(t => {
+      ['vitrine', 'pedidos', 'estoque', 'banners', 'hype', 'usuarios', 'backup'].forEach(t => {
         $('tab-' + t).classList.toggle('hidden', t !== tab);
         $('tabBtn-' + t).className = t === tab
           ? 'px-4 py-2 rounded-xl text-sm font-semibold bg-cafe text-white inline-flex items-center gap-2'
@@ -622,50 +640,31 @@
       if (tab === 'pedidos') renderPedidos();
       if (tab === 'estoque') renderEstoque();
       if (tab === 'banners') renderBannersAdmin();
+      if (tab === 'hype') renderHypeFesta();
       if (tab === 'usuarios') renderUsuarios();
       lucide.createIcons();
     }
 
     // ================= AUTH + 1.º ACESSO + 2FA =================
-    function getAdminRedirectUrl() {
-      return `${window.location.origin}${window.location.pathname}`;
-    }
-
+    function getAdminRedirectUrl() { return `${window.location.origin}${window.location.pathname}`; }
     function isAuthorizedByConfig(email) {
       if (!cfg.adminEmail) return true;
       return String(email || '').trim().toLowerCase() === String(cfg.adminEmail).trim().toLowerCase();
     }
-
     function showAuthForm(activeId) {
-      ['loginForm', 'forcePasswordForm', 'otpForm'].forEach(id => {
-        $(id).classList.toggle('hidden', id !== activeId);
-      });
+      ['loginForm', 'forcePasswordForm', 'otpForm'].forEach(id => $(id).classList.toggle('hidden', id !== activeId));
     }
-
-    function showStep1() {
-      $('loginError').classList.add('hidden');
-      showAuthForm('loginForm');
-    }
-
+    function showStep1() { $('loginError').classList.add('hidden'); showAuthForm('loginForm'); }
     function showForcePassword(email) {
-      pendingEmail = email;
-      $('pwdEmailLabel').textContent = email;
-      $('newPasswordInput').value = '';
-      $('confirmPasswordInput').value = '';
-      $('forcePwdError').classList.add('hidden');
-      showAuthForm('forcePasswordForm');
+      pendingEmail = email; $('pwdEmailLabel').textContent = email;
+      $('newPasswordInput').value = ''; $('confirmPasswordInput').value = '';
+      $('forcePwdError').classList.add('hidden'); showAuthForm('forcePasswordForm');
     }
-
     function showStep2(email) {
-      pendingEmail = email;
-      $('otpEmailLabel').textContent = email;
-      $('loginError').classList.add('hidden');
-      $('otpError').classList.add('hidden');
-      $('otpInput').value = '';
-      showAuthForm('otpForm');
-      $('otpInput').focus();
+      pendingEmail = email; $('otpEmailLabel').textContent = email;
+      $('loginError').classList.add('hidden'); $('otpError').classList.add('hidden');
+      $('otpInput').value = ''; showAuthForm('otpForm'); $('otpInput').focus();
     }
-
     async function getUserRecord(email) {
       const normalized = String(email || '').trim().toLowerCase();
       if (!hasSupabase) return null;
@@ -678,26 +677,15 @@
         return local.find(u => String(u.email || '').toLowerCase() === normalized) || null;
       } catch { return null; }
     }
-
     async function sendEmailOtp(email) {
-      const { error } = await sb.auth.signInWithOtp({
-        email,
-        options: {
-          shouldCreateUser: false,
-          emailRedirectTo: getAdminRedirectUrl()
-        }
-      });
+      const { error } = await sb.auth.signInWithOtp({ email, options: { shouldCreateUser: false, emailRedirectTo: getAdminRedirectUrl() } });
       if (error) throw error;
     }
-
     function cleanHashToken() {
       const hasHash = window.location.hash && window.location.hash.includes('access_token=');
       const hasCode = new URLSearchParams(window.location.search).has('code');
-      if (hasHash || hasCode) {
-        try { history.replaceState(null, '', getAdminRedirectUrl()); } catch {}
-      }
+      if (hasHash || hasCode) { try { history.replaceState(null, '', getAdminRedirectUrl()); } catch {} }
     }
-
     function enterAdmin(userEmail) {
       cleanHashToken();
       $('loginScreen').classList.add('hidden');
@@ -707,205 +695,90 @@
         : '<span class="w-2 h-2 rounded-full bg-amber-500 inline-block"></span> Modo Local (localStorage)';
       if (!dataLoaded) {
         dataLoaded = true;
-        loadProdutos();
-        loadEstoque();
-        loadPedidos();
-        loadBanners();
-        loadUsuarios();
+        loadProdutos(); loadEstoque(); loadPedidos(); loadBanners(); loadHypeFesta(); loadUsuarios();
       }
       lucide.createIcons();
     }
-
     async function handleAuthenticatedSession(session, sourceEvent = '') {
       const email = session?.user?.email;
       if (!email) return false;
       const rec = await getUserRecord(email);
       if (rec && rec.ativo === false) {
-        await sb.auth.signOut();
-        sessionStorage.removeItem(MFA_KEY);
-        $('loginError').textContent = 'Este usuário está desativado.';
-        $('loginError').classList.remove('hidden');
-        showStep1();
-        return false;
+        await sb.auth.signOut(); sessionStorage.removeItem(MFA_KEY);
+        $('loginError').textContent = 'Este usuário está desativado.'; $('loginError').classList.remove('hidden');
+        showStep1(); return false;
       }
       if (!rec && !isAuthorizedByConfig(email)) {
-        await sb.auth.signOut();
-        sessionStorage.removeItem(MFA_KEY);
-        $('loginError').textContent = 'Este e-mail não está autorizado como administrador.';
-        $('loginError').classList.remove('hidden');
-        showStep1();
-        return false;
+        await sb.auth.signOut(); sessionStorage.removeItem(MFA_KEY);
+        $('loginError').textContent = 'Este e-mail não está autorizado como administrador.'; $('loginError').classList.remove('hidden');
+        showStep1(); return false;
       }
-      if (rec && rec.primeiro_acesso === true) {
-        showForcePassword(email);
-        return false;
-      }
-
-      const hasAuthCallback =
-        sourceEvent === 'SIGNED_IN' ||
-        window.location.hash.includes('access_token=') ||
-        new URLSearchParams(window.location.search).has('code');
-
+      if (rec && rec.primeiro_acesso === true) { showForcePassword(email); return false; }
+      const hasAuthCallback = sourceEvent === 'SIGNED_IN' || window.location.hash.includes('access_token=') || new URLSearchParams(window.location.search).has('code');
       const verifiedFor = sessionStorage.getItem(MFA_KEY);
-      if (verifiedFor === email || hasAuthCallback) {
-        sessionStorage.setItem(MFA_KEY, email);
-        enterAdmin(email);
-        return true;
-      }
+      if (verifiedFor === email || hasAuthCallback) { sessionStorage.setItem(MFA_KEY, email); enterAdmin(email); return true; }
       return false;
     }
-
     async function checkAuth() {
-      if (!hasSupabase) {
-        $('loginError').textContent = 'Supabase não configurado no config.js.';
-        $('loginError').classList.remove('hidden');
-        return;
-      }
+      if (!hasSupabase) { $('loginError').textContent = 'Supabase não configurado no config.js.'; $('loginError').classList.remove('hidden'); return; }
       if (cfg.adminEmail) $('emailInput').value = cfg.adminEmail;
-
-      const hasCallbackInUrl =
-        window.location.hash.includes('access_token=') ||
-        new URLSearchParams(window.location.search).has('code');
-
-      sb.auth.onAuthStateChange(async (event, session) => {
-        if (event === 'SIGNED_IN' || event === 'TOKEN_REFRESHED') {
-          await handleAuthenticatedSession(session, event);
-        }
-      });
-
+      const hasCallbackInUrl = window.location.hash.includes('access_token=') || new URLSearchParams(window.location.search).has('code');
+      sb.auth.onAuthStateChange(async (event, session) => { if (event === 'SIGNED_IN' || event === 'TOKEN_REFRESHED') await handleAuthenticatedSession(session, event); });
       const { data: { session } } = await sb.auth.getSession();
       const ok = await handleAuthenticatedSession(session, hasCallbackInUrl ? 'SIGNED_IN' : '');
       if (!ok && $('forcePasswordForm').classList.contains('hidden')) showStep1();
     }
-
     $('loginForm').addEventListener('submit', async e => {
       e.preventDefault();
-      const email = $('emailInput').value.trim().toLowerCase();
-      const password = $('passwordInput').value;
-      const btn = $('loginSubmitBtn');
-      $('loginError').classList.add('hidden');
-      btn.disabled = true;
-      btn.textContent = 'Validando senha...';
+      const email = $('emailInput').value.trim().toLowerCase(), password = $('passwordInput').value, btn = $('loginSubmitBtn');
+      $('loginError').classList.add('hidden'); btn.disabled = true; btn.textContent = 'Validando senha...';
       try {
         const { data, error } = await sb.auth.signInWithPassword({ email, password });
         if (error) throw error;
-
         const rec = await getUserRecord(data.user.email);
-        if (rec && rec.ativo === false) {
-          await sb.auth.signOut();
-          throw new Error('Este usuário está desativado.');
-        }
-        if (!rec && !isAuthorizedByConfig(data.user.email)) {
-          await sb.auth.signOut();
-          throw new Error('Este e-mail não está autorizado como administrador.');
-        }
-        if (rec && rec.primeiro_acesso === true) {
-          showForcePassword(data.user.email);
-          return;
-        }
-        sessionStorage.removeItem(MFA_KEY);
-        await sendEmailOtp(data.user.email);
-        showStep2(data.user.email);
+        if (rec && rec.ativo === false) { await sb.auth.signOut(); throw new Error('Este usuário está desativado.'); }
+        if (!rec && !isAuthorizedByConfig(data.user.email)) { await sb.auth.signOut(); throw new Error('Este e-mail não está autorizado como administrador.'); }
+        if (rec && rec.primeiro_acesso === true) { showForcePassword(data.user.email); return; }
+        sessionStorage.removeItem(MFA_KEY); await sendEmailOtp(data.user.email); showStep2(data.user.email);
         showToast('Código/link 2FA enviado para o seu e-mail.');
-      } catch (err) {
-        $('loginError').textContent = err.message || 'Falha no login.';
-        $('loginError').classList.remove('hidden');
-      } finally {
-        btn.disabled = false;
-        btn.textContent = 'Continuar e enviar código 2FA';
-      }
+      } catch (err) { $('loginError').textContent = err.message || 'Falha no login.'; $('loginError').classList.remove('hidden'); }
+      finally { btn.disabled = false; btn.textContent = 'Continuar e enviar código 2FA'; }
     });
-
     $('forcePasswordForm').addEventListener('submit', async e => {
       e.preventDefault();
-      const p1 = $('newPasswordInput').value;
-      const p2 = $('confirmPasswordInput').value;
-      const btn = $('forcePwdSubmitBtn');
+      const p1 = $('newPasswordInput').value, p2 = $('confirmPasswordInput').value, btn = $('forcePwdSubmitBtn');
       $('forcePwdError').classList.add('hidden');
-      if (p1 !== p2) {
-        $('forcePwdError').textContent = 'As senhas não coincidem.';
-        $('forcePwdError').classList.remove('hidden');
-        return;
-      }
-      btn.disabled = true;
-      btn.textContent = 'Atualizando senha...';
+      if (p1 !== p2) { $('forcePwdError').textContent = 'As senhas não coincidem.'; $('forcePwdError').classList.remove('hidden'); return; }
+      btn.disabled = true; btn.textContent = 'Atualizando senha...';
       try {
-        const { error } = await sb.auth.updateUser({ password: p1 });
-        if (error) throw error;
-
+        const { error } = await sb.auth.updateUser({ password: p1 }); if (error) throw error;
         await sb.from(USR_TABLE).update({ primeiro_acesso: false }).ilike('email', pendingEmail);
-        const local = JSON.parse(localStorage.getItem(USR_KEY) || '[]').map(u =>
-          String(u.email || '').toLowerCase() === pendingEmail.toLowerCase() ? { ...u, primeiro_acesso: false } : u
-        );
+        const local = JSON.parse(localStorage.getItem(USR_KEY) || '[]').map(u => String(u.email || '').toLowerCase() === pendingEmail.toLowerCase() ? { ...u, primeiro_acesso: false } : u);
         localStorage.setItem(USR_KEY, JSON.stringify(local));
-
-        sessionStorage.removeItem(MFA_KEY);
-        await sendEmailOtp(pendingEmail);
-        showStep2(pendingEmail);
+        sessionStorage.removeItem(MFA_KEY); await sendEmailOtp(pendingEmail); showStep2(pendingEmail);
         showToast('Senha atualizada! Código/link 2FA enviado.');
-      } catch (err) {
-        $('forcePwdError').textContent = err.message || 'Erro ao atualizar senha.';
-        $('forcePwdError').classList.remove('hidden');
-      } finally {
-        btn.disabled = false;
-        btn.textContent = 'Salvar nova senha e enviar 2FA';
-      }
+      } catch (err) { $('forcePwdError').textContent = err.message || 'Erro ao atualizar senha.'; $('forcePwdError').classList.remove('hidden'); }
+      finally { btn.disabled = false; btn.textContent = 'Salvar nova senha e enviar 2FA'; }
     });
-
-    $('cancelForcePwdBtn').addEventListener('click', async () => {
-      sessionStorage.removeItem(MFA_KEY);
-      if (hasSupabase) { try { await sb.auth.signOut(); } catch {} }
-      showStep1();
-    });
-
+    $('cancelForcePwdBtn').addEventListener('click', async () => { sessionStorage.removeItem(MFA_KEY); if (hasSupabase) { try { await sb.auth.signOut(); } catch {} } showStep1(); });
     $('otpForm').addEventListener('submit', async e => {
       e.preventDefault();
-      const token = $('otpInput').value.trim();
-      const btn = $('otpSubmitBtn');
-      $('otpError').classList.add('hidden');
-      btn.disabled = true;
-      btn.textContent = 'Verificando...';
+      const token = $('otpInput').value.trim(), btn = $('otpSubmitBtn');
+      $('otpError').classList.add('hidden'); btn.disabled = true; btn.textContent = 'Verificando...';
       try {
-        const { data, error } = await sb.auth.verifyOtp({
-          email: pendingEmail,
-          token,
-          type: 'email'
-        });
-        if (error) throw error;
+        const { data, error } = await sb.auth.verifyOtp({ email: pendingEmail, token, type: 'email' }); if (error) throw error;
         const userEmail = data.user?.email || pendingEmail;
-        sessionStorage.setItem(MFA_KEY, userEmail);
-        enterAdmin(userEmail);
-        showToast('2FA confirmado! Bem-vindo.');
-      } catch (err) {
-        $('otpError').textContent = err.message || 'Código inválido ou expirado.';
-        $('otpError').classList.remove('hidden');
-      } finally {
-        btn.disabled = false;
-        btn.textContent = 'Confirmar código e entrar';
-      }
+        sessionStorage.setItem(MFA_KEY, userEmail); enterAdmin(userEmail); showToast('2FA confirmado! Bem-vindo.');
+      } catch (err) { $('otpError').textContent = err.message || 'Código inválido ou expirado.'; $('otpError').classList.remove('hidden'); }
+      finally { btn.disabled = false; btn.textContent = 'Confirmar código e entrar'; }
     });
-
     $('resendOtpBtn').addEventListener('click', async () => {
       if (!pendingEmail) return;
-      try {
-        await sendEmailOtp(pendingEmail);
-        showToast('Novo código/link enviado para ' + pendingEmail);
-      } catch (err) {
-        $('otpError').textContent = err.message || 'Erro ao reenviar código.';
-        $('otpError').classList.remove('hidden');
-      }
+      try { await sendEmailOtp(pendingEmail); showToast('Novo código/link enviado para ' + pendingEmail); }
+      catch (err) { $('otpError').textContent = err.message || 'Erro ao reenviar código.'; $('otpError').classList.remove('hidden'); }
     });
-
-    $('backLoginBtn').addEventListener('click', () => {
-      sessionStorage.removeItem(MFA_KEY);
-      showStep1();
-    });
-
-    $('logoutBtn').addEventListener('click', async () => {
-      sessionStorage.removeItem(MFA_KEY);
-      if (hasSupabase) { try { await sb.auth.signOut(); } catch {} }
-      location.reload();
-    });
+    $('backLoginBtn').addEventListener('click', () => { sessionStorage.removeItem(MFA_KEY); showStep1(); });
+    $('logoutBtn').addEventListener('click', async () => { sessionStorage.removeItem(MFA_KEY); if (hasSupabase) { try { await sb.auth.signOut(); } catch {} } location.reload(); });
 
     // ================= USUÁRIOS ADMIN =================
     function gerarSenhaTemporaria() {
@@ -914,104 +787,45 @@
       for (let i = 0; i < 9; i++) pass += chars[Math.floor(Math.random() * chars.length)];
       return pass;
     }
-
     async function loadUsuarios() {
       let local = [];
       try { local = JSON.parse(localStorage.getItem(USR_KEY) || '[]'); } catch {}
       if (hasSupabase) {
         try {
           const { data, error } = await sb.from(USR_TABLE).select('*').order('created_at', { ascending: false });
-          if (!error && Array.isArray(data)) {
-            usuarios = data;
-            localStorage.setItem(USR_KEY, JSON.stringify(usuarios));
-            renderUsuarios();
-            return;
-          }
+          if (!error && Array.isArray(data)) { usuarios = data; localStorage.setItem(USR_KEY, JSON.stringify(usuarios)); renderUsuarios(); return; }
         } catch {}
       }
-      usuarios = local;
-      renderUsuarios();
+      usuarios = local; renderUsuarios();
     }
-
     $('userForm').addEventListener('submit', async e => {
       e.preventDefault();
-      const nome = $('usrNome').value.trim();
-      const email = $('usrEmail').value.trim().toLowerCase();
-      const perfil = $('usrPerfil').value;
-      const senhaTemp = gerarSenhaTemporaria();
-
-      const novo = {
-        id: 'usr_' + Date.now(),
-        nome,
-        email,
-        perfil,
-        ativo: true,
-        primeiro_acesso: true
-      };
-
+      const nome = $('usrNome').value.trim(), email = $('usrEmail').value.trim().toLowerCase(), perfil = $('usrPerfil').value, senhaTemp = gerarSenhaTemporaria();
+      const novo = { id: 'usr_' + Date.now(), nome, email, perfil, ativo: true, primeiro_acesso: true };
       if (hasSupabase) {
-        const { data, error } = await sb.from(USR_TABLE)
-          .upsert([{ nome, email, perfil, ativo: true, primeiro_acesso: true }], { onConflict: 'email' })
-          .select()
-          .maybeSingle();
+        const { data, error } = await sb.from(USR_TABLE).upsert([{ nome, email, perfil, ativo: true, primeiro_acesso: true }], { onConflict: 'email' }).select().maybeSingle();
         if (error) return showToast('Erro ao salvar usuário: ' + error.message, 'Erro');
         if (data) novo.id = data.id;
       }
-
       usuarios = [novo, ...usuarios.filter(u => u.email.toLowerCase() !== email)];
       localStorage.setItem(USR_KEY, JSON.stringify(usuarios));
-
-      const adminUrl = getAdminRedirectUrl();
-      $('tempInviteText').value =
-        `Acesso ao Painel Admin — RM Sabores & Festa\n` +
-        `Link: ${adminUrl}\n` +
-        `E-mail: ${email}\n` +
-        `Senha temporária: ${senhaTemp}\n` +
-        `No 1.º acesso será obrigatório trocar a senha e confirmar o 2FA por e-mail.`;
-      $('tempInviteBox').classList.remove('hidden');
-      $('userForm').reset();
-      renderUsuarios();
-      showToast('Usuário cadastrado! Copie a senha temporária.');
+      $('tempInviteText').value = `Acesso ao Painel Admin — RM Sabores & Festa\nLink: ${getAdminRedirectUrl()}\nE-mail: ${email}\nSenha temporária: ${senhaTemp}\nNo 1.º acesso será obrigatório trocar a senha e confirmar o 2FA por e-mail.`;
+      $('tempInviteBox').classList.remove('hidden'); $('userForm').reset(); renderUsuarios(); showToast('Usuário cadastrado! Copie a senha temporária.');
     });
-
-    function copiarConvite() {
-      navigator.clipboard.writeText($('tempInviteText').value).then(() => showToast('Convite copiado!'));
-    }
-
+    function copiarConvite() { navigator.clipboard.writeText($('tempInviteText').value).then(() => showToast('Convite copiado!')); }
     async function toggleUsuarioAtivo(id, ativo) {
-      if (hasSupabase) {
-        const { error } = await sb.from(USR_TABLE).update({ ativo }).eq('id', id);
-        if (error) return showToast('Erro: ' + error.message, 'Erro');
-      }
-      usuarios = usuarios.map(u => u.id === id ? { ...u, ativo } : u);
-      localStorage.setItem(USR_KEY, JSON.stringify(usuarios));
-      renderUsuarios();
+      if (hasSupabase) { const { error } = await sb.from(USR_TABLE).update({ ativo }).eq('id', id); if (error) return showToast('Erro: ' + error.message, 'Erro'); }
+      usuarios = usuarios.map(u => u.id === id ? { ...u, ativo } : u); localStorage.setItem(USR_KEY, JSON.stringify(usuarios)); renderUsuarios();
     }
-
     async function resetPrimeiroAcesso(id) {
-      if (hasSupabase) {
-        const { error } = await sb.from(USR_TABLE).update({ primeiro_acesso: true }).eq('id', id);
-        if (error) return showToast('Erro: ' + error.message, 'Erro');
-      }
-      usuarios = usuarios.map(u => u.id === id ? { ...u, primeiro_acesso: true } : u);
-      localStorage.setItem(USR_KEY, JSON.stringify(usuarios));
-      renderUsuarios();
-      showToast('Troca de senha exigida no próximo acesso.');
+      if (hasSupabase) { const { error } = await sb.from(USR_TABLE).update({ primeiro_acesso: true }).eq('id', id); if (error) return showToast('Erro: ' + error.message, 'Erro'); }
+      usuarios = usuarios.map(u => u.id === id ? { ...u, primeiro_acesso: true } : u); localStorage.setItem(USR_KEY, JSON.stringify(usuarios)); renderUsuarios(); showToast('Troca de senha exigida no próximo acesso.');
     }
-
     async function deleteUsuario(id) {
-      const ok = await showConfirm('Excluir este usuário admin?', 'Excluir usuário', 'Sim, excluir');
-      if (!ok) return;
-      if (hasSupabase) {
-        const { error } = await sb.from(USR_TABLE).delete().eq('id', id);
-        if (error) return showToast('Erro: ' + error.message, 'Erro');
-      }
-      usuarios = usuarios.filter(u => u.id !== id);
-      localStorage.setItem(USR_KEY, JSON.stringify(usuarios));
-      renderUsuarios();
-      showToast('Usuário removido.');
+      const ok = await showConfirm('Excluir este usuário admin?', 'Excluir usuário', 'Sim, excluir'); if (!ok) return;
+      if (hasSupabase) { const { error } = await sb.from(USR_TABLE).delete().eq('id', id); if (error) return showToast('Erro: ' + error.message, 'Erro'); }
+      usuarios = usuarios.filter(u => u.id !== id); localStorage.setItem(USR_KEY, JSON.stringify(usuarios)); renderUsuarios(); showToast('Usuário removido.');
     }
-
     function renderUsuarios() {
       if (!$('usuariosList')) return;
       $('usuariosList').innerHTML = usuarios.length ? usuarios.map(u => `
@@ -1035,7 +849,7 @@
       lucide.createIcons();
     }
 
-    // ================= VITRINE CRUD + AGRUPAMENTO POR CATEGORIA / SUBCATEGORIA =================
+    // ================= VITRINE CRUD + CATEGORIA / SUBCATEGORIA =================
     async function loadProdutos() {
       if (hasSupabase) {
         const { data, error } = await sb.from(PROD_TABLE).select('*').order('created_at', { ascending: false });
@@ -1046,7 +860,6 @@
       }
       renderVitrine();
     }
-
     async function uploadImage(file) {
       if (!file) return null;
       const optimized = await prepareUploadImage(file, 1280);
@@ -1059,114 +872,56 @@
       }
       return await fileToBase64(optimized);
     }
-
     $('prodFile').addEventListener('change', async e => {
-      const f = e.target.files[0];
-      if (!f) return;
-      $('imagePreview').src = await fileToBase64(f);
-      $('imagePreviewBox').classList.remove('hidden');
+      const f = e.target.files[0]; if (!f) return;
+      $('imagePreview').src = await fileToBase64(f); $('imagePreviewBox').classList.remove('hidden');
     });
-
     $('prodImageUrl').addEventListener('input', e => {
       const val = e.target.value.trim();
-      if (val) {
-        $('imagePreview').src = val;
-        $('imagePreviewBox').classList.remove('hidden');
-      }
+      if (val) { $('imagePreview').src = val; $('imagePreviewBox').classList.remove('hidden'); }
     });
-
     $('productForm').addEventListener('submit', async e => {
       e.preventDefault();
-      const btn = $('saveBtn');
-      btn.disabled = true;
-      btn.textContent = 'Salvando...';
+      const btn = $('saveBtn'); btn.disabled = true; btn.textContent = 'Salvando...';
       try {
-        const id = $('prodId').value;
-        const file = $('prodFile').files[0];
+        const id = $('prodId').value, file = $('prodFile').files[0];
         let imagem_url = $('prodImageUrl').value.trim();
         if (file) imagem_url = await uploadImage(file);
-
-        const cat = $('prodCategoria').value.trim();
-        const sub = $('prodSubcategoria').value.trim();
-        const categoriaFull = sub ? `${cat} > ${sub}` : cat;
-
+        const cat = $('prodCategoria').value.trim(), sub = $('prodSubcategoria').value.trim();
         const payload = {
-          divisao: $('prodDivisao').value,
-          categoria: categoriaFull,
-          nome: $('prodNome').value.trim(),
-          descricao: $('prodDescricao').value.trim(),
-          preco: $('prodPreco').value.trim() || 'Sob consulta',
-          status: $('prodStatus').value,
-          imagem_url: imagem_url || ''
+          divisao: $('prodDivisao').value, categoria: sub ? `${cat} > ${sub}` : cat,
+          nome: $('prodNome').value.trim(), descricao: $('prodDescricao').value.trim(),
+          preco: $('prodPreco').value.trim() || 'Sob consulta', status: $('prodStatus').value, imagem_url: imagem_url || ''
         };
-
         if (hasSupabase) {
-          const res = id
-            ? await sb.from(PROD_TABLE).update(payload).eq('id', id)
-            : await sb.from(PROD_TABLE).insert([payload]);
+          const res = id ? await sb.from(PROD_TABLE).update(payload).eq('id', id) : await sb.from(PROD_TABLE).insert([payload]);
           if (res.error) throw res.error;
         } else {
           if (id) produtos = produtos.map(p => p.id === id ? { ...p, ...payload } : p);
           else produtos.unshift({ id: 'loc_' + Date.now(), ...payload });
           localStorage.setItem(LOCAL_KEY, JSON.stringify(produtos));
         }
-
-        resetForm();
-        await loadProdutos();
-        showToast(id ? 'Produto atualizado!' : 'Produto cadastrado!');
-      } catch (err) {
-        showToast(err.message || 'Erro ao salvar.', 'Erro');
-      } finally {
-        btn.disabled = false;
-        btn.innerHTML = '<i data-lucide="save" class="w-4 h-4"></i> Salvar Produto';
-        lucide.createIcons();
-      }
+        resetForm(); await loadProdutos(); showToast(id ? 'Produto atualizado!' : 'Produto cadastrado!');
+      } catch (err) { showToast(err.message || 'Erro ao salvar.', 'Erro'); }
+      finally { btn.disabled = false; btn.innerHTML = '<i data-lucide="save" class="w-4 h-4"></i> Salvar Produto'; lucide.createIcons(); }
     });
-
     function editProduto(id) {
-      const p = produtos.find(x => x.id === id);
-      if (!p) return;
+      const p = produtos.find(x => x.id === id); if (!p) return;
       const { cat, sub } = splitCat(p.categoria);
-      $('prodId').value = p.id;
-      $('prodDivisao').value = p.divisao;
-      $('prodCategoria').value = cat;
-      $('prodSubcategoria').value = sub;
-      $('prodNome').value = p.nome;
-      $('prodDescricao').value = p.descricao || '';
-      $('prodPreco').value = p.preco || '';
-      $('prodStatus').value = p.status || 'ativo';
-      $('prodImageUrl').value = p.imagem_url || '';
-      if (p.imagem_url) {
-        $('imagePreview').src = p.imagem_url;
-        $('imagePreviewBox').classList.remove('hidden');
-      }
-      $('formTitle').textContent = 'Editar Produto';
-      $('cancelEditBtn').classList.remove('hidden');
+      $('prodId').value = p.id; $('prodDivisao').value = p.divisao; $('prodCategoria').value = cat; $('prodSubcategoria').value = sub;
+      $('prodNome').value = p.nome; $('prodDescricao').value = p.descricao || ''; $('prodPreco').value = p.preco || '';
+      $('prodStatus').value = p.status || 'ativo'; $('prodImageUrl').value = p.imagem_url || '';
+      if (p.imagem_url) { $('imagePreview').src = p.imagem_url; $('imagePreviewBox').classList.remove('hidden'); }
+      $('formTitle').textContent = 'Editar Produto'; $('cancelEditBtn').classList.remove('hidden');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
-
     async function deleteProduto(id) {
-      const ok = await showConfirm('Deseja realmente excluir este item?', 'Excluir produto', 'Sim, excluir');
-      if (!ok) return;
-      if (hasSupabase) {
-        const { error } = await sb.from(PROD_TABLE).delete().eq('id', id);
-        if (error) return showToast('Erro ao excluir: ' + error.message, 'Erro');
-      } else {
-        produtos = produtos.filter(p => p.id !== id);
-        localStorage.setItem(LOCAL_KEY, JSON.stringify(produtos));
-      }
-      await loadProdutos();
-      showToast('Item removido.');
+      const ok = await showConfirm('Deseja realmente excluir este item?', 'Excluir produto', 'Sim, excluir'); if (!ok) return;
+      if (hasSupabase) { const { error } = await sb.from(PROD_TABLE).delete().eq('id', id); if (error) return showToast('Erro ao excluir: ' + error.message, 'Erro'); }
+      else { produtos = produtos.filter(p => p.id !== id); localStorage.setItem(LOCAL_KEY, JSON.stringify(produtos)); }
+      await loadProdutos(); showToast('Item removido.');
     }
-
-    function resetForm() {
-      $('productForm').reset();
-      $('prodId').value = '';
-      $('imagePreviewBox').classList.add('hidden');
-      $('formTitle').textContent = 'Novo Produto';
-      $('cancelEditBtn').classList.add('hidden');
-    }
-
+    function resetForm() { $('productForm').reset(); $('prodId').value = ''; $('imagePreviewBox').classList.add('hidden'); $('formTitle').textContent = 'Novo Produto'; $('cancelEditBtn').classList.add('hidden'); }
     $('cancelEditBtn').addEventListener('click', resetForm);
     document.querySelectorAll('.filter-btn').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -1181,37 +936,18 @@
     $('searchInput').addEventListener('input', renderVitrine);
 
     function updateVitrineFilterOptions(baseList) {
-      const catSel = $('catFilterSelect');
-      const subSel = $('subFilterSelect');
+      const catSel = $('catFilterSelect'), subSel = $('subFilterSelect');
       if (!catSel || !subSel) return;
-
-      const selectedCat = catSel.value;
-      const selectedSub = subSel.value;
-
+      const selectedCat = catSel.value, selectedSub = subSel.value;
       const cats = [...new Set(baseList.map(p => splitCat(p.categoria).cat || 'Sem categoria'))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
-      catSel.innerHTML = `<option value="">Todas as categorias (${cats.length})</option>` +
-        cats.map(c => `<option value="${esc(c)}" ${c === selectedCat ? 'selected' : ''}>${esc(c)}</option>`).join('');
-
+      catSel.innerHTML = `<option value="">Todas as categorias (${cats.length})</option>` + cats.map(c => `<option value="${esc(c)}" ${c === selectedCat ? 'selected' : ''}>${esc(c)}</option>`).join('');
       const activeCat = catSel.value;
-      const subSource = activeCat
-        ? baseList.filter(p => (splitCat(p.categoria).cat || 'Sem categoria') === activeCat)
-        : baseList;
+      const subSource = activeCat ? baseList.filter(p => (splitCat(p.categoria).cat || 'Sem categoria') === activeCat) : baseList;
       const subs = [...new Set(subSource.map(p => splitCat(p.categoria).sub || 'Geral'))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
-      subSel.innerHTML = `<option value="">Todas as subcategorias (${subs.length})</option>` +
-        subs.map(s => `<option value="${esc(s)}" ${s === selectedSub ? 'selected' : ''}>${esc(s)}</option>`).join('');
+      subSel.innerHTML = `<option value="">Todas as subcategorias (${subs.length})</option>` + subs.map(s => `<option value="${esc(s)}" ${s === selectedSub ? 'selected' : ''}>${esc(s)}</option>`).join('');
     }
-
-    function onCatFilterChange() {
-      if ($('subFilterSelect')) $('subFilterSelect').value = '';
-      renderVitrine();
-    }
-
-    function toggleAllCatGroups(open) {
-      document.querySelectorAll('#productsGrid details[data-cat-group]').forEach(el => {
-        el.open = open;
-      });
-    }
-
+    function onCatFilterChange() { if ($('subFilterSelect')) $('subFilterSelect').value = ''; renderVitrine(); }
+    function toggleAllCatGroups(open) { document.querySelectorAll('#productsGrid details[data-cat-group]').forEach(el => { el.open = open; }); }
     function renderProdutoCard(p) {
       return `
         <article class="bg-white rounded-2xl border border-rosa/30 overflow-hidden flex flex-col">
@@ -1235,59 +971,39 @@
           </div>
         </article>`;
     }
-
     function renderVitrine() {
       const q = $('searchInput').value.trim().toLowerCase();
       $('kpiTotal').textContent = produtos.length;
       $('kpiSabores').textContent = produtos.filter(p => p.divisao === 'sabores').length;
       $('kpiFesta').textContent = produtos.filter(p => p.divisao === 'festa').length;
       $('kpiDestaque').textContent = produtos.filter(p => p.status === 'destaque').length;
-
       const byDiv = produtos.filter(p => currentFilter === 'todos' || p.divisao === currentFilter);
       updateVitrineFilterOptions(byDiv);
-
-      const catFilter = $('catFilterSelect')?.value || '';
-      const subFilter = $('subFilterSelect')?.value || '';
-
+      const catFilter = $('catFilterSelect')?.value || '', subFilter = $('subFilterSelect')?.value || '';
       const list = byDiv.filter(p => {
         const { cat, sub } = splitCat(p.categoria);
-        const cName = cat || 'Sem categoria';
-        const sName = sub || 'Geral';
-        const matchText = !q || `${p.nome} ${p.categoria} ${p.descricao}`.toLowerCase().includes(q);
-        const matchCat = !catFilter || cName === catFilter;
-        const matchSub = !subFilter || sName === subFilter;
-        return matchText && matchCat && matchSub;
+        const cName = cat || 'Sem categoria', sName = sub || 'Geral';
+        return (!q || `${p.nome} ${p.categoria} ${p.descricao}`.toLowerCase().includes(q)) && (!catFilter || cName === catFilter) && (!subFilter || sName === subFilter);
       });
-
       $('emptyState').classList.toggle('hidden', list.length > 0);
-      if (!list.length) {
-        $('productsGrid').innerHTML = '';
-        return;
-      }
-
+      if (!list.length) { $('productsGrid').innerHTML = ''; return; }
       const tree = {};
       list.forEach(p => {
         const { cat, sub } = splitCat(p.categoria);
-        const cName = cat || 'Sem categoria';
-        const sName = sub || 'Geral';
+        const cName = cat || 'Sem categoria', sName = sub || 'Geral';
         if (!tree[cName]) tree[cName] = {};
         if (!tree[cName][sName]) tree[cName][sName] = [];
         tree[cName][sName].push(p);
       });
-
       const catNames = Object.keys(tree).sort((a, b) => a.localeCompare(b, 'pt-BR'));
       $('productsGrid').innerHTML = catNames.map(catName => {
         const subsMap = tree[catName];
         const subNames = Object.keys(subsMap).sort((a, b) => a.localeCompare(b, 'pt-BR'));
         const totalCat = subNames.reduce((acc, s) => acc + subsMap[s].length, 0);
-
         return `
           <details data-cat-group open class="bg-white/70 rounded-2xl border border-rosa/40 overflow-hidden">
             <summary class="cursor-pointer list-none px-4 py-3 bg-white flex items-center justify-between gap-2 border-b border-rosa/20 hover:bg-creme/60">
-              <div class="flex items-center gap-2">
-                <i data-lucide="folder" class="w-4 h-4 text-dourado"></i>
-                <h3 class="font-serif text-lg font-bold text-cafe">${esc(catName)}</h3>
-              </div>
+              <div class="flex items-center gap-2"><i data-lucide="folder" class="w-4 h-4 text-dourado"></i><h3 class="font-serif text-lg font-bold text-cafe">${esc(catName)}</h3></div>
               <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-rosa/25 text-cafeDark">${totalCat} ${totalCat === 1 ? 'item' : 'itens'}</span>
             </summary>
             <div class="p-4 space-y-4">
@@ -1297,16 +1013,12 @@
                     <span class="text-xs font-semibold uppercase tracking-wide text-cafe/80">${esc(subName)}</span>
                     <span class="text-[11px] text-cafe/60">${subsMap[subName].length}</span>
                   </div>
-                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    ${subsMap[subName].map(renderProdutoCard).join('')}
-                  </div>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">${subsMap[subName].map(renderProdutoCard).join('')}</div>
                 </div>
               `).join('')}
             </div>
-          </details>
-        `;
+          </details>`;
       }).join('');
-
       lucide.createIcons();
     }
 
@@ -1314,207 +1026,105 @@
     function avaliarFaltasComEstoque(itens) {
       const lembretes = [];
       (itens || []).forEach(it => {
-        const nome = String(it.nome || '').trim();
-        const qtd = Number(it.qtd || it.quantidade || 1);
+        const nome = String(it.nome || '').trim(), qtd = Number(it.qtd || it.quantidade || 1);
         const est = E.items.find(x => String(x.nome || '').toLowerCase() === nome.toLowerCase());
-        const disp = est ? Number(est.qtd || 0) : 0;
-        const falta = Math.max(0, +(qtd - disp).toFixed(3));
+        const disp = est ? Number(est.qtd || 0) : 0, falta = Math.max(0, +(qtd - disp).toFixed(3));
         if (!est || falta > 0) {
-          lembretes.push({
-            id: 'lem_' + Math.random().toString(36).slice(2, 8),
-            itemNome: est ? est.nome : nome,
-            unidade: est ? (est.unid || 'un') : 'un',
-            qtdPedida: qtd,
-            qtdDisponivel: disp,
-            qtdFaltante: falta > 0 ? falta : qtd,
-            motivo: !est ? 'Não cadastrado no estoque' : 'Estoque abaixo do pedido',
-            resolvido: false
-          });
+          lembretes.push({ id: 'lem_' + Math.random().toString(36).slice(2, 8), itemNome: est ? est.nome : nome, unidade: est ? (est.unid || 'un') : 'un', qtdPedida: qtd, qtdDisponivel: disp, qtdFaltante: falta > 0 ? falta : qtd, motivo: !est ? 'Não cadastrado no estoque' : 'Estoque abaixo do pedido', resolvido: false });
         }
       });
       return lembretes;
     }
-
     async function loadPedidos() {
-      let localList = [];
-      try { localList = JSON.parse(localStorage.getItem(PED_KEY) || '[]'); } catch {}
-
+      let localList = []; try { localList = JSON.parse(localStorage.getItem(PED_KEY) || '[]'); } catch {}
       if (hasSupabase) {
         try {
           const { data, error } = await sb.from(PED_TABLE).select('*').order('created_at', { ascending: false });
-          if (!error && Array.isArray(data)) {
-            const map = new Map();
-            [...data, ...localList].forEach(p => map.set(p.id, p));
-            pedidos = Array.from(map.values());
-            renderPedidos();
-            return;
-          }
+          if (!error && Array.isArray(data)) { const map = new Map(); [...data, ...localList].forEach(p => map.set(p.id, p)); pedidos = Array.from(map.values()); renderPedidos(); return; }
         } catch {}
       }
-      pedidos = localList;
-      renderPedidos();
+      pedidos = localList; renderPedidos();
     }
-
-    function salvarPedidosLocal() {
-      localStorage.setItem(PED_KEY, JSON.stringify(pedidos));
-      renderPedidos();
-    }
-
+    function salvarPedidosLocal() { localStorage.setItem(PED_KEY, JSON.stringify(pedidos)); renderPedidos(); }
     async function recalcularTodosPedidos() {
       pedidos = pedidos.map(p => ['entregue', 'cancelado'].includes(p.status) ? p : { ...p, lembretes_falta: avaliarFaltasComEstoque(p.itens) });
       salvarPedidosLocal();
-      if (hasSupabase) {
-        for (const p of pedidos.filter(x => !['entregue', 'cancelado'].includes(x.status))) {
-          try { await sb.from(PED_TABLE).update({ lembretes_falta: p.lembretes_falta }).eq('id', p.id); } catch {}
-        }
-      }
+      if (hasSupabase) { for (const p of pedidos.filter(x => !['entregue', 'cancelado'].includes(x.status))) { try { await sb.from(PED_TABLE).update({ lembretes_falta: p.lembretes_falta }).eq('id', p.id); } catch {} } }
       showToast('Lembretes revalidados com o estoque atual.');
     }
-
     async function confirmarCancelamentoPedido(id) {
-      const ped = pedidos.find(p => p.id === id);
-      if (!ped) return;
-      const ok = await showConfirm(
-        `Tem certeza que deseja cancelar o pedido ${ped.codigo} (${ped.cliente_nome || 'Cliente'})?`,
-        'Cancelar pedido',
-        'Sim, cancelar'
-      );
+      const ped = pedidos.find(p => p.id === id); if (!ped) return;
+      const ok = await showConfirm(`Tem certeza que deseja cancelar o pedido ${ped.codigo} (${ped.cliente_nome || 'Cliente'})?`, 'Cancelar pedido', 'Sim, cancelar');
       if (ok) await alterarStatusPedido(id, 'cancelado');
     }
-
     async function alterarStatusPedido(id, novoStatus) {
-      const ped = pedidos.find(p => p.id === id);
-      if (!ped) return;
+      const ped = pedidos.find(p => p.id === id); if (!ped) return;
       if (novoStatus === 'entregue' && ped.status !== 'entregue') {
-        (ped.itens || []).forEach(it => {
-          const est = E.items.find(x => String(x.nome || '').toLowerCase() === String(it.nome || '').toLowerCase());
-          if (est) est.qtd = Math.max(0, +(est.qtd - Number(it.qtd || 1)).toFixed(3));
-        });
+        (ped.itens || []).forEach(it => { const est = E.items.find(x => String(x.nome || '').toLowerCase() === String(it.nome || '').toLowerCase()); if (est) est.qtd = Math.max(0, +(est.qtd - Number(it.qtd || 1)).toFixed(3)); });
         saveEstoque();
       }
       ped.status = novoStatus;
-      ped.lembretes_falta = ['entregue', 'cancelado'].includes(novoStatus)
-        ? []
-        : avaliarFaltasComEstoque(ped.itens);
+      ped.lembretes_falta = ['entregue', 'cancelado'].includes(novoStatus) ? [] : avaliarFaltasComEstoque(ped.itens);
       salvarPedidosLocal();
-      if (hasSupabase) {
-        const { error } = await sb
-          .from(PED_TABLE)
-          .update({ status: novoStatus, lembretes_falta: ped.lembretes_falta })
-          .eq('id', id);
-        if (error) return showToast('Erro ao atualizar no Supabase: ' + error.message, 'Erro');
-      }
+      if (hasSupabase) { const { error } = await sb.from(PED_TABLE).update({ status: novoStatus, lembretes_falta: ped.lembretes_falta }).eq('id', id); if (error) return showToast('Erro ao atualizar no Supabase: ' + error.message, 'Erro'); }
       showToast(`Pedido ${ped.codigo} atualizado para ${novoStatus}.`);
     }
-
     function resolverLembrete(pedidoId, lembreteId) {
-      const ped = pedidos.find(p => p.id === pedidoId);
-      if (!ped) return;
+      const ped = pedidos.find(p => p.id === pedidoId); if (!ped) return;
       ped.lembretes_falta = (ped.lembretes_falta || []).map(l => l.id === lembreteId ? { ...l, resolvido: true } : l);
       salvarPedidosLocal();
     }
-
     function copiarTodosLembretes() {
       const linhas = [];
       pedidos.filter(p => !['entregue', 'cancelado'].includes(p.status)).forEach(p => {
-        (p.lembretes_falta || []).filter(l => !l.resolvido).forEach(l => {
-          linhas.push(`• [${p.codigo}] ${l.itemNome}: falta ${q2(l.qtdFaltante)} ${l.unidade} (pedido: ${q2(l.qtdPedida)}, estoque: ${q2(l.qtdDisponivel)})`);
-        });
+        (p.lembretes_falta || []).filter(l => !l.resolvido).forEach(l => linhas.push(`• [${p.codigo}] ${l.itemNome}: falta ${q2(l.qtdFaltante)} ${l.unidade} (pedido: ${q2(l.qtdPedida)}, estoque: ${q2(l.qtdDisponivel)})`));
       });
       if (!linhas.length) return showToast('Nenhum lembrete de falta pendente.');
       navigator.clipboard.writeText('Lembretes de Estoque — RM Sabores & Festa:\n\n' + linhas.join('\n')).then(() => showToast('Lembretes copiados!'));
     }
-
     function renderPedidos() {
       const ativos = pedidos.filter(p => !['entregue', 'cancelado'].includes(p.status));
       const lembretesAtivos = [];
-      ativos.forEach(p => {
-        (p.lembretes_falta || []).filter(l => !l.resolvido).forEach(l => {
-          lembretesAtivos.push({ ...l, pedidoId: p.id, codigo: p.codigo, cliente: p.cliente_nome });
-        });
-      });
-
-      $('badgePedidos').textContent = ativos.length;
-      $('pedKpiConfirmados').textContent = ativos.length;
-      $('pedKpiFaltas').textContent = lembretesAtivos.length;
-
+      ativos.forEach(p => (p.lembretes_falta || []).filter(l => !l.resolvido).forEach(l => lembretesAtivos.push({ ...l, pedidoId: p.id, codigo: p.codigo, cliente: p.cliente_nome })));
+      $('badgePedidos').textContent = ativos.length; $('pedKpiConfirmados').textContent = ativos.length; $('pedKpiFaltas').textContent = lembretesAtivos.length;
       $('lembretesBox').innerHTML = lembretesAtivos.length
-        ? lembretesAtivos.map(l => `
-            <div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs">
-              <div>
-                <b class="text-cafeDark">${esc(l.itemNome)}</b> — falta <b class="text-red-700">${q2(l.qtdFaltante)} ${esc(l.unidade)}</b>
-                <span class="text-cafe/70"> (Pedido ${esc(l.codigo)} · ${esc(l.cliente)} · Estoque: ${q2(l.qtdDisponivel)} · ${esc(l.motivo)})</span>
-              </div>
-              <button onclick="resolverLembrete('${l.pedidoId}','${l.id}')" class="px-2.5 py-1 rounded-lg bg-white border border-amber-400 text-cafeDark font-medium">
-                Marcar resolvido
-              </button>
-            </div>
-          `).join('')
+        ? lembretesAtivos.map(l => `<div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs"><div><b class="text-cafeDark">${esc(l.itemNome)}</b> — falta <b class="text-red-700">${q2(l.qtdFaltante)} ${esc(l.unidade)}</b><span class="text-cafe/70"> (Pedido ${esc(l.codigo)} · ${esc(l.cliente)} · Estoque: ${q2(l.qtdDisponivel)} · ${esc(l.motivo)})</span></div><button onclick="resolverLembrete('${l.pedidoId}','${l.id}')" class="px-2.5 py-1 rounded-lg bg-white border border-amber-400 text-cafeDark font-medium">Marcar resolvido</button></div>`).join('')
         : '<p class="text-xs text-emerald-700">Tudo certo: nenhum lembrete de falta pendente.</p>';
-
-      const badgeClass = st => {
-        if (st === 'entregue') return 'bg-emerald-100 text-emerald-800';
-        if (st === 'producao') return 'bg-amber-100 text-amber-800';
-        if (st === 'pausado') return 'bg-slate-200 text-slate-800';
-        if (st === 'cancelado') return 'bg-red-100 text-red-700';
-        return 'bg-rosa/30 text-cafeDark';
-      };
-
-      $('pedidosList').innerHTML = pedidos.length
-        ? pedidos.map(p => {
-            const faltas = (p.lembretes_falta || []).filter(l => !l.resolvido);
-            const fechado = ['entregue', 'cancelado'].includes(p.status);
-            return `
-              <article class="bg-white rounded-2xl p-4 border border-rosa/30 space-y-2.5">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                  <div>
-                    <span class="text-xs font-bold text-dourado">${esc(p.codigo)}</span>
-                    <b class="text-cafe ml-1.5">${esc(p.cliente_nome || 'Cliente')}</b>
-                    ${p.data_entrega ? `<span class="text-xs text-cafe/60 ml-2">Entrega: ${esc(p.data_entrega.split('-').reverse().join('/'))}</span>` : ''}
-                  </div>
-                  <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold ${badgeClass(p.status)}">${esc(p.status)}</span>
-                </div>
-                <p class="text-xs text-cafe/80">${(p.itens || []).map(i => `${i.qtd || 1}x ${esc(i.nome)}`).join(' · ')}</p>
-                ${p.observacoes ? `<p class="text-[11px] text-cafe/60 italic">Obs: ${esc(p.observacoes)}</p>` : ''}
-                ${faltas.length ? `<div class="p-2.5 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700"><b>Falta estoque:</b> ${faltas.map(f => `${esc(f.itemNome)} (${q2(f.qtdFaltante)} ${esc(f.unidade)})`).join(', ')}</div>` : ''}
-                <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-rosa/20">
-                  <b class="text-sm text-cafe">${R(p.total)}</b>
-                  <div class="flex flex-wrap gap-1.5">
-                    ${!fechado && p.status !== 'producao' ? `<button onclick="alterarStatusPedido('${p.id}','producao')" class="px-3 py-1.5 rounded-lg bg-amber-600 text-white text-xs font-semibold">${p.status === 'pausado' ? 'Retomar' : 'Iniciar produção'}</button>` : ''}
-                    ${!fechado && p.status !== 'pausado' ? `<button onclick="alterarStatusPedido('${p.id}','pausado')" class="px-3 py-1.5 rounded-lg bg-slate-600 text-white text-xs font-semibold">Pausar</button>` : ''}
-                    ${!fechado ? `<button onclick="alterarStatusPedido('${p.id}','entregue')" class="px-3 py-1.5 rounded-lg bg-emerald-700 text-white text-xs font-semibold">Marcar entregue</button>` : ''}
-                    ${!fechado ? `<button onclick="confirmarCancelamentoPedido('${p.id}')" class="px-3 py-1.5 rounded-lg bg-red-600 text-white text-xs font-semibold">Cancelar</button>` : ''}
-                  </div>
-                </div>
-              </article>
-            `;
-          }).join('')
-        : '<div class="bg-white rounded-2xl p-6 text-center text-xs text-cafe/60 border border-dashed border-rosa/40">Nenhum pedido confirmado ainda.</div>';
+      const badgeClass = st => st === 'entregue' ? 'bg-emerald-100 text-emerald-800' : st === 'producao' ? 'bg-amber-100 text-amber-800' : st === 'pausado' ? 'bg-slate-200 text-slate-800' : st === 'cancelado' ? 'bg-red-100 text-red-700' : 'bg-rosa/30 text-cafeDark';
+      $('pedidosList').innerHTML = pedidos.length ? pedidos.map(p => {
+        const faltas = (p.lembretes_falta || []).filter(l => !l.resolvido), fechado = ['entregue', 'cancelado'].includes(p.status);
+        return `
+          <article class="bg-white rounded-2xl p-4 border border-rosa/30 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div><span class="text-xs font-bold text-dourado">${esc(p.codigo)}</span><b class="text-cafe ml-1.5">${esc(p.cliente_nome || 'Cliente')}</b>${p.data_entrega ? `<span class="text-xs text-cafe/60 ml-2">Entrega: ${esc(p.data_entrega.split('-').reverse().join('/'))}</span>` : ''}</div>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold ${badgeClass(p.status)}">${esc(p.status)}</span>
+            </div>
+            <p class="text-xs text-cafe/80">${(p.itens || []).map(i => `${i.qtd || 1}x ${esc(i.nome)}`).join(' · ')}</p>
+            ${p.observacoes ? `<p class="text-[11px] text-cafe/60 italic">Obs: ${esc(p.observacoes)}</p>` : ''}
+            ${faltas.length ? `<div class="p-2.5 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700"><b>Falta estoque:</b> ${faltas.map(f => `${esc(f.itemNome)} (${q2(f.qtdFaltante)} ${esc(f.unidade)})`).join(', ')}</div>` : ''}
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-rosa/20">
+              <b class="text-sm text-cafe">${R(p.total)}</b>
+              <div class="flex flex-wrap gap-1.5">
+                ${!fechado && p.status !== 'producao' ? `<button onclick="alterarStatusPedido('${p.id}','producao')" class="px-3 py-1.5 rounded-lg bg-amber-600 text-white text-xs font-semibold">${p.status === 'pausado' ? 'Retomar' : 'Iniciar produção'}</button>` : ''}
+                ${!fechado && p.status !== 'pausado' ? `<button onclick="alterarStatusPedido('${p.id}','pausado')" class="px-3 py-1.5 rounded-lg bg-slate-600 text-white text-xs font-semibold">Pausar</button>` : ''}
+                ${!fechado ? `<button onclick="alterarStatusPedido('${p.id}','entregue')" class="px-3 py-1.5 rounded-lg bg-emerald-700 text-white text-xs font-semibold">Marcar entregue</button>` : ''}
+                ${!fechado ? `<button onclick="confirmarCancelamentoPedido('${p.id}')" class="px-3 py-1.5 rounded-lg bg-red-600 text-white text-xs font-semibold">Cancelar</button>` : ''}
+              </div>
+            </div>
+          </article>`;
+      }).join('') : '<div class="bg-white rounded-2xl p-6 text-center text-xs text-cafe/60 border border-dashed border-rosa/40">Nenhum pedido confirmado ainda.</div>';
     }
 
     // ================= ESTOQUE & COMPRAS =================
-    function loadEstoque() {
-      try {
-        const d = JSON.parse(localStorage.getItem(EST_KEY) || 'null');
-        if (d) E = Object.assign({ items: [], compras: [], notas: [] }, d);
-      } catch {}
-    }
-
-    function saveEstoque() {
-      localStorage.setItem(EST_KEY, JSON.stringify(E));
-      renderEstoque();
-    }
-
+    function loadEstoque() { try { const d = JSON.parse(localStorage.getItem(EST_KEY) || 'null'); if (d) E = Object.assign({ items: [], compras: [], notas: [] }, d); } catch {} }
+    function saveEstoque() { localStorage.setItem(EST_KEY, JSON.stringify(E)); renderEstoque(); }
     function eanOk(c) {
-      c = String(c || '');
-      if (!/^\d+$/.test(c) || ![8, 12, 13, 14].includes(c.length)) return false;
-      let sm = 0;
-      for (let k = 0; k < c.length - 1; k++) sm += (+c[c.length - 2 - k]) * (k % 2 === 0 ? 3 : 1);
+      c = String(c || ''); if (!/^\d+$/.test(c) || ![8, 12, 13, 14].includes(c.length)) return false;
+      let sm = 0; for (let k = 0; k < c.length - 1; k++) sm += (+c[c.length - 2 - k]) * (k % 2 === 0 ? 3 : 1);
       return (10 - sm % 10) % 10 === +c[c.length - 1];
     }
     function temCod(it, c) { return !!c && (it.cod === c || (it.cods || []).includes(c)); }
     function porEan(c) { return c ? E.items.find(i => temCod(i, c)) : null; }
-
     function addEstItem() {
       const nome = T('in'), q = N('iq'), p = N('ip'), v = T('iv'), cd = T('ic').replace(/[^0-9]/g, '');
       if (!nome) return showToast('Informe o nome do item.');
@@ -1534,41 +1144,29 @@
       ['in', 'iq', 'iu', 'ip', 'im', 'iv', 'ic'].forEach(id => { if ($(id)) $(id).value = ''; });
       saveEstoque();
     }
-
     function reporEst(id) {
-      const it = E.items.find(i => i.id === id);
-      const q = N('rq' + id), p = N('rp' + id) || it.preco, v = T('rv' + id);
+      const it = E.items.find(i => i.id === id), q = N('rq' + id), p = N('rp' + id) || it.preco, v = T('rv' + id);
       if (!q) return showToast('Informe a quantidade comprada.');
-      const antes = it.qtd; it.qtd += q; it.preco = p;
-      if (v && !(antes > 0 && it.val && it.val < v)) it.val = v;
+      const antes = it.qtd; it.qtd += q; it.preco = p; if (v && !(antes > 0 && it.val && it.val < v)) it.val = v;
       E.compras.push({ id: uid(), d: hoje(), v: q * p, n: it.nome, q, u: it.unid });
-      showToast('Estoque atualizado: ' + fq(it.qtd, it.unid));
-      saveEstoque();
+      showToast('Estoque atualizado: ' + fq(it.qtd, it.unid)); saveEstoque();
     }
-
     function baixarEst(id) {
-      const it = E.items.find(i => i.id === id);
-      const q = N('bq' + id);
+      const it = E.items.find(i => i.id === id), q = N('bq' + id);
       if (!q) return showToast('Informe a quantidade usada.');
       it.qtd = Math.max(0, +(it.qtd - q).toFixed(3));
-      showToast('Baixa registrada: ' + fq(it.qtd, it.unid) + ' restantes.');
-      saveEstoque();
+      showToast('Baixa registrada: ' + fq(it.qtd, it.unid) + ' restantes.'); saveEstoque();
     }
-
     async function delEst(id) {
-      const ok = await showConfirm('Remover este item do estoque?', 'Remover item', 'Sim, remover');
-      if (!ok) return;
-      E.items = E.items.filter(i => i.id !== id);
-      saveEstoque();
+      const ok = await showConfirm('Remover este item do estoque?', 'Remover item', 'Sim, remover'); if (!ok) return;
+      E.items = E.items.filter(i => i.id !== id); saveEstoque();
     }
-
     function numBR(s) {
       s = String(s).trim();
       if (s.includes(',')) return parseFloat(s.replace(/\./g, '').replace(',', '.')) || 0;
       if (/^\d{1,3}(\.\d{3})+$/.test(s)) return parseFloat(s.replace(/\./g, ''));
       return parseFloat(s) || 0;
     }
-
     function juntaItens(l) {
       const e = {}, n = {}, o = [];
       l.forEach(x => {
@@ -1576,18 +1174,14 @@
         let a = (x.ean && e[x.ean]) || n[nk];
         if (a) { a.tt += x.qtd * x.preco; a.qtd += x.qtd; a.n++; if (!a.ean && x.ean) a.ean = x.ean; }
         else { a = Object.assign({}, x, { tt: x.qtd * x.preco, n: 1 }); o.push(a); }
-        if (a.ean) e[a.ean] = a;
-        n[nk] = a;
+        if (a.ean) e[a.ean] = a; n[nk] = a;
       });
       return o.map(a => ({ ...a, preco: a.qtd > 0 ? Math.round(a.tt / a.qtd * 10000) / 10000 : a.preco, total: Math.round(a.tt * 100) / 100 }));
     }
-
     const SKIP = /(total|troco|dinheiro|cart[aã]o|cnpj|cpf|chave|protocolo|operador|valor pago|desconto|tribut|icms|pix|nfc|danfe|cupom|consumidor|s[eé]rie|autoriza|obrigad|qtd|c[oó]digo|descri[cç][aã]o|www|http|fone|endere[cç]o|recibo|forma de pag|d[eé]bito|cr[eé]dito|rua |avenida|bairro|cep\b|pagar|itens)/i;
-
     function parseNota(t) {
       const L = String(t).split(/\r?\n/).map(x => x.trim()).filter(Boolean), itens = [];
-      const mon = /\d{1,3}(?:\.\d{3})*,\d{2}|\d+,\d{2}/g;
-      const qx = /(\d+(?:[.,]\d+)?)\s*(un|und|unid|kg|g|lt|l|ml|pc|pct|pt|bd|cx|fr)?\s*[xX*]\s*(?:R\$\s*)?(\d+(?:[.,]\d+)?)/i;
+      const mon = /\d{1,3}(?:\.\d{3})*,\d{2}|\d+,\d{2}/g, qx = /(\d+(?:[.,]\d+)?)\s*(un|und|unid|kg|g|lt|l|ml|pc|pct|pt|bd|cx|fr)?\s*[xX*]\s*(?:R\$\s*)?(\d+(?:[.,]\d+)?)/i;
       let pend = '', pendCod = '', data = '';
       const d0 = String(t).match(/(\d{2})\/(\d{2})\/(\d{4})/); if (d0) data = `${d0[3]}-${d0[2]}-${d0[1]}`;
       const un = u => { u = (u || 'un').toLowerCase(); return u === 'lt' ? 'l' : /^(und|unid|pt|pct|pc|bd)$/.test(u) ? 'un' : u; };
@@ -1600,264 +1194,187 @@
         d = nm(d).replace(/\b(un|und|unid|kg|pc|cx|pct)$/i, '').trim();
         const nome = /[A-Za-zÀ-ú]{3}/.test(d) ? d : '';
         if (nome && q) { itens.push({ nome: tc(nome), qtd: numBR(q[1]), unid: un(q[2]), preco: numBR(q[3]), ean: cd }); pend = ''; return; }
-        if (nome && v.length) {
-          const pu = numBR(v.length > 1 ? v[v.length - 2] : v[0]), tt = numBR(v[v.length - 1]);
-          const qt = v.length > 1 && pu > 0 ? Math.round(tt / pu * 1000) / 1000 : 1;
-          itens.push({ nome: tc(nome), qtd: qt > 0 ? qt : 1, unid: 'un', preco: pu, ean: cd }); pend = ''; return;
-        }
+        if (nome && v.length) { const pu = numBR(v.length > 1 ? v[v.length - 2] : v[0]), tt = numBR(v[v.length - 1]), qt = v.length > 1 && pu > 0 ? Math.round(tt / pu * 1000) / 1000 : 1; itens.push({ nome: tc(nome), qtd: qt > 0 ? qt : 1, unid: 'un', preco: pu, ean: cd }); pend = ''; return; }
         if (!nome && q && pend) { itens.push({ nome: tc(pend), qtd: numBR(q[1]), unid: un(q[2]), preco: numBR(q[3]), ean: pendCod || cd }); pend = ''; return; }
         if (nome && !v.length) { pend = nome; pendCod = cd; }
       });
       return { itens: juntaItens(itens.filter(x => x.nome.length > 2 && x.qtd > 0 && x.preco > 0)), data };
     }
-
     function lerTextoNota() {
-      const txt = $('lt').value.trim();
-      if (txt.length < 10) return showToast('Cole o texto copiado do Google Lens.');
+      const txt = $('lt').value.trim(); if (txt.length < 10) return showToast('Cole o texto copiado do Google Lens.');
       const r = parseNota(txt);
-      if (!r.itens.length) {
-        $('scanArea').innerHTML = '<div class="p-3 rounded-xl bg-amber-50 text-xs text-amber-800">Não encontrei itens no texto. Confira se copiou a nota inteira.</div>';
-        return;
-      }
+      if (!r.itens.length) { $('scanArea').innerHTML = '<div class="p-3 rounded-xl bg-amber-50 text-xs text-amber-800">Não encontrei itens no texto. Confira se copiou a nota inteira.</div>'; return; }
       scan = { lista: r.itens, data: r.data };
-      $('scanArea').innerHTML = `
-        <div class="space-y-2 mt-2">
-          ${r.itens.map((l, i) => `
-            <div class="p-2.5 rounded-xl border border-rosa/40 bg-creme/50 text-xs space-y-1.5">
-              <label class="flex items-center gap-1.5 font-semibold"><input type="checkbox" id="sk${i}" checked> Incluir</label>
-              <input id="sn${i}" value="${esc(l.nome)}" class="w-full px-2 py-1 rounded border border-rosa/40 bg-white" />
-              <div class="grid grid-cols-3 gap-1.5">
-                <input id="sq${i}" type="number" step="any" value="${l.qtd}" placeholder="Qtd" class="px-2 py-1 rounded border border-rosa/40 bg-white" />
-                <input id="su${i}" value="${esc(l.unid)}" placeholder="Unid" class="px-2 py-1 rounded border border-rosa/40 bg-white" />
-                <input id="sp${i}" type="number" step="any" value="${l.preco}" placeholder="R$ unit" class="px-2 py-1 rounded border border-rosa/40 bg-white" />
-              </div>
-              <input id="sv${i}" type="date" class="w-full px-2 py-1 rounded border border-rosa/40 bg-white" />
-            </div>
-          `).join('')}
-          <div class="flex gap-2">
-            <button onclick="salvarNota()" class="flex-1 py-2 rounded-xl bg-emerald-700 text-white text-xs font-semibold">Salvar itens no estoque</button>
-            <button onclick="$('scanArea').innerHTML='';scan={lista:null}" class="px-3 py-2 rounded-xl border border-rosa/40 text-xs">Cancelar</button>
-          </div>
-        </div>
-      `;
+      $('scanArea').innerHTML = `<div class="space-y-2 mt-2">${r.itens.map((l, i) => `<div class="p-2.5 rounded-xl border border-rosa/40 bg-creme/50 text-xs space-y-1.5"><label class="flex items-center gap-1.5 font-semibold"><input type="checkbox" id="sk${i}" checked> Incluir</label><input id="sn${i}" value="${esc(l.nome)}" class="w-full px-2 py-1 rounded border border-rosa/40 bg-white" /><div class="grid grid-cols-3 gap-1.5"><input id="sq${i}" type="number" step="any" value="${l.qtd}" class="px-2 py-1 rounded border border-rosa/40 bg-white" /><input id="su${i}" value="${esc(l.unid)}" class="px-2 py-1 rounded border border-rosa/40 bg-white" /><input id="sp${i}" type="number" step="any" value="${l.preco}" class="px-2 py-1 rounded border border-rosa/40 bg-white" /></div><input id="sv${i}" type="date" class="w-full px-2 py-1 rounded border border-rosa/40 bg-white" /></div>`).join('')}<div class="flex gap-2"><button onclick="salvarNota()" class="flex-1 py-2 rounded-xl bg-emerald-700 text-white text-xs font-semibold">Salvar itens no estoque</button><button onclick="$('scanArea').innerHTML='';scan={lista:null}" class="px-3 py-2 rounded-xl border border-rosa/40 text-xs">Cancelar</button></div></div>`;
     }
-
     function salvarNota() {
       (scan.lista || []).forEach((l, i) => {
         if (!$('sk' + i).checked) return;
         const nome = T('sn' + i), q = N('sq' + i), p = N('sp' + i), un = T('su' + i) || l.unid, v = T('sv' + i);
         if (!nome || !q) return;
         let it = porEan(l.ean) || E.items.find(x => x.nome.toLowerCase() === nome.toLowerCase());
-        if (it) {
-          const antes = it.qtd; it.qtd += q; if (p) it.preco = p;
-          if (v && !(antes > 0 && it.val && it.val < v)) it.val = v;
-        } else {
-          it = { id: uid(), nome, unid: un, qtd: q, preco: p, val: v, min: 0, cod: l.ean || '', cods: [] };
-          E.items.push(it);
-        }
+        if (it) { const antes = it.qtd; it.qtd += q; if (p) it.preco = p; if (v && !(antes > 0 && it.val && it.val < v)) it.val = v; }
+        else { it = { id: uid(), nome, unid: un, qtd: q, preco: p, val: v, min: 0, cod: l.ean || '', cods: [] }; E.items.push(it); }
         E.compras.push({ id: uid(), d: scan.data || hoje(), v: Math.round(q * p * 100) / 100, n: it.nome, q, u: it.unid });
       });
-      $('lt').value = '';
-      $('scanArea').innerHTML = '';
-      scan = { lista: null };
-      showToast('Itens da nota adicionados ao estoque!');
-      saveEstoque();
+      $('lt').value = ''; $('scanArea').innerHTML = ''; scan = { lista: null }; showToast('Itens da nota adicionados ao estoque!'); saveEstoque();
     }
-
     function renderEstoque() {
       const q = ($('estSearch')?.value || '').trim().toLowerCase();
-      const baixo = E.items.filter(i => i.qtd <= i.min);
-      const valAlert = E.items.filter(i => { const d = dias(i.val); return d !== null && d <= 7; });
+      const baixo = E.items.filter(i => i.qtd <= i.min), valAlert = E.items.filter(i => { const d = dias(i.val); return d !== null && d <= 7; });
       const compMes = E.compras.filter(c => String(c.d).startsWith(mes())).reduce((a, c) => a + c.v, 0);
-
-      $('estKpiTotal').textContent = E.items.length;
-      $('estKpiBaixo').textContent = baixo.length;
-      $('estKpiVal').textContent = valAlert.length;
-      $('estKpiMes').textContent = R(compMes);
-
+      $('estKpiTotal').textContent = E.items.length; $('estKpiBaixo').textContent = baixo.length; $('estKpiVal').textContent = valAlert.length; $('estKpiMes').textContent = R(compMes);
       const list = E.items.filter(i => !q || `${i.nome} ${i.cod || ''}`.toLowerCase().includes(q));
       $('estoqueList').innerHTML = list.length ? list.map(i => {
         const d = dias(i.val);
-        return `
-          <div class="bg-white rounded-2xl p-4 border border-rosa/30">
-            <div class="flex items-start justify-between gap-2">
-              <div>
-                <h3 class="font-semibold text-cafe text-sm">${esc(i.nome)}</h3>
-                <p class="text-xs text-cafe/60">${R(i.preco)} por ${esc(i.unid)} · mín. ${i.min}${i.cod ? ' · EAN ' + esc(i.cod) : ''}${i.val ? ' · val. ' + i.val.split('-').reverse().join('/') : ''}</p>
-              </div>
-              <span class="font-bold text-cafe text-sm whitespace-nowrap">${fq(i.qtd, i.unid)}</span>
-            </div>
-            <div class="flex flex-wrap gap-1.5 mt-2">
-              ${i.qtd <= 0 ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-red-100 text-red-700">Esgotado</span>' : i.qtd <= i.min ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-100 text-amber-800">Estoque baixo</span>' : '<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-700">OK</span>'}
-              ${d !== null && d < 0 ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-red-100 text-red-700">Vencido</span>' : d !== null && d <= 7 ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-100 text-amber-800">Vence em ${d}d</span>` : ''}
-            </div>
-            <details class="mt-2.5 text-xs">
-              <summary class="cursor-pointer text-dourado font-semibold">Repor / Dar baixa / Remover</summary>
-              <div class="grid grid-cols-2 gap-2 mt-2">
-                <input id="rq${i.id}" type="number" step="any" placeholder="Qtd comprada" class="px-2.5 py-1.5 rounded-lg border border-rosa/40" />
-                <input id="rp${i.id}" type="number" step="any" placeholder="R$ unit (${i.preco})" class="px-2.5 py-1.5 rounded-lg border border-rosa/40" />
-                <input id="rv${i.id}" type="date" class="col-span-2 px-2.5 py-1.5 rounded-lg border border-rosa/40" />
-              </div>
-              <div class="flex flex-wrap gap-1.5 mt-2">
-                <button onclick="reporEst('${i.id}')" class="px-3 py-1.5 rounded-lg bg-cafe text-white font-medium">+ Repor</button>
-                <input id="bq${i.id}" type="number" step="any" placeholder="Usar qtd" class="w-24 px-2 py-1 rounded-lg border border-rosa/40" />
-                <button onclick="baixarEst('${i.id}')" class="px-3 py-1.5 rounded-lg border border-dourado text-cafe font-medium">- Baixa</button>
-                <button onclick="delEst('${i.id}')" class="ml-auto px-3 py-1.5 rounded-lg text-red-600 border border-red-300 hover:bg-red-50">Remover</button>
-              </div>
-            </details>
-          </div>
-        `;
+        return `<div class="bg-white rounded-2xl p-4 border border-rosa/30"><div class="flex items-start justify-between gap-2"><div><h3 class="font-semibold text-cafe text-sm">${esc(i.nome)}</h3><p class="text-xs text-cafe/60">${R(i.preco)} por ${esc(i.unid)} · mín. ${i.min}${i.cod ? ' · EAN ' + esc(i.cod) : ''}${i.val ? ' · val. ' + i.val.split('-').reverse().join('/') : ''}</p></div><span class="font-bold text-cafe text-sm whitespace-nowrap">${fq(i.qtd, i.unid)}</span></div><div class="flex flex-wrap gap-1.5 mt-2">${i.qtd <= 0 ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-red-100 text-red-700">Esgotado</span>' : i.qtd <= i.min ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-100 text-amber-800">Estoque baixo</span>' : '<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-700">OK</span>'}${d !== null && d < 0 ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-red-100 text-red-700">Vencido</span>' : d !== null && d <= 7 ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-100 text-amber-800">Vence em ${d}d</span>` : ''}</div><details class="mt-2.5 text-xs"><summary class="cursor-pointer text-dourado font-semibold">Repor / Dar baixa / Remover</summary><div class="grid grid-cols-2 gap-2 mt-2"><input id="rq${i.id}" type="number" step="any" placeholder="Qtd comprada" class="px-2.5 py-1.5 rounded-lg border border-rosa/40" /><input id="rp${i.id}" type="number" step="any" placeholder="R$ unit (${i.preco})" class="px-2.5 py-1.5 rounded-lg border border-rosa/40" /><input id="rv${i.id}" type="date" class="col-span-2 px-2.5 py-1.5 rounded-lg border border-rosa/40" /></div><div class="flex flex-wrap gap-1.5 mt-2"><button onclick="reporEst('${i.id}')" class="px-3 py-1.5 rounded-lg bg-cafe text-white font-medium">+ Repor</button><input id="bq${i.id}" type="number" step="any" placeholder="Usar qtd" class="w-24 px-2 py-1 rounded-lg border border-rosa/40" /><button onclick="baixarEst('${i.id}')" class="px-3 py-1.5 rounded-lg border border-dourado text-cafe font-medium">- Baixa</button><button onclick="delEst('${i.id}')" class="ml-auto px-3 py-1.5 rounded-lg text-red-600 border border-red-300 hover:bg-red-50">Remover</button></div></details></div>`;
       }).join('') : '<div class="bg-white rounded-2xl p-6 text-center text-xs text-cafe/60 border border-dashed border-rosa/40">Nenhum item cadastrado no estoque ainda.</div>';
-
       if (baixo.length) {
         const txt = 'Lista de compras RM Sabores & Festa:\n\n' + baixo.map(i => `- ${i.nome}: ${fq(Math.max(i.min * 2 - i.qtd, i.min || 1), i.unid)}`).join('\n');
-        $('listaComprasBox').innerHTML = baixo.map(i => `
-          <div class="flex justify-between text-sm py-1 border-b border-rosa/15 last:border-0">
-            <span>${esc(i.nome)}</span>
-            <b class="text-cafe">${fq(Math.max(i.min * 2 - i.qtd, i.min || 1), i.unid)}</b>
-          </div>
-        `).join('') + `<button onclick="navigator.clipboard.writeText(${JSON.stringify(txt)}).then(()=>showToast('Lista copiada!'))" class="mt-3 px-4 py-2 rounded-xl bg-dourado text-white text-xs font-semibold">Copiar lista de compras</button>`;
-      } else {
-        $('listaComprasBox').innerHTML = '<p class="text-xs text-cafe/60">Nada faltando no estoque por enquanto.</p>';
-      }
-
+        $('listaComprasBox').innerHTML = baixo.map(i => `<div class="flex justify-between text-sm py-1 border-b border-rosa/15 last:border-0"><span>${esc(i.nome)}</span><b class="text-cafe">${fq(Math.max(i.min * 2 - i.qtd, i.min || 1), i.unid)}</b></div>`).join('') + `<button onclick="navigator.clipboard.writeText(${JSON.stringify(txt)}).then(()=>showToast('Lista copiada!'))" class="mt-3 px-4 py-2 rounded-xl bg-dourado text-white text-xs font-semibold">Copiar lista de compras</button>`;
+      } else { $('listaComprasBox').innerHTML = '<p class="text-xs text-cafe/60">Nada faltando no estoque por enquanto.</p>'; }
       const h = E.compras.slice(-8).reverse();
-      $('comprasHistBox').innerHTML = h.length ? h.map(c => `
-        <div class="flex justify-between py-1 border-b border-rosa/15 last:border-0">
-          <span>${esc(c.n)} <small class="text-cafe/50">(${String(c.d).split('-').reverse().join('/')})</small></span>
-          <b>${R(c.v)}</b>
-        </div>
-      `).join('') : '<p class="text-xs text-cafe/60">Sem compras registradas.</p>';
+      $('comprasHistBox').innerHTML = h.length ? h.map(c => `<div class="flex justify-between py-1 border-b border-rosa/15 last:border-0"><span>${esc(c.n)} <small class="text-cafe/50">(${String(c.d).split('-').reverse().join('/')})</small></span><b>${R(c.v)}</b></div>`).join('') : '<p class="text-xs text-cafe/60">Sem compras registradas.</p>';
     }
 
     // ================= BANNERS (5 SLOTS) =================
     function defaultBanners() {
-      return Array.from({ length: 5 }, (_, i) => ({
-        slot: i + 1,
-        ativo: i === 0,
-        tag: i === 0 ? 'Data Comemorativa' : `Destaque ${i + 1}`,
-        titulo: '',
-        subtitulo: '',
-        imagem_url: '',
-        cta_texto: 'Ver catálogo',
-        divisao: i % 2 === 0 ? 'sabores' : 'festa',
-        data_inicio: '',
-        data_fim: ''
-      }));
+      return Array.from({ length: 5 }, (_, i) => ({ slot: i + 1, ativo: i === 0, tag: i === 0 ? 'Data Comemorativa' : `Destaque ${i + 1}`, titulo: '', subtitulo: '', imagem_url: '', cta_texto: 'Ver catálogo', divisao: i % 2 === 0 ? 'sabores' : 'festa', data_inicio: '', data_fim: '' }));
     }
-
     async function loadBanners() {
       let base = defaultBanners();
-      try {
-        const local = JSON.parse(localStorage.getItem(BAN_KEY) || '[]');
-        if (Array.isArray(local) && local.length) {
-          base = base.map(d => ({ ...d, ...(local.find(x => x.slot === d.slot) || {}) }));
-        }
-      } catch {}
-
-      if (hasSupabase) {
-        try {
-          const { data, error } = await sb.from(BAN_TABLE).select('*').order('slot', { ascending: true });
-          if (!error && Array.isArray(data) && data.length) {
-            base = base.map(d => ({ ...d, ...(data.find(x => x.slot === d.slot) || {}) }));
-          }
-        } catch {}
-      }
-      banners = base;
-      renderBannersAdmin();
+      try { const local = JSON.parse(localStorage.getItem(BAN_KEY) || '[]'); if (Array.isArray(local) && local.length) base = base.map(d => ({ ...d, ...(local.find(x => x.slot === d.slot) || {}) })); } catch {}
+      if (hasSupabase) { try { const { data, error } = await sb.from(BAN_TABLE).select('*').order('slot', { ascending: true }); if (!error && Array.isArray(data) && data.length) base = base.map(d => ({ ...d, ...(data.find(x => x.slot === d.slot) || {}) })); } catch {} }
+      banners = base; renderBannersAdmin();
     }
-
     function renderBannersAdmin() {
       if (!$('bannersGrid')) return;
       $('bannersGrid').innerHTML = banners.map(b => `
         <div class="bg-white rounded-2xl p-4 border border-rosa/30 space-y-2.5 text-xs">
-          <div class="flex items-center justify-between">
-            <b class="text-cafe text-sm">Slot ${b.slot}</b>
-            <label class="inline-flex items-center gap-1.5 font-semibold">
-              <input type="checkbox" id="bAtivo${b.slot}" ${b.ativo ? 'checked' : ''} onchange="banners[${b.slot - 1}].ativo=this.checked" /> Ativo
-            </label>
-          </div>
-          <div class="grid grid-cols-2 gap-2">
-            <input id="bTag${b.slot}" value="${esc(b.tag)}" placeholder="Tag (ex: Ano Novo)" class="px-2.5 py-1.5 rounded-lg border border-rosa/40" />
-            <select id="bDiv${b.slot}" class="px-2.5 py-1.5 rounded-lg border border-rosa/40 bg-creme/40">
-              <option value="sabores" ${b.divisao === 'sabores' ? 'selected' : ''}>RM Sabores</option>
-              <option value="festa" ${b.divisao === 'festa' ? 'selected' : ''}>RM Festa</option>
-              <option value="pedido" ${b.divisao === 'pedido' ? 'selected' : ''}>Abrir Pedido</option>
-            </select>
-          </div>
+          <div class="flex items-center justify-between"><b class="text-cafe text-sm">Slot ${b.slot}</b><label class="inline-flex items-center gap-1.5 font-semibold"><input type="checkbox" id="bAtivo${b.slot}" ${b.ativo ? 'checked' : ''} onchange="banners[${b.slot - 1}].ativo=this.checked" /> Ativo</label></div>
+          <div class="grid grid-cols-2 gap-2"><input id="bTag${b.slot}" value="${esc(b.tag)}" placeholder="Tag" class="px-2.5 py-1.5 rounded-lg border border-rosa/40" /><select id="bDiv${b.slot}" class="px-2.5 py-1.5 rounded-lg border border-rosa/40 bg-creme/40"><option value="sabores" ${b.divisao === 'sabores' ? 'selected' : ''}>RM Sabores</option><option value="festa" ${b.divisao === 'festa' ? 'selected' : ''}>RM Festa</option><option value="pedido" ${b.divisao === 'pedido' ? 'selected' : ''}>Abrir Pedido</option></select></div>
           <input id="bTit${b.slot}" value="${esc(b.titulo)}" placeholder="Título do banner" class="w-full px-2.5 py-1.5 rounded-lg border border-rosa/40" />
           <input id="bSub${b.slot}" value="${esc(b.subtitulo)}" placeholder="Subtítulo curto" class="w-full px-2.5 py-1.5 rounded-lg border border-rosa/40" />
-          <div class="grid grid-cols-2 gap-2">
-            <div>
-              <label class="text-[10px] text-cafe/60">Data início</label>
-              <input id="bIni${b.slot}" type="date" value="${esc(b.data_inicio || '')}" class="w-full px-2 py-1 rounded-lg border border-rosa/40" />
-            </div>
-            <div>
-              <label class="text-[10px] text-cafe/60">Data fim</label>
-              <input id="bFim${b.slot}" type="date" value="${esc(b.data_fim || '')}" class="w-full px-2 py-1 rounded-lg border border-rosa/40" />
-            </div>
-          </div>
-          <input id="bImg${b.slot}" type="url" value="${esc(b.imagem_url || '')}" placeholder="URL da imagem (Supabase Storage)" class="w-full px-2.5 py-1.5 rounded-lg border border-rosa/40" />
+          <div class="grid grid-cols-2 gap-2"><div><label class="text-[10px] text-cafe/60">Data início</label><input id="bIni${b.slot}" type="date" value="${esc(b.data_inicio || '')}" class="w-full px-2 py-1 rounded-lg border border-rosa/40" /></div><div><label class="text-[10px] text-cafe/60">Data fim</label><input id="bFim${b.slot}" type="date" value="${esc(b.data_fim || '')}" class="w-full px-2 py-1 rounded-lg border border-rosa/40" /></div></div>
+          <input id="bImg${b.slot}" type="url" value="${esc(b.imagem_url || '')}" placeholder="URL da imagem" class="w-full px-2.5 py-1.5 rounded-lg border border-rosa/40" />
           <input type="file" accept="image/*" onchange="uploadBannerFile(${b.slot}, this)" class="w-full text-[11px] file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:bg-rosa/30 file:text-cafe" />
           <input id="bCta${b.slot}" value="${esc(b.cta_texto || 'Ver catálogo')}" placeholder="Texto do botão" class="w-full px-2.5 py-1.5 rounded-lg border border-rosa/40" />
-        </div>
-      `).join('');
+        </div>`).join('');
     }
-
     async function uploadBannerFile(slot, input) {
-      const f = input.files && input.files[0];
-      if (!f) return;
-      try {
-        const url = await uploadImage(f);
-        $('bImg' + slot).value = url;
-        banners[slot - 1].imagem_url = url;
-        showToast(`Imagem do Slot ${slot} otimizada e enviada!`);
-      } catch (e) {
-        showToast(e.message || 'Erro no upload do banner.', 'Erro');
-      }
+      const f = input.files && input.files[0]; if (!f) return;
+      try { const url = await uploadImage(f); $('bImg' + slot).value = url; banners[slot - 1].imagem_url = url; showToast(`Imagem do Slot ${slot} otimizada e enviada!`); }
+      catch (e) { showToast(e.message || 'Erro no upload do banner.', 'Erro'); }
+    }
+    async function salvarTodosBanners() {
+      banners = banners.map(b => ({ slot: b.slot, ativo: $('bAtivo' + b.slot).checked, tag: ($('bTag' + b.slot).value || 'Destaque').trim(), titulo: ($('bTit' + b.slot).value || '').trim(), subtitulo: ($('bSub' + b.slot).value || '').trim(), imagem_url: ($('bImg' + b.slot).value || '').trim(), cta_texto: ($('bCta' + b.slot).value || 'Ver catálogo').trim(), divisao: $('bDiv' + b.slot).value, data_inicio: $('bIni' + b.slot).value || null, data_fim: $('bFim' + b.slot).value || null }));
+      localStorage.setItem(BAN_KEY, JSON.stringify(banners));
+      if (hasSupabase) { const { error } = await sb.from(BAN_TABLE).upsert(banners, { onConflict: 'slot' }); if (error) return showToast('Salvo localmente, erro no Supabase: ' + error.message, 'Erro'); }
+      showToast('5 banners salvos!');
     }
 
-    async function salvarTodosBanners() {
-      banners = banners.map(b => ({
-        slot: b.slot,
-        ativo: $('bAtivo' + b.slot).checked,
-        tag: ($('bTag' + b.slot).value || 'Destaque').trim(),
-        titulo: ($('bTit' + b.slot).value || '').trim(),
-        subtitulo: ($('bSub' + b.slot).value || '').trim(),
-        imagem_url: ($('bImg' + b.slot).value || '').trim(),
-        cta_texto: ($('bCta' + b.slot).value || 'Ver catálogo').trim(),
-        divisao: $('bDiv' + b.slot).value,
-        data_inicio: $('bIni' + b.slot).value || null,
-        data_fim: $('bFim' + b.slot).value || null
-      }));
-
-      localStorage.setItem(BAN_KEY, JSON.stringify(banners));
+    // ================= RM FESTA · HYPE =================
+    function defaultTemasHype() {
+      return [
+        { id: 'hy_1', tema: 'Capivara Cute', publico: 'Infantil', paleta: 'Caramelo, verde sálvia e creme', sugestao: 'Bolo decorado + topo Capivara + kit pegue e monte.', status: 'historico' },
+        { id: 'hy_2', tema: 'Coquette / Laços Vintage', publico: 'Teen & Adulto', paleta: 'Rosa bebê, off-white e dourado', sugestao: 'Bolo coração vintage com laços de cetim.', status: 'historico' },
+        { id: 'hy_3', tema: 'Stitch & Angel', publico: 'Infantil', paleta: 'Azul pastel, lilás e rosa', sugestao: 'Bolo chantininho degradê + painel redondo.', status: 'historico' },
+        { id: 'hy_4', tema: 'Boteco Chic', publico: 'Teen & Adulto', paleta: 'Preto, dourado e madeira', sugestao: 'Kit festa adulto com salgados e bolo temático.', status: 'historico' }
+      ];
+    }
+    async function loadHypeFesta() {
+      let local = []; try { local = JSON.parse(localStorage.getItem(HYPE_KEY) || '[]'); } catch {}
       if (hasSupabase) {
-        const { error } = await sb.from(BAN_TABLE).upsert(banners, { onConflict: 'slot' });
-        if (error) return showToast('Salvo localmente, erro no Supabase: ' + error.message, 'Erro');
+        try {
+          const { data, error } = await sb.from(HYPE_TABLE).select('*').order('created_at', { ascending: false });
+          if (!error && Array.isArray(data) && data.length) { temasHype = data; localStorage.setItem(HYPE_KEY, JSON.stringify(temasHype)); renderHypeFesta(); return; }
+        } catch {}
       }
-      showToast('5 banners salvos!');
+      temasHype = local.length ? local : defaultTemasHype(); renderHypeFesta();
+    }
+    function saveHypeLocal() { localStorage.setItem(HYPE_KEY, JSON.stringify(temasHype)); renderHypeFesta(); }
+    function setHypeFilter(st) {
+      hypeFilter = st;
+      ['todos', 'publicado', 'historico'].forEach(k => { const el = $('hf-' + k); if (el) el.className = k === st ? 'px-3 py-1 rounded-lg font-semibold bg-cafe text-white' : 'px-3 py-1 rounded-lg font-semibold text-cafe'; });
+      renderHypeFesta();
+    }
+    function abrirRadarHype(rede) {
+      const q = ($('hypeSearch')?.value || '').trim() || 'tema festa decoracao';
+      const urls = { trends: `https://trends.google.com.br/trends/explore?geo=BR&q=${encodeURIComponent(q)}`, pinterest: `https://br.pinterest.com/search/pins/?q=${encodeURIComponent(q + ' festa')}`, tiktok: `https://www.tiktok.com/search?q=${encodeURIComponent(q + ' festa')}` };
+      window.open(urls[rede], '_blank', 'noopener');
+    }
+    $('hypeForm')?.addEventListener('submit', async e => {
+      e.preventDefault();
+      const novo = { id: 'hy_' + Date.now(), tema: $('hyTema').value.trim(), publico: $('hyPublico').value, paleta: $('hyPaleta').value.trim(), sugestao: $('hySugestao').value.trim() || 'Bolo personalizado e decoração no tema.', status: 'historico', created_at: new Date().toISOString() };
+      temasHype.unshift(novo);
+      if (hasSupabase) { try { await sb.from(HYPE_TABLE).upsert([novo]); } catch {} }
+      $('hypeForm').reset(); saveHypeLocal(); showToast(`"${novo.tema}" salvo no histórico!`);
+    });
+    async function publicarTemaNoSite(id) {
+      const t = temasHype.find(x => x.id === id); if (!t) return;
+      t.status = 'publicado';
+      if (hasSupabase) { try { await sb.from(HYPE_TABLE).update({ status: 'publicado' }).eq('id', id); } catch {} }
+      saveHypeLocal();
+      switchMainTab('vitrine'); resetForm();
+      $('prodDivisao').value = 'festa'; $('prodCategoria').value = 'Temas'; $('prodSubcategoria').value = t.publico || 'Infantil';
+      $('prodNome').value = `Kit & Bolo Tema ${t.tema}`; $('prodDescricao').value = `${t.sugestao}${t.paleta ? ' Paleta: ' + t.paleta + '.' : ''}`; $('prodStatus').value = 'destaque';
+      showToast(`"${t.tema}" marcado como Publicado! Adicione foto/preço e salve.`);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    async function moverTemaHistorico(id) {
+      const t = temasHype.find(x => x.id === id); if (!t) return;
+      t.status = 'historico';
+      if (hasSupabase) { try { await sb.from(HYPE_TABLE).update({ status: 'historico' }).eq('id', id); } catch {} }
+      saveHypeLocal(); showToast(`"${t.tema}" movido para o histórico.`);
+    }
+    async function excluirTemaHype(id) {
+      const ok = await showConfirm('Remover este tema do histórico?', 'Excluir tema', 'Sim, excluir'); if (!ok) return;
+      temasHype = temasHype.filter(x => x.id !== id);
+      if (hasSupabase) { try { await sb.from(HYPE_TABLE).delete().eq('id', id); } catch {} }
+      saveHypeLocal();
+    }
+    function renderHypeFesta() {
+      const box = $('hypeGrid'); if (!box) return;
+      const q = ($('hypeSearch')?.value || '').trim().toLowerCase();
+      const list = temasHype.filter(t => (hypeFilter === 'todos' || t.status === hypeFilter) && (!q || `${t.tema} ${t.publico} ${t.paleta} ${t.sugestao}`.toLowerCase().includes(q)));
+      box.innerHTML = list.length ? list.map(t => `
+        <article class="bg-white rounded-2xl p-4 border ${t.status === 'publicado' ? 'border-emerald-300' : 'border-rosa/30'} flex flex-col justify-between space-y-3">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-rosa/25 text-cafeDark">${esc(t.publico)}</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${t.status === 'publicado' ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-700'}">${t.status === 'publicado' ? 'Publicado no site' : 'Histórico'}</span>
+            </div>
+            <h3 class="font-serif text-lg font-bold text-cafe">${esc(t.tema)}</h3>
+            ${t.paleta ? `<p class="text-[11px] text-dourado font-medium mt-0.5">Paleta: ${esc(t.paleta)}</p>` : ''}
+            <p class="text-xs text-cafe/75 mt-2">${esc(t.sugestao)}</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5 pt-2 border-t border-rosa/20">
+            ${t.status === 'publicado'
+              ? `<button type="button" onclick="moverTemaHistorico('${t.id}')" class="flex-1 py-1.5 px-2.5 rounded-xl border border-rosa/50 text-cafe text-xs font-semibold hover:bg-rosa/10">Mover p/ Histórico</button>`
+              : `<button type="button" onclick="publicarTemaNoSite('${t.id}')" class="flex-1 py-1.5 px-2.5 rounded-xl bg-cafe text-white text-xs font-semibold hover:bg-cafeDark">Publicar no Site</button>`}
+            <button type="button" onclick="excluirTemaHype('${t.id}')" class="p-1.5 rounded-xl bg-red-50 text-red-600 hover:bg-red-100" title="Excluir"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+          </div>
+        </article>`).join('') : '<div class="col-span-full bg-white rounded-2xl p-6 text-center text-xs text-cafe/60 border border-dashed border-rosa/40">Nenhum tema encontrado.</div>';
+      lucide.createIcons();
     }
 
     // ================= BACKUP =================
     function copiarBackup() {
-      navigator.clipboard.writeText(JSON.stringify({ produtos, pedidos, banners, usuarios, estoque: E }))
+      navigator.clipboard.writeText(JSON.stringify({ produtos, pedidos, banners, temasHype, usuarios, estoque: E }))
         .then(() => showToast('Backup copiado!'), () => showToast('Erro ao copiar.', 'Erro'));
     }
-
     function restaurarBackup() {
       try {
         const d = JSON.parse($('bkInput').value.trim());
         if (Array.isArray(d.produtos)) { produtos = d.produtos; localStorage.setItem(LOCAL_KEY, JSON.stringify(produtos)); }
         if (Array.isArray(d.pedidos)) { pedidos = d.pedidos; localStorage.setItem(PED_KEY, JSON.stringify(pedidos)); }
         if (Array.isArray(d.banners)) { banners = d.banners; localStorage.setItem(BAN_KEY, JSON.stringify(banners)); }
+        if (Array.isArray(d.temasHype)) { temasHype = d.temasHype; localStorage.setItem(HYPE_KEY, JSON.stringify(temasHype)); }
         if (Array.isArray(d.usuarios)) { usuarios = d.usuarios; localStorage.setItem(USR_KEY, JSON.stringify(usuarios)); }
         if (d.estoque && Array.isArray(d.estoque.items)) { E = d.estoque; localStorage.setItem(EST_KEY, JSON.stringify(E)); }
-        renderVitrine(); renderPedidos(); renderEstoque(); renderBannersAdmin(); renderUsuarios();
+        renderVitrine(); renderPedidos(); renderEstoque(); renderBannersAdmin(); renderHypeFesta(); renderUsuarios();
         showToast('Backup restaurado com sucesso!');
-      } catch {
-        showToast('JSON inválido. Cole o backup completo.', 'Erro');
-      }
+      } catch { showToast('JSON inválido. Cole o backup completo.', 'Erro'); }
     }
 
     lucide.createIcons();
