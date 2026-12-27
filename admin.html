@@ -44,7 +44,6 @@
       <h1 class="font-serif text-2xl font-bold text-cafe">Painel Admin</h1>
       <p class="text-sm text-cafe/70 mt-1 mb-5">RM Sabores &amp; Festa · 2FA por E-mail</p>
 
-      <!-- Passo 1 -->
       <form id="loginForm" class="space-y-3 text-left">
         <div>
           <label class="block text-xs font-medium text-cafe/80 mb-1">E-mail de administração</label>
@@ -60,7 +59,6 @@
         </button>
       </form>
 
-      <!-- Passo 1B: Troca obrigatória de senha no 1.º acesso -->
       <form id="forcePasswordForm" class="space-y-3 text-left hidden">
         <p class="text-xs text-amber-900 bg-amber-50 rounded-xl p-3 border border-amber-200">
           Primeiro acesso detectado para <b id="pwdEmailLabel"></b>. Defina uma nova senha antes de seguir para o 2FA.
@@ -80,7 +78,6 @@
         <button type="button" id="cancelForcePwdBtn" class="w-full text-xs text-cafe/70 hover:underline pt-1">Sair e voltar</button>
       </form>
 
-      <!-- Passo 2: Código OTP de 8 dígitos -->
       <form id="otpForm" class="space-y-3 text-left hidden">
         <p class="text-xs text-cafe/80 bg-creme rounded-xl p-3 border border-rosa/30">
           Enviamos um código/link de verificação para <b id="otpEmailLabel" class="text-cafeDark"></b>.
@@ -103,7 +100,6 @@
 
   <!-- Painel Principal -->
   <div id="adminApp" class="hidden max-w-6xl mx-auto px-4 py-6">
-    <!-- Cabeçalho -->
     <header class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-rosa/30">
       <div>
         <h1 class="font-serif text-2xl md:text-3xl font-bold text-cafe">Gestão RM Sabores &amp; Festa</h1>
@@ -136,6 +132,9 @@
       </button>
       <button onclick="switchMainTab('hype')" id="tabBtn-hype" class="px-4 py-2 rounded-xl text-sm font-semibold bg-white border border-rosa/40 text-cafe hover:bg-rosa/10 inline-flex items-center gap-2">
         <i data-lucide="flame" class="w-4 h-4 text-dourado"></i> RM Festa · Hype
+      </button>
+      <button onclick="switchMainTab('hypeSabores')" id="tabBtn-hypeSabores" class="px-4 py-2 rounded-xl text-sm font-semibold bg-white border border-rosa/40 text-cafe hover:bg-rosa/10 inline-flex items-center gap-2">
+        <i data-lucide="sparkles" class="w-4 h-4 text-dourado"></i> RM Sabores · Hype
       </button>
       <button onclick="switchMainTab('usuarios')" id="tabBtn-usuarios" class="px-4 py-2 rounded-xl text-sm font-semibold bg-white border border-rosa/40 text-cafe hover:bg-rosa/10 inline-flex items-center gap-2">
         <i data-lucide="users" class="w-4 h-4"></i> Usuários
@@ -406,7 +405,7 @@
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 class="font-serif text-xl font-bold text-cafe">RM Festa — Temas no Hype</h2>
-            <p class="text-xs text-cafe/70">Pesquise tendências do momento, publique direto no site ou guarde no histórico sem custo extra.</p>
+            <p class="text-xs text-cafe/70">Pesquise tendências, abra as referências direto no card, publique no site ou guarde no histórico.</p>
           </div>
           <div class="inline-flex bg-creme p-1 rounded-xl border border-rosa/30 text-xs">
             <button type="button" onclick="setHypeFilter('todos')" id="hf-todos" class="px-3 py-1 rounded-lg font-semibold bg-cafe text-white">Todos</button>
@@ -416,10 +415,10 @@
         </div>
 
         <div class="flex flex-wrap gap-2">
-          <input id="hypeSearch" type="search" oninput="renderHypeFesta()" placeholder="Pesquisar tema (ex: Capivara, Coquette, Boteco)..." class="flex-1 min-w-[220px] px-3.5 py-2 rounded-xl border border-rosa/50 text-sm" />
-          <button type="button" onclick="abrirRadarHype('trends')" class="px-3 py-2 rounded-xl border border-rosa/40 bg-creme text-xs font-semibold text-cafe hover:bg-rosa/20">Google Trends</button>
-          <button type="button" onclick="abrirRadarHype('pinterest')" class="px-3 py-2 rounded-xl border border-rosa/40 bg-creme text-xs font-semibold text-cafe hover:bg-rosa/20">Pinterest</button>
-          <button type="button" onclick="abrirRadarHype('tiktok')" class="px-3 py-2 rounded-xl border border-rosa/40 bg-creme text-xs font-semibold text-cafe hover:bg-rosa/20">TikTok</button>
+          <input id="hypeSearch" type="search" oninput="renderHypeFesta()" placeholder="Pesquisar tema (ex: Beatles, Capivara, Coquette, Boteco)..." class="flex-1 min-w-[220px] px-3.5 py-2 rounded-xl border border-rosa/50 text-sm" />
+          <button type="button" onclick="abrirRadarHype('trends', 'hypeSearch', 'festa')" class="px-3 py-2 rounded-xl border border-rosa/40 bg-creme text-xs font-semibold text-cafe hover:bg-rosa/20">Google Trends</button>
+          <button type="button" onclick="abrirRadarHype('pinterest', 'hypeSearch', 'festa')" class="px-3 py-2 rounded-xl border border-rosa/40 bg-creme text-xs font-semibold text-cafe hover:bg-rosa/20">Pinterest</button>
+          <button type="button" onclick="abrirRadarHype('tiktok', 'hypeSearch', 'festa')" class="px-3 py-2 rounded-xl border border-rosa/40 bg-creme text-xs font-semibold text-cafe hover:bg-rosa/20">TikTok</button>
         </div>
 
         <form id="hypeForm" class="grid grid-cols-1 md:grid-cols-12 gap-2 pt-2 border-t border-rosa/20">
@@ -432,6 +431,7 @@
           </select>
           <input id="hyPaleta" type="text" placeholder="Paleta de cores" class="md:col-span-2 px-3 py-2 rounded-xl border border-rosa/40 text-xs" />
           <input id="hySugestao" type="text" placeholder="Descrição / kit sugerido" class="md:col-span-3 px-3 py-2 rounded-xl border border-rosa/40 text-xs" />
+          <input id="hyLink" type="url" placeholder="Link de referência (opcional)" class="md:col-span-10 px-3 py-2 rounded-xl border border-rosa/40 text-xs" />
           <button type="submit" class="md:col-span-2 py-2 px-3 rounded-xl bg-dourado text-white text-xs font-semibold hover:opacity-90">+ Histórico</button>
         </form>
       </div>
@@ -439,7 +439,52 @@
       <div id="hypeGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
     </section>
 
-    <!-- ================= ABA 6: USUÁRIOS ================= -->
+    <!-- ================= ABA 6: RM SABORES · HYPE (DOCES & SALGADOS) ================= -->
+    <section id="tab-hypeSabores" class="hidden space-y-5">
+      <div class="bg-white rounded-2xl p-5 border border-rosa/30 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="font-serif text-xl font-bold text-cafe">RM Sabores — Doces &amp; Salgados no Hype</h2>
+            <p class="text-xs text-cafe/70">Sabores virais, formatos sazonais e combos com links de referência, prontos para publicar ou guardar no histórico.</p>
+          </div>
+          <div class="inline-flex bg-creme p-1 rounded-xl border border-rosa/30 text-xs">
+            <button type="button" onclick="setHypeSaboresFilter('todos')" id="hsf-todos" class="px-3 py-1 rounded-lg font-semibold bg-cafe text-white">Todos</button>
+            <button type="button" onclick="setHypeSaboresFilter('publicado')" id="hsf-publicado" class="px-3 py-1 rounded-lg font-semibold text-cafe">No site</button>
+            <button type="button" onclick="setHypeSaboresFilter('historico')" id="hsf-historico" class="px-3 py-1 rounded-lg font-semibold text-cafe">Histórico</button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+          <input id="hypeSaboresSearch" type="search" oninput="renderHypeSabores()" placeholder="Pesquisar sabor ou formato (ex: Pistache, Morango, Folhado, Box)..." class="flex-1 min-w-[220px] px-3.5 py-2 rounded-xl border border-rosa/50 text-sm" />
+          <select id="hypeSaboresLinhaFilter" onchange="renderHypeSabores()" class="px-3 py-2 rounded-xl border border-rosa/40 bg-creme/40 text-xs text-cafe">
+            <option value="todos">Todas as linhas</option>
+            <option value="Doces">Doces</option>
+            <option value="Salgados">Salgados</option>
+            <option value="Combos">Combos</option>
+          </select>
+          <button type="button" onclick="abrirRadarHype('trends', 'hypeSaboresSearch', 'sabores')" class="px-3 py-2 rounded-xl border border-rosa/40 bg-creme text-xs font-semibold text-cafe hover:bg-rosa/20">Google Trends</button>
+          <button type="button" onclick="abrirRadarHype('pinterest', 'hypeSaboresSearch', 'sabores')" class="px-3 py-2 rounded-xl border border-rosa/40 bg-creme text-xs font-semibold text-cafe hover:bg-rosa/20">Pinterest</button>
+          <button type="button" onclick="abrirRadarHype('tiktok', 'hypeSaboresSearch', 'sabores')" class="px-3 py-2 rounded-xl border border-rosa/40 bg-creme text-xs font-semibold text-cafe hover:bg-rosa/20">TikTok</button>
+        </div>
+
+        <form id="hypeSaboresForm" class="grid grid-cols-1 md:grid-cols-12 gap-2 pt-2 border-t border-rosa/20">
+          <input id="hsNome" type="text" placeholder="Nome do sabor / formato *" required class="md:col-span-3 px-3 py-2 rounded-xl border border-rosa/40 text-xs" />
+          <select id="hsLinha" class="md:col-span-2 px-3 py-2 rounded-xl border border-rosa/40 bg-creme/40 text-xs">
+            <option value="Doces">Doces</option>
+            <option value="Salgados">Salgados</option>
+            <option value="Combos">Combos</option>
+          </select>
+          <input id="hsPorcao" type="text" placeholder="Porção (ex: Cento, Fatia, Box)" class="md:col-span-2 px-3 py-2 rounded-xl border border-rosa/40 text-xs" />
+          <input id="hsSugestao" type="text" placeholder="Descrição / obs de CMV ou margem" class="md:col-span-3 px-3 py-2 rounded-xl border border-rosa/40 text-xs" />
+          <input id="hsLink" type="url" placeholder="Link de referência (opcional)" class="md:col-span-10 px-3 py-2 rounded-xl border border-rosa/40 text-xs" />
+          <button type="submit" class="md:col-span-2 py-2 px-3 rounded-xl bg-dourado text-white text-xs font-semibold hover:opacity-90">+ Histórico</button>
+        </form>
+      </div>
+
+      <div id="hypeSaboresGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- ================= ABA 7: USUÁRIOS ================= -->
     <section id="tab-usuarios" class="hidden">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <aside class="lg:col-span-5">
@@ -489,11 +534,11 @@
       </div>
     </section>
 
-    <!-- ================= ABA 7: BACKUP ================= -->
+    <!-- ================= ABA 8: BACKUP ================= -->
     <section id="tab-backup" class="hidden max-w-2xl">
       <div class="bg-white rounded-2xl p-5 border border-rosa/30 space-y-3">
         <h2 class="font-serif text-xl font-bold text-cafe">Backup dos Dados</h2>
-        <p class="text-sm text-cafe/70">Copie o backup completo (Produtos, Pedidos, Banners, Temas Hype, Estoque e Compras) para guardar ou restaurar em outro aparelho.</p>
+        <p class="text-sm text-cafe/70">Copie o backup completo (Produtos, Pedidos, Banners, Temas Hype, Sabores Hype, Estoque e Compras) para guardar ou restaurar em outro aparelho.</p>
         <button onclick="copiarBackup()" class="px-4 py-2 rounded-xl bg-cafe text-white text-sm font-semibold hover:bg-cafeDark">
           Copiar backup (JSON)
         </button>
@@ -527,6 +572,7 @@
     const BAN_KEY = 'rm_sabores_festa_banners_v1';
     const USR_KEY = 'rm_sabores_festa_usuarios_v1';
     const HYPE_KEY = 'rm_sabores_festa_hype_v1';
+    const HYPE_SABORES_KEY = 'rm_sabores_festa_hype_sabores_v1';
     const MFA_KEY = 'rm_admin_2fa_verified_user';
     const PROD_TABLE = cfg.supabase?.table || 'rm_produtos';
     const PED_TABLE = cfg.supabase?.ordersTable || 'rm_pedidos';
@@ -541,7 +587,9 @@
     let banners = [];
     let usuarios = [];
     let temasHype = [];
+    let hypeSabores = [];
     let hypeFilter = 'todos';
+    let hypeSaboresFilter = 'todos';
     let currentFilter = 'todos';
     let E = { items: [], compras: [], notas: [] };
     let scan = { msg: '', lista: null, data: '', chave: '' };
@@ -631,7 +679,7 @@
     }
 
     function switchMainTab(tab) {
-      ['vitrine', 'pedidos', 'estoque', 'banners', 'hype', 'usuarios', 'backup'].forEach(t => {
+      ['vitrine', 'pedidos', 'estoque', 'banners', 'hype', 'hypeSabores', 'usuarios', 'backup'].forEach(t => {
         $('tab-' + t).classList.toggle('hidden', t !== tab);
         $('tabBtn-' + t).className = t === tab
           ? 'px-4 py-2 rounded-xl text-sm font-semibold bg-cafe text-white inline-flex items-center gap-2'
@@ -641,6 +689,7 @@
       if (tab === 'estoque') renderEstoque();
       if (tab === 'banners') renderBannersAdmin();
       if (tab === 'hype') renderHypeFesta();
+      if (tab === 'hypeSabores') renderHypeSabores();
       if (tab === 'usuarios') renderUsuarios();
       lucide.createIcons();
     }
@@ -695,7 +744,7 @@
         : '<span class="w-2 h-2 rounded-full bg-amber-500 inline-block"></span> Modo Local (localStorage)';
       if (!dataLoaded) {
         dataLoaded = true;
-        loadProdutos(); loadEstoque(); loadPedidos(); loadBanners(); loadHypeFesta(); loadUsuarios();
+        loadProdutos(); loadEstoque(); loadPedidos(); loadBanners(); loadHypeFesta(); loadHypeSabores(); loadUsuarios();
       }
       lucide.createIcons();
     }
@@ -1255,7 +1304,7 @@
           <div class="grid grid-cols-2 gap-2"><input id="bTag${b.slot}" value="${esc(b.tag)}" placeholder="Tag" class="px-2.5 py-1.5 rounded-lg border border-rosa/40" /><select id="bDiv${b.slot}" class="px-2.5 py-1.5 rounded-lg border border-rosa/40 bg-creme/40"><option value="sabores" ${b.divisao === 'sabores' ? 'selected' : ''}>RM Sabores</option><option value="festa" ${b.divisao === 'festa' ? 'selected' : ''}>RM Festa</option><option value="pedido" ${b.divisao === 'pedido' ? 'selected' : ''}>Abrir Pedido</option></select></div>
           <input id="bTit${b.slot}" value="${esc(b.titulo)}" placeholder="Título do banner" class="w-full px-2.5 py-1.5 rounded-lg border border-rosa/40" />
           <input id="bSub${b.slot}" value="${esc(b.subtitulo)}" placeholder="Subtítulo curto" class="w-full px-2.5 py-1.5 rounded-lg border border-rosa/40" />
-          <div class="grid grid-cols-2 gap-2"><div><label class="text-[10px] text-cafe/60">Data início</label><input id="bIni${b.slot}" type="date" value="${esc(b.data_inicio || '')}" class="w-full px-2 py-1 rounded-lg border border-rosa/40" /></div><div><label class="text-[10px] text-cafe/60">Data fim</label><input id="bFim${b.slot}" type="date" value="${esc(b.data_fim || '')}" class="w-full px-2 py-1 rounded-lg border border-rosa/40" /></div></div>
+          <div class="grid grid-cols-2 gap-2"><div><label class="text-[10px] text-cafe/60">Data início</label><input id="bIni${b.slot}" type="date" value="${esc(b.data_inicio || '')}" class="w-full px-2.5 py-1 rounded-lg border border-rosa/40" /></div><div><label class="text-[10px] text-cafe/60">Data fim</label><input id="bFim${b.slot}" type="date" value="${esc(b.data_fim || '')}" class="w-full px-2.5 py-1 rounded-lg border border-rosa/40" /></div></div>
           <input id="bImg${b.slot}" type="url" value="${esc(b.imagem_url || '')}" placeholder="URL da imagem" class="w-full px-2.5 py-1.5 rounded-lg border border-rosa/40" />
           <input type="file" accept="image/*" onchange="uploadBannerFile(${b.slot}, this)" class="w-full text-[11px] file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:bg-rosa/30 file:text-cafe" />
           <input id="bCta${b.slot}" value="${esc(b.cta_texto || 'Ver catálogo')}" placeholder="Texto do botão" class="w-full px-2.5 py-1.5 rounded-lg border border-rosa/40" />
@@ -1276,21 +1325,42 @@
     // ================= RM FESTA · HYPE =================
     function defaultTemasHype() {
       return [
-        { id: 'hy_1', tema: 'Capivara Cute', publico: 'Infantil', paleta: 'Caramelo, verde sálvia e creme', sugestao: 'Bolo decorado + topo Capivara + kit pegue e monte.', status: 'historico' },
-        { id: 'hy_2', tema: 'Coquette / Laços Vintage', publico: 'Teen & Adulto', paleta: 'Rosa bebê, off-white e dourado', sugestao: 'Bolo coração vintage com laços de cetim.', status: 'historico' },
-        { id: 'hy_3', tema: 'Stitch & Angel', publico: 'Infantil', paleta: 'Azul pastel, lilás e rosa', sugestao: 'Bolo chantininho degradê + painel redondo.', status: 'historico' },
-        { id: 'hy_4', tema: 'Boteco Chic', publico: 'Teen & Adulto', paleta: 'Preto, dourado e madeira', sugestao: 'Kit festa adulto com salgados e bolo temático.', status: 'historico' }
+        { id: 'hy_1', tema: 'Capivara Cute', publico: 'Infantil', paleta: 'Caramelo, verde sálvia e creme', sugestao: 'Bolo decorado + topo Capivara + kit pegue e monte.', link_ref: '', status: 'historico' },
+        { id: 'hy_2', tema: 'Coquette / Laços Vintage', publico: 'Teen & Adulto', paleta: 'Rosa bebê, off-white e dourado', sugestao: 'Bolo coração vintage com laços de cetim.', link_ref: '', status: 'historico' },
+        { id: 'hy_3', tema: 'Stitch & Angel', publico: 'Infantil', paleta: 'Azul pastel, lilás e rosa', sugestao: 'Bolo chantininho degradê + painel redondo.', link_ref: '', status: 'historico' },
+        { id: 'hy_4', tema: 'Boteco Chic', publico: 'Teen & Adulto', paleta: 'Preto, dourado e madeira', sugestao: 'Kit festa adulto com salgados e bolo temático.', link_ref: '', status: 'historico' }
       ];
+    }
+    function buildRefLinks(termo, sufixo = 'festa decoracao') {
+      const q = encodeURIComponent(`${termo} ${sufixo}`.trim());
+      return {
+        pinterest: `https://br.pinterest.com/search/pins/?q=${q}`,
+        tiktok: `https://www.tiktok.com/search?q=${q}`,
+        trends: `https://trends.google.com.br/trends/explore?geo=BR&q=${encodeURIComponent(termo)}`
+      };
+    }
+    function abrirRadarHype(rede, inputId = 'hypeSearch', tipo = 'festa') {
+      const padrao = tipo === 'sabores' ? 'doces salgados confeitaria' : 'tema festa decoracao';
+      const q = ($(inputId)?.value || '').trim() || padrao;
+      const sufixo = tipo === 'sabores' ? 'receita confeitaria' : 'festa';
+      const links = buildRefLinks(q, sufixo);
+      window.open(links[rede], '_blank', 'noopener');
     }
     async function loadHypeFesta() {
       let local = []; try { local = JSON.parse(localStorage.getItem(HYPE_KEY) || '[]'); } catch {}
       if (hasSupabase) {
         try {
           const { data, error } = await sb.from(HYPE_TABLE).select('*').order('created_at', { ascending: false });
-          if (!error && Array.isArray(data) && data.length) { temasHype = data; localStorage.setItem(HYPE_KEY, JSON.stringify(temasHype)); renderHypeFesta(); return; }
+          if (!error && Array.isArray(data) && data.length) {
+            temasHype = data;
+            localStorage.setItem(HYPE_KEY, JSON.stringify(temasHype));
+            renderHypeFesta();
+            return;
+          }
         } catch {}
       }
-      temasHype = local.length ? local : defaultTemasHype(); renderHypeFesta();
+      temasHype = local.length ? local : defaultTemasHype();
+      renderHypeFesta();
     }
     function saveHypeLocal() { localStorage.setItem(HYPE_KEY, JSON.stringify(temasHype)); renderHypeFesta(); }
     function setHypeFilter(st) {
@@ -1298,14 +1368,9 @@
       ['todos', 'publicado', 'historico'].forEach(k => { const el = $('hf-' + k); if (el) el.className = k === st ? 'px-3 py-1 rounded-lg font-semibold bg-cafe text-white' : 'px-3 py-1 rounded-lg font-semibold text-cafe'; });
       renderHypeFesta();
     }
-    function abrirRadarHype(rede) {
-      const q = ($('hypeSearch')?.value || '').trim() || 'tema festa decoracao';
-      const urls = { trends: `https://trends.google.com.br/trends/explore?geo=BR&q=${encodeURIComponent(q)}`, pinterest: `https://br.pinterest.com/search/pins/?q=${encodeURIComponent(q + ' festa')}`, tiktok: `https://www.tiktok.com/search?q=${encodeURIComponent(q + ' festa')}` };
-      window.open(urls[rede], '_blank', 'noopener');
-    }
     $('hypeForm')?.addEventListener('submit', async e => {
       e.preventDefault();
-      const novo = { id: 'hy_' + Date.now(), tema: $('hyTema').value.trim(), publico: $('hyPublico').value, paleta: $('hyPaleta').value.trim(), sugestao: $('hySugestao').value.trim() || 'Bolo personalizado e decoração no tema.', status: 'historico', created_at: new Date().toISOString() };
+      const novo = { id: 'hy_' + Date.now(), tema: $('hyTema').value.trim(), publico: $('hyPublico').value, paleta: $('hyPaleta').value.trim(), sugestao: $('hySugestao').value.trim() || 'Bolo personalizado e decoração no tema.', link_ref: ($('hyLink')?.value || '').trim(), status: 'historico', created_at: new Date().toISOString() };
       temasHype.unshift(novo);
       if (hasSupabase) { try { await sb.from(HYPE_TABLE).upsert([novo]); } catch {} }
       $('hypeForm').reset(); saveHypeLocal(); showToast(`"${novo.tema}" salvo no histórico!`);
@@ -1337,7 +1402,9 @@
       const box = $('hypeGrid'); if (!box) return;
       const q = ($('hypeSearch')?.value || '').trim().toLowerCase();
       const list = temasHype.filter(t => (hypeFilter === 'todos' || t.status === hypeFilter) && (!q || `${t.tema} ${t.publico} ${t.paleta} ${t.sugestao}`.toLowerCase().includes(q)));
-      box.innerHTML = list.length ? list.map(t => `
+      box.innerHTML = list.length ? list.map(t => {
+        const refs = buildRefLinks(t.tema, 'festa decoracao');
+        return `
         <article class="bg-white rounded-2xl p-4 border ${t.status === 'publicado' ? 'border-emerald-300' : 'border-rosa/30'} flex flex-col justify-between space-y-3">
           <div>
             <div class="flex items-center justify-between gap-2 mb-1.5">
@@ -1347,6 +1414,13 @@
             <h3 class="font-serif text-lg font-bold text-cafe">${esc(t.tema)}</h3>
             ${t.paleta ? `<p class="text-[11px] text-dourado font-medium mt-0.5">Paleta: ${esc(t.paleta)}</p>` : ''}
             <p class="text-xs text-cafe/75 mt-2">${esc(t.sugestao)}</p>
+            <div class="flex flex-wrap items-center gap-1.5 mt-2.5 text-[11px]">
+              <span class="text-cafe/50">Referências:</span>
+              <a href="${refs.pinterest}" target="_blank" rel="noopener" class="px-2 py-0.5 rounded-lg bg-creme border border-rosa/30 text-cafe hover:bg-rosa/20">Pinterest ↗</a>
+              <a href="${refs.tiktok}" target="_blank" rel="noopener" class="px-2 py-0.5 rounded-lg bg-creme border border-rosa/30 text-cafe hover:bg-rosa/20">TikTok ↗</a>
+              <a href="${refs.trends}" target="_blank" rel="noopener" class="px-2 py-0.5 rounded-lg bg-creme border border-rosa/30 text-cafe hover:bg-rosa/20">Trends ↗</a>
+              ${t.link_ref ? `<a href="${esc(t.link_ref)}" target="_blank" rel="noopener" class="px-2 py-0.5 rounded-lg bg-amber-50 border border-dourado/40 text-cafe font-semibold">Link salvo ↗</a>` : ''}
+            </div>
           </div>
           <div class="flex flex-wrap gap-1.5 pt-2 border-t border-rosa/20">
             ${t.status === 'publicado'
@@ -1354,13 +1428,94 @@
               : `<button type="button" onclick="publicarTemaNoSite('${t.id}')" class="flex-1 py-1.5 px-2.5 rounded-xl bg-cafe text-white text-xs font-semibold hover:bg-cafeDark">Publicar no Site</button>`}
             <button type="button" onclick="excluirTemaHype('${t.id}')" class="p-1.5 rounded-xl bg-red-50 text-red-600 hover:bg-red-100" title="Excluir"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
           </div>
-        </article>`).join('') : '<div class="col-span-full bg-white rounded-2xl p-6 text-center text-xs text-cafe/60 border border-dashed border-rosa/40">Nenhum tema encontrado.</div>';
+        </article>`;
+      }).join('') : '<div class="col-span-full bg-white rounded-2xl p-6 text-center text-xs text-cafe/60 border border-dashed border-rosa/40">Nenhum tema encontrado.</div>';
+      lucide.createIcons();
+    }
+
+    // ================= RM SABORES · HYPE (DOCES & SALGADOS) =================
+    function defaultHypeSabores() {
+      return [
+        { id: 'hs_1', nome: 'Bombom Aberto de Morango & Ninho', linha: 'Doces', porcao: 'Taça / Unidade', sugestao: 'Sabor viral de alto giro; ótimo para edição limitada de fim de semana.', link_ref: '', status: 'historico' },
+        { id: 'hs_2', nome: 'Pistache com Chocolate Branco', linha: 'Doces', porcao: 'Fatia / Bolo', sugestao: 'Recheio premium com ótima percepção de valor.', link_ref: '', status: 'historico' },
+        { id: 'hs_3', nome: 'Cento Misto Festa (Coxinha, Kibe & Bolinha)', linha: 'Salgados', porcao: 'Cento (100 un)', sugestao: 'Combo clássico de maior giro; ótimo para manter margem no CMV.', link_ref: '', status: 'historico' },
+        { id: 'hs_4', nome: 'Box Degustação Salgados + Docinhos', linha: 'Combos', porcao: 'Box 25 + 25 un', sugestao: 'Ideal para reuniões, jogos e encomendas rápidas.', link_ref: '', status: 'historico' }
+      ];
+    }
+    function loadHypeSabores() {
+      let local = [];
+      try { local = JSON.parse(localStorage.getItem(HYPE_SABORES_KEY) || '[]'); } catch {}
+      hypeSabores = local.length ? local : defaultHypeSabores();
+      renderHypeSabores();
+    }
+    function saveHypeSabores() { localStorage.setItem(HYPE_SABORES_KEY, JSON.stringify(hypeSabores)); renderHypeSabores(); }
+    function setHypeSaboresFilter(st) {
+      hypeSaboresFilter = st;
+      ['todos', 'publicado', 'historico'].forEach(k => { const el = $('hsf-' + k); if (el) el.className = k === st ? 'px-3 py-1 rounded-lg font-semibold bg-cafe text-white' : 'px-3 py-1 rounded-lg font-semibold text-cafe'; });
+      renderHypeSabores();
+    }
+    $('hypeSaboresForm')?.addEventListener('submit', e => {
+      e.preventDefault();
+      const novo = { id: 'hs_' + Date.now(), nome: $('hsNome').value.trim(), linha: $('hsLinha').value, porcao: $('hsPorcao').value.trim(), sugestao: $('hsSugestao').value.trim() || 'Edição em alta sob encomenda.', link_ref: ($('hsLink')?.value || '').trim(), status: 'historico', created_at: new Date().toISOString() };
+      hypeSabores.unshift(novo);
+      $('hypeSaboresForm').reset(); saveHypeSabores(); showToast(`"${novo.nome}" salvo no histórico de Sabores!`);
+    });
+    function publicarSaborNoSite(id) {
+      const s = hypeSabores.find(x => x.id === id); if (!s) return;
+      s.status = 'publicado'; saveHypeSabores();
+      switchMainTab('vitrine'); resetForm();
+      $('prodDivisao').value = 'sabores'; $('prodCategoria').value = s.linha; $('prodSubcategoria').value = 'Em Alta';
+      $('prodNome').value = s.nome; $('prodDescricao').value = `${s.sugestao}${s.porcao ? ' Porção: ' + s.porcao + '.' : ''}`; $('prodStatus').value = 'destaque';
+      showToast(`"${s.nome}" enviado para a Vitrine RM Sabores! Adicione preço e foto.`);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function moverSaborHistorico(id) {
+      const s = hypeSabores.find(x => x.id === id); if (!s) return;
+      s.status = 'historico'; saveHypeSabores(); showToast(`"${s.nome}" movido para o histórico.`);
+    }
+    async function excluirHypeSabor(id) {
+      const ok = await showConfirm('Remover este item do histórico?', 'Excluir item', 'Sim, excluir'); if (!ok) return;
+      hypeSabores = hypeSabores.filter(x => x.id !== id); saveHypeSabores();
+    }
+    function renderHypeSabores() {
+      const box = $('hypeSaboresGrid'); if (!box) return;
+      const q = ($('hypeSaboresSearch')?.value || '').trim().toLowerCase();
+      const linha = $('hypeSaboresLinhaFilter')?.value || 'todos';
+      const list = hypeSabores.filter(s => (hypeSaboresFilter === 'todos' || s.status === hypeSaboresFilter) && (linha === 'todos' || s.linha === linha) && (!q || `${s.nome} ${s.linha} ${s.porcao} ${s.sugestao}`.toLowerCase().includes(q)));
+      box.innerHTML = list.length ? list.map(s => {
+        const refs = buildRefLinks(s.nome, s.linha === 'Salgados' ? 'salgados festa receita' : 'confeitaria doce');
+        return `
+        <article class="bg-white rounded-2xl p-4 border ${s.status === 'publicado' ? 'border-emerald-300' : 'border-rosa/30'} flex flex-col justify-between space-y-3">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-dourado/20 text-cafeDark">${esc(s.linha)}</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${s.status === 'publicado' ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-700'}">${s.status === 'publicado' ? 'Publicado no site' : 'Histórico'}</span>
+            </div>
+            <h3 class="font-serif text-lg font-bold text-cafe">${esc(s.nome)}</h3>
+            ${s.porcao ? `<p class="text-[11px] text-dourado font-medium mt-0.5">Porção: ${esc(s.porcao)}</p>` : ''}
+            <p class="text-xs text-cafe/75 mt-2">${esc(s.sugestao)}</p>
+            <div class="flex flex-wrap items-center gap-1.5 mt-2.5 text-[11px]">
+              <span class="text-cafe/50">Referências:</span>
+              <a href="${refs.pinterest}" target="_blank" rel="noopener" class="px-2 py-0.5 rounded-lg bg-creme border border-rosa/30 text-cafe hover:bg-rosa/20">Pinterest ↗</a>
+              <a href="${refs.tiktok}" target="_blank" rel="noopener" class="px-2 py-0.5 rounded-lg bg-creme border border-rosa/30 text-cafe hover:bg-rosa/20">TikTok ↗</a>
+              <a href="${refs.trends}" target="_blank" rel="noopener" class="px-2 py-0.5 rounded-lg bg-creme border border-rosa/30 text-cafe hover:bg-rosa/20">Trends ↗</a>
+              ${s.link_ref ? `<a href="${esc(s.link_ref)}" target="_blank" rel="noopener" class="px-2 py-0.5 rounded-lg bg-amber-50 border border-dourado/40 text-cafe font-semibold">Link salvo ↗</a>` : ''}
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-1.5 pt-2 border-t border-rosa/20">
+            ${s.status === 'publicado'
+              ? `<button type="button" onclick="moverSaborHistorico('${s.id}')" class="flex-1 py-1.5 px-2.5 rounded-xl border border-rosa/50 text-cafe text-xs font-semibold hover:bg-rosa/10">Mover p/ Histórico</button>`
+              : `<button type="button" onclick="publicarSaborNoSite('${s.id}')" class="flex-1 py-1.5 px-2.5 rounded-xl bg-cafe text-white text-xs font-semibold hover:bg-cafeDark">Publicar no Site</button>`}
+            <button type="button" onclick="excluirHypeSabor('${s.id}')" class="p-1.5 rounded-xl bg-red-50 text-red-600 hover:bg-red-100" title="Excluir"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+          </div>
+        </article>`;
+      }).join('') : '<div class="col-span-full bg-white rounded-2xl p-6 text-center text-xs text-cafe/60 border border-dashed border-rosa/40">Nenhum sabor ou combo encontrado.</div>';
       lucide.createIcons();
     }
 
     // ================= BACKUP =================
     function copiarBackup() {
-      navigator.clipboard.writeText(JSON.stringify({ produtos, pedidos, banners, temasHype, usuarios, estoque: E }))
+      navigator.clipboard.writeText(JSON.stringify({ produtos, pedidos, banners, temasHype, hypeSabores, usuarios, estoque: E }))
         .then(() => showToast('Backup copiado!'), () => showToast('Erro ao copiar.', 'Erro'));
     }
     function restaurarBackup() {
@@ -1370,9 +1525,10 @@
         if (Array.isArray(d.pedidos)) { pedidos = d.pedidos; localStorage.setItem(PED_KEY, JSON.stringify(pedidos)); }
         if (Array.isArray(d.banners)) { banners = d.banners; localStorage.setItem(BAN_KEY, JSON.stringify(banners)); }
         if (Array.isArray(d.temasHype)) { temasHype = d.temasHype; localStorage.setItem(HYPE_KEY, JSON.stringify(temasHype)); }
+        if (Array.isArray(d.hypeSabores)) { hypeSabores = d.hypeSabores; localStorage.setItem(HYPE_SABORES_KEY, JSON.stringify(hypeSabores)); }
         if (Array.isArray(d.usuarios)) { usuarios = d.usuarios; localStorage.setItem(USR_KEY, JSON.stringify(usuarios)); }
         if (d.estoque && Array.isArray(d.estoque.items)) { E = d.estoque; localStorage.setItem(EST_KEY, JSON.stringify(E)); }
-        renderVitrine(); renderPedidos(); renderEstoque(); renderBannersAdmin(); renderHypeFesta(); renderUsuarios();
+        renderVitrine(); renderPedidos(); renderEstoque(); renderBannersAdmin(); renderHypeFesta(); renderHypeSabores(); renderUsuarios();
         showToast('Backup restaurado com sucesso!');
       } catch { showToast('JSON inválido. Cole o backup completo.', 'Erro'); }
     }
