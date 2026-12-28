@@ -65,6 +65,7 @@
         <a href="#catalogo" class="hover:text-douradoDark transition">Catálogo</a>
         <a href="#como-funciona" class="hover:text-douradoDark transition">Como funciona</a>
         <a href="#guia-bolos" class="hover:text-douradoDark transition">Guia de Bolos</a>
+        <a href="#instagram" class="hover:text-douradoDark transition">Instagram</a>
         <a href="#faq" class="hover:text-douradoDark transition">FAQ</a>
       </nav>
 
@@ -80,6 +81,7 @@
       <a href="#catalogo" class="px-3 py-2 rounded-full bg-white border border-rosa/40">Catálogo</a>
       <a href="#como-funciona" class="px-3 py-2 rounded-full bg-white border border-rosa/40">Como funciona</a>
       <a href="#guia-bolos" class="px-3 py-2 rounded-full bg-white border border-rosa/40">Guia de Bolos</a>
+      <a href="#instagram" class="px-3 py-2 rounded-full bg-white border border-rosa/40">Instagram</a>
       <a href="#faq" class="px-3 py-2 rounded-full bg-white border border-rosa/40">FAQ</a>
     </nav>
   </header>
@@ -227,6 +229,23 @@
           <li class="flex items-start gap-2"><i data-lucide="info" class="w-4 h-4 text-douradoDark shrink-0 mt-0.5"></i> O peso pode variar de acordo com o recheio escolhido.</li>
           <li class="flex items-start gap-2"><i data-lucide="scissors" class="w-4 h-4 text-douradoDark shrink-0 mt-0.5"></i> A quantidade de fatias pode variar conforme o modo de corte.</li>
         </ul>
+      </div>
+    </section>
+
+    <!-- Destaques do Instagram / Marketing (posts curados no Admin) -->
+    <section id="instagram" class="hidden max-w-6xl mx-auto px-4 pb-12">
+      <div class="bg-white rounded-3xl border border-rosa/30 p-6 md:p-8 shadow-sm">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-5">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-douradoDark">Bastidores &amp; Campanhas</span>
+            <h2 class="font-serif text-2xl md:text-3xl font-bold text-cafe mt-1">Destaques do Instagram</h2>
+            <p class="text-sm text-cafe/70 mt-1">Acompanhe novidades e encomendas recentes em <a id="igSectionLink" href="https://www.instagram.com/rm.saboresefesta" target="_blank" rel="noopener" class="font-semibold text-douradoDark hover:underline">@rm.saboresefesta</a>.</p>
+          </div>
+          <a id="igFollowBtn" href="https://www.instagram.com/rm.saboresefesta" target="_blank" rel="noopener" class="px-4 py-2.5 rounded-xl bg-cafe text-white text-sm font-medium hover:bg-cafeDark transition inline-flex items-center gap-2 self-start">
+            <i class="fa-brands fa-instagram" aria-hidden="true"></i> Seguir no Instagram
+          </a>
+        </div>
+        <div id="marketingPostsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
       </div>
     </section>
 
@@ -423,16 +442,21 @@
     const LOCAL_KEY = 'rm_sabores_festa_produtos_v1';
     const PED_KEY = 'rm_sabores_festa_pedidos_v1';
     const BAN_KEY = 'rm_sabores_festa_banners_v1';
+    const MKT_KEY = 'rm_sabores_festa_marketing_v1';
     const CART_KEY = 'rm_sabores_festa_cart_v1';
     const PROD_TABLE = cfg.supabase?.table || 'rm_produtos';
     const PED_TABLE = cfg.supabase?.ordersTable || 'rm_pedidos';
     const BAN_TABLE = cfg.supabase?.bannersTable || 'rm_banners';
+    const MKT_TABLE = cfg.supabase?.marketingTable || 'rm_marketing_posts';
     const WHATSAPP_NUM = String(cfg.brand?.whatsappNumber || cfg.whatsapp || '5511913536697').replace(/\D/g, '');
+    const IG_HANDLE = cfg.brand?.instagramHandle || '@rm.saboresefesta';
+    const IG_URL = cfg.brand?.instagramUrl || 'https://www.instagram.com/rm.saboresefesta';
     const hasSupabase = Boolean(cfg.supabase?.url && cfg.supabase?.anonKey && window.supabase);
     const sb = hasSupabase ? window.supabase.createClient(cfg.supabase.url, cfg.supabase.anonKey) : null;
 
     let produtos = [];
     let banners = [];
+    let mktPosts = [];
     let bannerIdx = 0;
     let bannerTimer = null;
     let currentDiv = 'todos';
@@ -713,6 +737,64 @@
       });
     }
 
+    // ================= MARKETING / INSTAGRAM =================
+    async function loadMarketingPosts() {
+      let list = [];
+      if (hasSupabase) {
+        try {
+          const { data, error } = await sb.from(MKT_TABLE).select('*').eq('ativo', true).order('ordem', { ascending: true }).order('created_at', { ascending: false });
+          if (!error && Array.isArray(data)) list = data;
+        } catch {}
+      }
+      if (!list.length) {
+        try { list = JSON.parse(localStorage.getItem(MKT_KEY) || '[]').filter(p => p && p.ativo); } catch {}
+      }
+      mktPosts = list || [];
+      renderMarketingPosts();
+    }
+
+    async function sharePost(url, titulo) {
+      const shareData = { title: titulo || 'RM Sabores & Festa', text: `Confira na RM Sabores & Festa: ${titulo}`, url };
+      if (navigator.share) {
+        try { await navigator.share(shareData); return; } catch {}
+      }
+      try { await navigator.clipboard.writeText(url); showToast('Link copiado para compartilhar!'); } catch { showToast('Não foi possível copiar o link.'); }
+    }
+
+    function renderMarketingPosts() {
+      const sec = $('instagram');
+      const grid = $('marketingPostsGrid');
+      if (!sec || !grid) return;
+      if ($('igSectionLink')) { $('igSectionLink').href = IG_URL; $('igSectionLink').textContent = IG_HANDLE; }
+      if ($('igFollowBtn')) $('igFollowBtn').href = IG_URL;
+      if (!mktPosts.length) { sec.classList.add('hidden'); return; }
+      sec.classList.remove('hidden');
+      grid.innerHTML = mktPosts.map(p => `
+        <article class="bg-creme/40 rounded-3xl border border-rosa/30 overflow-hidden flex flex-col justify-between shadow-sm hover:shadow-md transition">
+          <div>
+            ${p.imagem_capa
+              ? `<img src="${esc(p.imagem_capa)}" alt="${esc(p.titulo)}" loading="lazy" class="w-full aspect-[4/3] object-cover object-center bg-creme" />`
+              : `<div class="w-full aspect-[4/3] bg-rosa/15 flex items-center justify-center text-douradoDark text-xs font-semibold">${esc(IG_HANDLE)}</div>`}
+            <div class="p-4 space-y-1.5">
+              <span class="inline-block px-2.5 py-0.5 rounded-full bg-white border border-rosa/40 text-cafeDark text-[10px] font-semibold">${esc(p.campanha || 'Destaque')}</span>
+              <h3 class="font-serif text-lg font-bold text-cafe leading-snug">${esc(p.titulo)}</h3>
+              ${p.legenda ? `<p class="text-xs text-cafe/75 line-clamp-3">${esc(p.legenda)}</p>` : ''}
+            </div>
+          </div>
+          <div class="px-4 py-3 border-t border-rosa/20 bg-white flex items-center justify-between gap-2 text-xs">
+            <a href="${esc(p.url_instagram)}" target="_blank" rel="noopener" class="font-semibold text-douradoDark hover:underline inline-flex items-center gap-1">Ver no Instagram ↗</a>
+            <button type="button" data-share-url="${esc(p.url_instagram)}" data-share-title="${esc(p.titulo)}" class="share-post-btn px-3 py-1.5 rounded-xl border border-rosa/50 text-cafe font-semibold hover:bg-rosa/10 inline-flex items-center gap-1">
+              <i data-lucide="share-2" class="w-3.5 h-3.5"></i> Compartilhar
+            </button>
+          </div>
+        </article>
+      `).join('');
+      grid.querySelectorAll('.share-post-btn').forEach(btn => {
+        btn.addEventListener('click', () => sharePost(btn.dataset.shareUrl, btn.dataset.shareTitle));
+      });
+      if (window.lucide) lucide.createIcons();
+    }
+
     function loadCart() { try { cart = JSON.parse(localStorage.getItem(CART_KEY) || '[]'); } catch { cart = []; } updateCartBadge(); }
     function saveCart() { localStorage.setItem(CART_KEY, JSON.stringify(cart)); updateCartBadge(); renderCart(); }
     function updateCartBadge() { $('cartCount').textContent = cart.reduce((a, i) => a + (i.qtd || 1), 0); }
@@ -784,7 +866,7 @@
     $('anoAtual').textContent = new Date().getFullYear();
     updateBusinessHours();
     setInterval(updateBusinessHours, 60000);
-    loadCart(); loadBanners(); loadProdutos();
+    loadCart(); loadBanners(); loadProdutos(); loadMarketingPosts();
     if (window.lucide) lucide.createIcons();
   </script>
 </body>
