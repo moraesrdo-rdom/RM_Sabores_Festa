@@ -131,6 +131,9 @@
       <button type="button" role="tab" onclick="switchMainTab('banners')" id="tabBtn-banners" class="px-4 py-2 rounded-xl text-sm font-semibold bg-white border border-rosa/40 text-cafe hover:bg-rosa/10 inline-flex items-center gap-2">
         <i data-lucide="image" class="w-4 h-4"></i> Banners (5)
       </button>
+      <button type="button" role="tab" onclick="switchMainTab('marketing')" id="tabBtn-marketing" class="px-4 py-2 rounded-xl text-sm font-semibold bg-white border border-rosa/40 text-cafe hover:bg-rosa/10 inline-flex items-center gap-2">
+        <i data-lucide="megaphone" class="w-4 h-4 text-douradoDark"></i> Marketing
+      </button>
       <button type="button" role="tab" onclick="switchMainTab('hype')" id="tabBtn-hype" class="px-4 py-2 rounded-xl text-sm font-semibold bg-white border border-rosa/40 text-cafe hover:bg-rosa/10 inline-flex items-center gap-2">
         <i data-lucide="flame" class="w-4 h-4 text-douradoDark"></i> RM Festa · Hype
       </button>
@@ -433,7 +436,69 @@
       <div id="bannersGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
     </section>
 
-    <!-- ================= ABA 5: RM FESTA · HYPE ================= -->
+    <!-- ================= ABA 5: MARKETING ================= -->
+    <section id="tab-marketing" class="hidden space-y-5">
+      <!-- Calendário de Campanhas Sazonais -->
+      <div class="bg-white rounded-2xl p-5 border border-rosa/30 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="font-serif text-xl font-bold text-cafe">Datas de Campanha</h2>
+            <p class="text-xs text-cafe/70">Planeje encomendas antecipadas e envie a data direto para um dos 5 slots de banner.</p>
+          </div>
+          <select id="mktAno" onchange="renderCampanhasMkt()" class="px-3 py-1.5 rounded-xl border border-rosa/40 bg-creme/40 text-xs font-semibold text-cafe">
+            <option value="2027" selected>2027</option>
+            <option value="2028">2028</option>
+          </select>
+        </div>
+        <div id="mktCampanhasGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+      </div>
+
+      <!-- Gerador Rápido de Copy & Link UTM -->
+      <div class="bg-white rounded-2xl p-5 border border-rosa/30 space-y-3">
+        <h2 class="font-serif text-xl font-bold text-cafe">Copy &amp; Link UTM Rápido</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-2">
+          <input id="utmCampanha" type="text" value="pascoa" placeholder="Campanha (ex: pascoa, dia-das-maes)" class="px-3 py-2 rounded-xl border border-rosa/40 text-xs" />
+          <input id="utmChamada" type="text" value="Encomendas abertas em Sorocaba! Garanta seu bolo e doces." placeholder="Chamada curta" class="md:col-span-2 px-3 py-2 rounded-xl border border-rosa/40 text-xs" />
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="gerarCopyMkt()" class="px-4 py-2 rounded-xl bg-cafe text-white text-xs font-semibold hover:bg-cafeDark">Gerar texto + link</button>
+          <button type="button" onclick="copiarCopyMkt()" class="px-4 py-2 rounded-xl border border-rosa/50 text-cafe text-xs font-semibold hover:bg-rosa/10">Copiar</button>
+        </div>
+        <textarea id="mktCopyOut" rows="3" readonly class="w-full px-3 py-2 rounded-xl border border-rosa/40 bg-creme/50 text-xs font-mono"></textarea>
+      </div>
+
+      <!-- Curadoria de Posts do Instagram -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <aside class="lg:col-span-4 bg-white rounded-2xl p-5 border border-rosa/30 space-y-3">
+          <h2 class="font-serif text-xl font-bold text-cafe">Post do Instagram</h2>
+          <form id="mktPostForm" class="space-y-2.5 text-xs">
+            <input id="mktTitulo" type="text" placeholder="Título curto *" required class="w-full px-3 py-2 rounded-xl border border-rosa/40" />
+            <input id="mktUrl" type="url" placeholder="URL do post ou Reel (instagram.com/...) *" required class="w-full px-3 py-2 rounded-xl border border-rosa/40" />
+            <div class="grid grid-cols-2 gap-2">
+              <input id="mktCampanhaTag" type="text" placeholder="Campanha (Ex: Páscoa)" class="px-3 py-2 rounded-xl border border-rosa/40" />
+              <input id="mktOrdem" type="number" value="0" placeholder="Ordem" class="px-3 py-2 rounded-xl border border-rosa/40" />
+            </div>
+            <input id="mktCapaUrl" type="url" placeholder="URL da imagem de capa (opcional)" class="w-full px-3 py-2 rounded-xl border border-rosa/40" />
+            <input id="mktCapaFile" type="file" accept="image/*" class="w-full text-[11px] file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:bg-rosa/30 file:text-cafe" />
+            <textarea id="mktLegenda" rows="2" placeholder="Legenda curta para o card no site" class="w-full px-3 py-2 rounded-xl border border-rosa/40"></textarea>
+            <label class="inline-flex items-center gap-2 font-semibold text-cafe">
+              <input id="mktAtivo" type="checkbox" checked class="rounded border-rosa/50" /> Exibir no site
+            </label>
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-douradoDark text-white font-semibold hover:opacity-90">Salvar post</button>
+          </form>
+        </aside>
+
+        <div class="lg:col-span-8 space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="font-serif text-xl font-bold text-cafe">Posts Cadastrados</h2>
+            <button type="button" onclick="loadMarketingPosts()" class="text-xs px-3 py-1.5 rounded-lg border border-rosa/50 text-cafe hover:bg-rosa/10">Atualizar</button>
+          </div>
+          <div id="mktPostsList" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ABA 6: RM FESTA · HYPE ================= -->
     <section id="tab-hype" class="hidden space-y-5">
       <div class="bg-white rounded-2xl p-5 border border-rosa/30 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
@@ -473,7 +538,7 @@
       <div id="hypeGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
     </section>
 
-    <!-- ================= ABA 6: RM SABORES · HYPE (DOCES & SALGADOS) ================= -->
+    <!-- ================= ABA 7: RM SABORES · HYPE (DOCES & SALGADOS) ================= -->
     <section id="tab-hypeSabores" class="hidden space-y-5">
       <div class="bg-white rounded-2xl p-5 border border-rosa/30 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
@@ -518,7 +583,7 @@
       <div id="hypeSaboresGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
     </section>
 
-    <!-- ================= ABA 7: USUÁRIOS ================= -->
+    <!-- ================= ABA 8: USUÁRIOS ================= -->
     <section id="tab-usuarios" class="hidden">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <aside class="lg:col-span-5">
@@ -568,11 +633,11 @@
       </div>
     </section>
 
-    <!-- ================= ABA 8: BACKUP ================= -->
+    <!-- ================= ABA 9: BACKUP ================= -->
     <section id="tab-backup" class="hidden max-w-2xl">
       <div class="bg-white rounded-2xl p-5 border border-rosa/30 space-y-3">
         <h2 class="font-serif text-xl font-bold text-cafe">Backup dos Dados</h2>
-        <p class="text-sm text-cafe/70">Copie o backup completo (Produtos, Pedidos, Banners, Temas Hype, Sabores Hype, Estoque e Compras) para guardar ou restaurar em outro aparelho.</p>
+        <p class="text-sm text-cafe/70">Copie o backup completo (Produtos, Pedidos, Banners, Marketing, Temas Hype, Sabores Hype, Estoque e Compras) para guardar ou restaurar em outro aparelho.</p>
         <button onclick="copiarBackup()" class="px-4 py-2 rounded-xl bg-cafe text-white text-sm font-semibold hover:bg-cafeDark">
           Copiar backup (JSON)
         </button>
@@ -604,6 +669,7 @@
     const EST_KEY = 'rm_sabores_festa_estoque_v1';
     const PED_KEY = 'rm_sabores_festa_pedidos_v1';
     const BAN_KEY = 'rm_sabores_festa_banners_v1';
+    const MKT_KEY = 'rm_sabores_festa_marketing_v1';
     const USR_KEY = 'rm_sabores_festa_usuarios_v1';
     const HYPE_KEY = 'rm_sabores_festa_hype_v1';
     const HYPE_SABORES_KEY = 'rm_sabores_festa_hype_sabores_v1';
@@ -611,12 +677,13 @@
     const PROD_TABLE = cfg.supabase?.table || 'rm_produtos';
     const PED_TABLE = cfg.supabase?.ordersTable || 'rm_pedidos';
     const BAN_TABLE = cfg.supabase?.bannersTable || 'rm_banners';
+    const MKT_TABLE = cfg.supabase?.marketingTable || 'rm_marketing_posts';
     const USR_TABLE = cfg.supabase?.usersTable || 'rm_usuarios_admin';
     const HYPE_TABLE = 'rm_temas_hype';
     const hasSupabase = Boolean(cfg.supabase?.url && cfg.supabase?.anonKey && window.supabase);
     const sb = hasSupabase ? window.supabase.createClient(cfg.supabase.url, cfg.supabase.anonKey) : null;
 
-    let produtos = [], pedidos = [], banners = [], usuarios = [], temasHype = [], hypeSabores = [];
+    let produtos = [], pedidos = [], banners = [], mktPosts = [], usuarios = [], temasHype = [], hypeSabores = [];
     let hypeFilter = 'todos', hypeSaboresFilter = 'todos', currentFilter = 'todos';
     let E = { items: [], compras: [], notas: [] };
     let scan = { msg: '', lista: null, data: '', chave: '' };
@@ -665,7 +732,7 @@
     }
 
     function switchMainTab(tab) {
-      ['vitrine', 'pedidos', 'estoque', 'banners', 'hype', 'hypeSabores', 'usuarios', 'backup'].forEach(t => {
+      ['vitrine', 'pedidos', 'estoque', 'banners', 'marketing', 'hype', 'hypeSabores', 'usuarios', 'backup'].forEach(t => {
         $('tab-' + t).classList.toggle('hidden', t !== tab);
         $('tabBtn-' + t).className = t === tab
           ? 'px-4 py-2 rounded-xl text-sm font-semibold bg-cafe text-white inline-flex items-center gap-2'
@@ -674,6 +741,7 @@
       if (tab === 'pedidos') renderPedidos();
       if (tab === 'estoque') renderEstoque();
       if (tab === 'banners') renderBannersAdmin();
+      if (tab === 'marketing') { renderCampanhasMkt(); renderMarketingPosts(); }
       if (tab === 'hype') renderHypeFesta();
       if (tab === 'hypeSabores') renderHypeSabores();
       if (tab === 'usuarios') renderUsuarios();
@@ -700,7 +768,7 @@
       $('storageBadge').innerHTML = hasSupabase
         ? `<span class="w-2 h-2 rounded-full bg-emerald-500 inline-block"></span> Supabase Auth + 2FA (${esc(userEmail)})`
         : '<span class="w-2 h-2 rounded-full bg-amber-500 inline-block"></span> Modo Local (localStorage)';
-      if (!dataLoaded) { dataLoaded = true; loadProdutos(); loadEstoque(); loadPedidos(); loadBanners(); loadHypeFesta(); loadHypeSabores(); loadUsuarios(); }
+      if (!dataLoaded) { dataLoaded = true; loadProdutos(); loadEstoque(); loadPedidos(); loadBanners(); loadMarketingPosts(); loadHypeFesta(); loadHypeSabores(); loadUsuarios(); }
       icons();
     }
     async function handleAuthenticatedSession(session, sourceEvent = '') {
@@ -1016,7 +1084,7 @@
         `).join('') : '<p class="text-xs text-cafe/60">Nenhuma entrega confirmada nesta data.</p>'}`;
     }
 
-    // ================= PEDIDOS, ESTOQUE, BANNERS, HYPE, BACKUP =================
+    // ================= PEDIDOS, ESTOQUE, BANNERS, MARKETING, HYPE, BACKUP =================
     function avaliarFaltasComEstoque(itens) {
       return (itens || []).map(it => {
         const nome = String(it.nome || '').trim(), qtd = Number(it.qtd || it.quantidade || 1);
@@ -1127,6 +1195,169 @@
     async function uploadBannerFile(slot, input) { const f = input.files && input.files[0]; if (!f) return; try { const url = await uploadImage(f); $('bImg' + slot).value = url; banners[slot - 1].imagem_url = url; showToast(`Imagem do Slot ${slot} otimizada e enviada!`); } catch (e) { showToast(e.message || 'Erro no upload do banner.', 'Erro'); } }
     async function salvarTodosBanners() { banners = banners.map(b => ({ slot: b.slot, ativo: $('bAtivo' + b.slot).checked, tag: ($('bTag' + b.slot).value || 'Destaque').trim(), titulo: ($('bTit' + b.slot).value || '').trim(), subtitulo: ($('bSub' + b.slot).value || '').trim(), imagem_url: ($('bImg' + b.slot).value || '').trim(), cta_texto: ($('bCta' + b.slot).value || 'Ver catálogo').trim(), divisao: $('bDiv' + b.slot).value, data_inicio: $('bIni' + b.slot).value || null, data_fim: $('bFim' + b.slot).value || null })); localStorage.setItem(BAN_KEY, JSON.stringify(banners)); if (hasSupabase) { const { error } = await sb.from(BAN_TABLE).upsert(banners, { onConflict: 'slot' }); if (error) return showToast('Salvo localmente, erro no Supabase: ' + error.message, 'Erro'); } showToast('5 banners salvos!'); }
 
+    // ================= MARKETING =================
+    function getCampanhasAno(ano) {
+      const pascoa = pascoaGregorian(ano);
+      const pIso = addDiasISO(pascoa, 0);
+      const mae = addDiasISO(new Date(ano, 4, 1), (7 - new Date(ano, 4, 1).getDay()) % 7 + 7);
+      const pais = addDiasISO(new Date(ano, 7, 1), (7 - new Date(ano, 7, 1).getDay()) % 7 + 7);
+      return [
+        { nome: 'Páscoa', data: pIso, janela: 'Abrir encomendas 30 dias antes' },
+        { nome: 'Dia das Mães', data: mae, janela: 'Abrir encomendas 25 dias antes' },
+        { nome: 'Dia dos Namorados', data: `${ano}-06-12`, janela: 'Kits e bolos PP/P' },
+        { nome: 'Festas Juninas', data: `${ano}-06-24`, janela: 'Doces, bolos e salgados' },
+        { nome: 'Dia dos Pais', data: pais, janela: 'Combos e sobremesas' },
+        { nome: 'Dia das Crianças', data: `${ano}-10-12`, janela: 'Temas infantis e kits' },
+        { nome: 'Natal', data: `${ano}-12-25`, janela: 'Fechar agenda 10 dias antes' },
+        { nome: 'Ano Novo', data: `${ano}-12-31`, janela: 'Sobremesas e encomendas' }
+      ];
+    }
+
+    function renderCampanhasMkt() {
+      const box = $('mktCampanhasGrid');
+      if (!box) return;
+      const ano = Number($('mktAno')?.value || 2027);
+      box.innerHTML = getCampanhasAno(ano).map(c => `
+        <div class="p-3.5 rounded-2xl border border-rosa/30 bg-creme/50 flex flex-col justify-between gap-2 text-xs">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <b class="text-cafe text-sm">${esc(c.nome)}</b>
+              <span class="px-2 py-0.5 rounded-full bg-white border border-rosa/30 font-semibold text-douradoDark">${c.data.split('-').reverse().join('/')}</span>
+            </div>
+            <p class="text-cafe/70 mt-1">${esc(c.janela)}</p>
+          </div>
+          <button type="button" onclick="usarCampanhaNoBanner('${esc(c.nome)}','${c.data}')" class="self-start px-3 py-1.5 rounded-xl bg-cafe text-white font-semibold hover:bg-cafeDark">
+            Usar no Banner
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function usarCampanhaNoBanner(nome, dataFim) {
+      switchMainTab('banners');
+      const slot = banners.find(b => !b.titulo)?.slot || 1;
+      if ($('bAtivo' + slot)) $('bAtivo' + slot).checked = true;
+      if ($('bTag' + slot)) $('bTag' + slot).value = nome;
+      if ($('bTit' + slot)) $('bTit' + slot).value = `Especial de ${nome}`;
+      if ($('bFim' + slot)) $('bFim' + slot).value = dataFim;
+      showToast(`Campanha "${nome}" preenchida no Slot ${slot}. Revise e clique em Salvar 5 banners.`);
+    }
+
+    function buildUtmUrl() {
+      const camp = encodeURIComponent((T('utmCampanha') || 'campanha').toLowerCase().replace(/\s+/g, '-'));
+      return `https://moraesrdo-rdom.github.io/RM_Sabores_Festa/?utm_source=instagram&utm_medium=social&utm_campaign=${camp}`;
+    }
+
+    function gerarCopyMkt() {
+      const chamada = T('utmChamada') || 'Encomendas abertas na RM Sabores & Festa!';
+      if ($('mktCopyOut')) $('mktCopyOut').value = `${chamada}\nConfira o cardápio e monte seu pedido: ${buildUtmUrl()}`;
+    }
+
+    function copiarCopyMkt() {
+      if (!$('mktCopyOut').value) gerarCopyMkt();
+      navigator.clipboard.writeText($('mktCopyOut').value).then(() => showToast('Copy + link UTM copiados!'));
+    }
+
+    async function loadMarketingPosts() {
+      renderCampanhasMkt();
+      gerarCopyMkt();
+      let local = [];
+      try { local = JSON.parse(localStorage.getItem(MKT_KEY) || '[]'); } catch {}
+      if (hasSupabase) {
+        try {
+          const { data, error } = await sb.from(MKT_TABLE).select('*').order('ordem', { ascending: true }).order('created_at', { ascending: false });
+          if (!error && Array.isArray(data)) {
+            mktPosts = data;
+            localStorage.setItem(MKT_KEY, JSON.stringify(mktPosts));
+            renderMarketingPosts();
+            return;
+          }
+        } catch {}
+      }
+      mktPosts = local;
+      renderMarketingPosts();
+    }
+
+    $('mktPostForm')?.addEventListener('submit', async e => {
+      e.preventDefault();
+      try {
+        const file = $('mktCapaFile').files[0];
+        let capa = T('mktCapaUrl');
+        if (file) capa = await uploadImage(file);
+        const payload = {
+          titulo: T('mktTitulo'),
+          url_instagram: T('mktUrl'),
+          imagem_capa: capa || '',
+          legenda: T('mktLegenda'),
+          campanha: T('mktCampanhaTag') || 'Geral',
+          ordem: Number(T('mktOrdem') || 0),
+          ativo: $('mktAtivo').checked
+        };
+        if (hasSupabase) {
+          const { data, error } = await sb.from(MKT_TABLE).insert([payload]).select().maybeSingle();
+          if (error) return showToast('Erro ao salvar post: ' + error.message, 'Erro');
+          if (data) mktPosts.unshift(data);
+        } else {
+          mktPosts.unshift({ id: 'mkt_' + Date.now(), ...payload });
+        }
+        localStorage.setItem(MKT_KEY, JSON.stringify(mktPosts));
+        $('mktPostForm').reset();
+        renderMarketingPosts();
+        showToast('Post salvo na curadoria de Marketing!');
+      } catch (err) {
+        showToast(err.message || 'Erro ao salvar post.', 'Erro');
+      }
+    });
+
+    async function toggleMktAtivo(id, ativo) {
+      if (hasSupabase) {
+        const { error } = await sb.from(MKT_TABLE).update({ ativo }).eq('id', id);
+        if (error) return showToast('Erro: ' + error.message, 'Erro');
+      }
+      mktPosts = mktPosts.map(p => p.id === id ? { ...p, ativo } : p);
+      localStorage.setItem(MKT_KEY, JSON.stringify(mktPosts));
+      renderMarketingPosts();
+    }
+
+    async function deleteMktPost(id) {
+      if (!(await showConfirm('Excluir este post da curadoria?', 'Excluir post', 'Sim, excluir'))) return;
+      if (hasSupabase) {
+        const { error } = await sb.from(MKT_TABLE).delete().eq('id', id);
+        if (error) return showToast('Erro: ' + error.message, 'Erro');
+      }
+      mktPosts = mktPosts.filter(p => p.id !== id);
+      localStorage.setItem(MKT_KEY, JSON.stringify(mktPosts));
+      renderMarketingPosts();
+    }
+
+    function renderMarketingPosts() {
+      const box = $('mktPostsList');
+      if (!box) return;
+      box.innerHTML = mktPosts.length ? mktPosts.map(p => `
+        <article class="bg-white rounded-2xl border border-rosa/30 overflow-hidden flex flex-col justify-between">
+          <div>
+            ${p.imagem_capa ? `<img src="${esc(p.imagem_capa)}" alt="${esc(p.titulo)}" class="w-full aspect-[4/3] object-cover bg-creme" loading="lazy" />` : ''}
+            <div class="p-3.5 space-y-1.5 text-xs">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2 py-0.5 rounded-full bg-rosa/25 text-cafeDark font-semibold">${esc(p.campanha || 'Geral')}</span>
+                <span class="px-2 py-0.5 rounded-full font-semibold ${p.ativo ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-600'}">${p.ativo ? 'No site' : 'Oculto'}</span>
+              </div>
+              <h3 class="font-serif text-base font-bold text-cafe">${esc(p.titulo)}</h3>
+              ${p.legenda ? `<p class="text-cafe/75 line-clamp-2">${esc(p.legenda)}</p>` : ''}
+            </div>
+          </div>
+          <div class="px-3.5 py-2.5 border-t border-rosa/20 flex items-center justify-between gap-2 text-xs">
+            <a href="${esc(p.url_instagram)}" target="_blank" rel="noopener" class="text-douradoDark font-semibold hover:underline">Abrir IG ↗</a>
+            <div class="flex gap-1.5">
+              <button type="button" onclick="toggleMktAtivo('${p.id}', ${!p.ativo})" class="px-2.5 py-1 rounded-lg border border-rosa/50 text-cafe">${p.ativo ? 'Ocultar' : 'Ativar'}</button>
+              <button type="button" onclick="deleteMktPost('${p.id}')" class="p-1 rounded-lg bg-red-50 text-red-600"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+            </div>
+          </div>
+        </article>
+      `).join('') : '<div class="col-span-full bg-white rounded-2xl p-6 text-center text-xs text-cafe/60 border border-dashed border-rosa/40">Nenhum post cadastrado ainda.</div>';
+      icons();
+    }
+
     function defaultTemasHype() { return [{ id: 'hy_1', tema: 'Capivara Cute', publico: 'Infantil', paleta: 'Caramelo, verde sálvia e creme', sugestao: 'Bolo decorado + topo Capivara + kit pegue e monte.', link_ref: '', status: 'historico' }, { id: 'hy_2', tema: 'Coquette / Laços Vintage', publico: 'Teen & Adulto', paleta: 'Rosa bebê, off-white e dourado', sugestao: 'Bolo coração vintage com laços de cetim.', link_ref: '', status: 'historico' }, { id: 'hy_3', tema: 'Stitch & Angel', publico: 'Infantil', paleta: 'Azul pastel, lilás e rosa', sugestao: 'Bolo chantininho degradê + painel redondo.', link_ref: '', status: 'historico' }, { id: 'hy_4', tema: 'Boteco Chic', publico: 'Teen & Adulto', paleta: 'Preto, dourado e madeira', sugestao: 'Kit festa adulto com salgados e bolo temático.', link_ref: '', status: 'historico' }]; }
     function buildRefLinks(termo, sufixo = 'festa decoracao') { const q = encodeURIComponent(`${termo} ${sufixo}`.trim()); return { pinterest: `https://br.pinterest.com/search/pins/?q=${q}`, tiktok: `https://www.tiktok.com/search?q=${q}`, trends: `https://trends.google.com.br/trends/explore?geo=BR&q=${encodeURIComponent(termo)}` }; }
     function abrirRadarHype(rede, inputId = 'hypeSearch', tipo = 'festa') { const padrao = tipo === 'sabores' ? 'doces salgados confeitaria' : 'tema festa decoracao'; const q = ($(inputId)?.value || '').trim() || padrao; window.open(buildRefLinks(q, tipo === 'sabores' ? 'receita confeitaria' : 'festa')[rede], '_blank', 'noopener'); }
@@ -1149,8 +1380,8 @@
     async function excluirHypeSabor(id) { if (!(await showConfirm('Remover este item do histórico?', 'Excluir item', 'Sim, excluir'))) return; hypeSabores = hypeSabores.filter(x => x.id !== id); saveHypeSabores(); }
     function renderHypeSabores() { const box = $('hypeSaboresGrid'); if (!box) return; const q = ($('hypeSaboresSearch')?.value || '').trim().toLowerCase(), linha = $('hypeSaboresLinhaFilter')?.value || 'todos'; const list = hypeSabores.filter(s => (hypeSaboresFilter === 'todos' || s.status === hypeSaboresFilter) && (linha === 'todos' || s.linha === linha) && (!q || `${s.nome} ${s.linha} ${s.porcao} ${s.sugestao}`.toLowerCase().includes(q))); box.innerHTML = list.length ? list.map(s => { const refs = buildRefLinks(s.nome, s.linha === 'Salgados' ? 'salgados festa receita' : 'confeitaria doce'); return `<article class="bg-white rounded-2xl p-4 border ${s.status === 'publicado' ? 'border-emerald-300' : 'border-rosa/30'} flex flex-col justify-between space-y-3"><div><div class="flex items-center justify-between gap-2 mb-1.5"><span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-dourado/20 text-cafeDark">${esc(s.linha)}</span><span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${s.status === 'publicado' ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-700'}">${s.status === 'publicado' ? 'Publicado no site' : 'Histórico'}</span></div><h3 class="font-serif text-lg font-bold text-cafe">${esc(s.nome)}</h3>${s.porcao ? `<p class="text-[11px] text-douradoDark font-medium mt-0.5">Porção: ${esc(s.porcao)}</p>` : ''}<p class="text-xs text-cafe/75 mt-2">${esc(s.sugestao)}</p><div class="flex flex-wrap items-center gap-1.5 mt-2.5 text-[11px]"><span class="text-cafe/50">Referências:</span><a href="${refs.pinterest}" target="_blank" rel="noopener" class="px-2 py-0.5 rounded-lg bg-creme border border-rosa/30 text-cafe hover:bg-rosa/20">Pinterest ↗</a><a href="${refs.tiktok}" target="_blank" rel="noopener" class="px-2 py-0.5 rounded-lg bg-creme border border-rosa/30 text-cafe hover:bg-rosa/20">TikTok ↗</a><a href="${refs.trends}" target="_blank" rel="noopener" class="px-2 py-0.5 rounded-lg bg-creme border border-rosa/30 text-cafe hover:bg-rosa/20">Trends ↗</a>${s.link_ref ? `<a href="${esc(s.link_ref)}" target="_blank" rel="noopener" class="px-2 py-0.5 rounded-lg bg-amber-50 border border-dourado/40 text-cafe font-semibold">Link salvo ↗</a>` : ''}</div></div><div class="flex flex-wrap gap-1.5 pt-2 border-t border-rosa/20">${s.status === 'publicado' ? `<button type="button" onclick="moverSaborHistorico('${s.id}')" class="flex-1 py-1.5 px-2.5 rounded-xl border border-rosa/50 text-cafe text-xs font-semibold hover:bg-rosa/10">Mover p/ Histórico</button>` : `<button type="button" onclick="publicarSaborNoSite('${s.id}')" class="flex-1 py-1.5 px-2.5 rounded-xl bg-cafe text-white text-xs font-semibold hover:bg-cafeDark">Publicar no Site</button>`}<button type="button" onclick="excluirHypeSabor('${s.id}')" class="p-1.5 rounded-xl bg-red-50 text-red-600 hover:bg-red-100" title="Excluir"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button></div></article>`; }).join('') : '<div class="col-span-full bg-white rounded-2xl p-6 text-center text-xs text-cafe/60 border border-dashed border-rosa/40">Nenhum sabor ou combo encontrado.</div>'; icons(); }
 
-    function copiarBackup() { navigator.clipboard.writeText(JSON.stringify({ produtos, pedidos, banners, temasHype, hypeSabores, usuarios, estoque: E })).then(() => showToast('Backup copiado!'), () => showToast('Erro ao copiar.', 'Erro')); }
-    function restaurarBackup() { try { const d = JSON.parse($('bkInput').value.trim()); if (Array.isArray(d.produtos)) { produtos = d.produtos; localStorage.setItem(LOCAL_KEY, JSON.stringify(produtos)); } if (Array.isArray(d.pedidos)) { pedidos = d.pedidos; localStorage.setItem(PED_KEY, JSON.stringify(pedidos)); } if (Array.isArray(d.banners)) { banners = d.banners; localStorage.setItem(BAN_KEY, JSON.stringify(banners)); } if (Array.isArray(d.temasHype)) { temasHype = d.temasHype; localStorage.setItem(HYPE_KEY, JSON.stringify(temasHype)); } if (Array.isArray(d.hypeSabores)) { hypeSabores = d.hypeSabores; localStorage.setItem(HYPE_SABORES_KEY, JSON.stringify(hypeSabores)); } if (Array.isArray(d.usuarios)) { usuarios = d.usuarios; localStorage.setItem(USR_KEY, JSON.stringify(usuarios)); } if (d.estoque && Array.isArray(d.estoque.items)) { E = d.estoque; localStorage.setItem(EST_KEY, JSON.stringify(E)); } renderVitrine(); renderPedidos(); renderEstoque(); renderBannersAdmin(); renderHypeFesta(); renderHypeSabores(); renderUsuarios(); showToast('Backup restaurado com sucesso!'); } catch { showToast('JSON inválido. Cole o backup completo.', 'Erro'); } }
+    function copiarBackup() { navigator.clipboard.writeText(JSON.stringify({ produtos, pedidos, banners, mktPosts, temasHype, hypeSabores, usuarios, estoque: E })).then(() => showToast('Backup copiado!'), () => showToast('Erro ao copiar.', 'Erro')); }
+    function restaurarBackup() { try { const d = JSON.parse($('bkInput').value.trim()); if (Array.isArray(d.produtos)) { produtos = d.produtos; localStorage.setItem(LOCAL_KEY, JSON.stringify(produtos)); } if (Array.isArray(d.pedidos)) { pedidos = d.pedidos; localStorage.setItem(PED_KEY, JSON.stringify(pedidos)); } if (Array.isArray(d.banners)) { banners = d.banners; localStorage.setItem(BAN_KEY, JSON.stringify(banners)); } if (Array.isArray(d.mktPosts)) { mktPosts = d.mktPosts; localStorage.setItem(MKT_KEY, JSON.stringify(mktPosts)); } if (Array.isArray(d.temasHype)) { temasHype = d.temasHype; localStorage.setItem(HYPE_KEY, JSON.stringify(temasHype)); } if (Array.isArray(d.hypeSabores)) { hypeSabores = d.hypeSabores; localStorage.setItem(HYPE_SABORES_KEY, JSON.stringify(hypeSabores)); } if (Array.isArray(d.usuarios)) { usuarios = d.usuarios; localStorage.setItem(USR_KEY, JSON.stringify(usuarios)); } if (d.estoque && Array.isArray(d.estoque.items)) { E = d.estoque; localStorage.setItem(EST_KEY, JSON.stringify(E)); } renderVitrine(); renderPedidos(); renderEstoque(); renderBannersAdmin(); renderCampanhasMkt(); renderMarketingPosts(); renderHypeFesta(); renderHypeSabores(); renderUsuarios(); showToast('Backup restaurado com sucesso!'); } catch { showToast('JSON inválido. Cole o backup completo.', 'Erro'); } }
 
     icons();
     checkAuth();
