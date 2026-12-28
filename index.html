@@ -109,18 +109,30 @@
 
     <!-- Cabeçalho da Vitrine + Divisões -->
     <section id="catalogo" class="max-w-6xl mx-auto px-4 pt-8 pb-4">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-5">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-4">
         <div>
           <span class="text-xs font-semibold uppercase tracking-wider text-douradoDark">Vitrine Online</span>
           <h1 class="font-serif text-3xl md:text-4xl font-bold text-cafe mt-1">Bolos e doces para festas em Sorocaba</h1>
           <p class="text-sm text-cafe/70 mt-1">Escolha os seus favoritos e envie o pedido direto pelo WhatsApp.</p>
         </div>
 
-        <div class="inline-flex bg-white p-1 rounded-2xl border border-rosa/40 shadow-sm self-start">
-          <button type="button" data-div="todos" class="div-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-cafe text-white transition">Todos</button>
-          <button type="button" data-div="sabores" class="div-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-cafe hover:bg-rosa/10 transition">RM Sabores</button>
-          <button type="button" data-div="festa" class="div-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-cafe hover:bg-rosa/10 transition">RM Festa</button>
+        <div class="flex flex-wrap items-center gap-2 self-start">
+          <div class="inline-flex bg-white p-1 rounded-2xl border border-rosa/40 shadow-sm">
+            <button type="button" data-div="todos" class="div-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-cafe text-white transition">Todos</button>
+            <button type="button" data-div="sabores" class="div-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-cafe hover:bg-rosa/10 transition">RM Sabores</button>
+            <button type="button" data-div="festa" class="div-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-cafe hover:bg-rosa/10 transition">RM Festa</button>
+          </div>
+          <a id="customOrderBtn" href="https://wa.me/5511913536697?text=Ol%C3%A1!%20Gostaria%20de%20um%20or%C3%A7amento%20de%20encomenda%20personalizada." target="_blank" rel="noopener" class="px-3.5 py-2.5 rounded-2xl bg-white border border-dourado/60 text-cafe text-xs sm:text-sm font-semibold hover:bg-amber-50 transition">
+            Sob medida
+          </a>
         </div>
+      </div>
+
+      <!-- Faixa curta de confiança local -->
+      <div class="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-[11px] sm:text-xs text-cafe/75 bg-white/80 border border-rosa/25 rounded-2xl px-4 py-2.5 mb-5">
+        <span><strong class="text-cafe">Sorocaba - SP:</strong> retirada ou entrega</span>
+        <span><strong class="text-cafe">Antecedência:</strong> 3 a 5 dias (bolos/kits)</span>
+        <span><strong class="text-cafe">Pagamento:</strong> Pix ou cartão</span>
       </div>
 
       <!-- Filtros de Categoria + Subcategoria + Busca -->
@@ -144,7 +156,7 @@
     </section>
 
     <!-- Como Funciona -->
-    <section id="como-funciona" class="max-w-6xl mx-auto px-4 py-10">
+    <section id="como-funciona" class="max-w-6xl mx-auto px-4 py-8">
       <div class="bg-white rounded-3xl border border-rosa/30 p-6 md:p-8 shadow-sm">
         <div class="text-center max-w-xl mx-auto mb-6">
           <span class="text-xs font-semibold uppercase tracking-wider text-douradoDark">Praticidade</span>
@@ -170,16 +182,15 @@
       </div>
     </section>
 
-    <!-- Guia de Tamanhos & Fatias dos Bolos -->
-    <section id="guia-bolos" class="max-w-6xl mx-auto px-4 pb-12">
-      <div class="bg-white rounded-3xl border border-rosa/30 p-6 md:p-8 shadow-sm">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-5">
+    <!-- Guia de Tamanhos & Fatias dos Bolos (compactado) -->
+    <section id="guia-bolos" class="max-w-6xl mx-auto px-4 pb-10">
+      <div class="bg-white rounded-3xl border border-rosa/30 p-6 md:p-7 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-4">
           <div>
-            <span class="text-xs font-semibold uppercase tracking-wider text-douradoDark">Seu bolo do tamanho certo, sem erro</span>
-            <h2 class="font-serif text-2xl md:text-3xl font-bold text-cafe mt-1">Guia de Tamanhos (Bolos Redondos)</h2>
-            <p class="text-sm text-cafe/70 mt-1">Referência padrão festa para ajudar você a escolher sem faltar nem sobrar demais.</p>
+            <span class="text-xs font-semibold uppercase tracking-wider text-douradoDark">Guia de Tamanhos</span>
+            <h2 class="font-serif text-2xl md:text-3xl font-bold text-cafe mt-0.5">Bolos Redondos</h2>
           </div>
-          <button type="button" onclick="openGuiaModal()" class="px-4 py-2.5 rounded-xl bg-cafe text-white text-sm font-medium hover:bg-cafeDark transition inline-flex items-center gap-2 self-start">
+          <button type="button" onclick="openGuiaModal()" class="px-4 py-2 rounded-xl bg-cafe text-white text-xs sm:text-sm font-medium hover:bg-cafeDark transition inline-flex items-center gap-2 self-start">
             <i data-lucide="scissors" class="w-4 h-4"></i> Ver esquema de corte
           </button>
         </div>
@@ -188,64 +199,66 @@
           <table class="w-full text-left text-sm border-collapse">
             <thead>
               <tr class="bg-creme text-cafe border-b border-rosa/30">
-                <th class="py-3 px-4 font-semibold">Tamanho</th>
-                <th class="py-3 px-4 font-semibold">Diâmetro</th>
-                <th class="py-3 px-4 font-semibold">Rendimento</th>
-                <th class="py-3 px-4 font-semibold">Peso aprox.</th>
+                <th class="py-2.5 px-4 font-semibold">Tamanho</th>
+                <th class="py-2.5 px-4 font-semibold">Diâmetro</th>
+                <th class="py-2.5 px-4 font-semibold">Rendimento</th>
+                <th class="py-2.5 px-4 font-semibold">Peso aprox.</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-rosa/20">
               <tr class="hover:bg-creme/40 transition">
-                <td class="py-3 px-4 font-bold text-cafe">PP</td>
-                <td class="py-3 px-4">10 cm</td>
-                <td class="py-3 px-4 font-medium text-emerald-800">Até 6 fatias</td>
-                <td class="py-3 px-4 text-cafe/80">600 g a 900 g</td>
+                <td class="py-2.5 px-4 font-bold text-cafe">PP</td>
+                <td class="py-2.5 px-4">10 cm</td>
+                <td class="py-2.5 px-4 font-medium text-emerald-800">Até 6 fatias</td>
+                <td class="py-2.5 px-4 text-cafe/80">600 g a 900 g</td>
               </tr>
               <tr class="hover:bg-creme/40 transition">
-                <td class="py-3 px-4 font-bold text-cafe">P</td>
-                <td class="py-3 px-4">15 cm</td>
-                <td class="py-3 px-4 font-medium text-emerald-800">Até 14 fatias</td>
-                <td class="py-3 px-4 text-cafe/80">1,2 kg a 1,8 kg</td>
+                <td class="py-2.5 px-4 font-bold text-cafe">P</td>
+                <td class="py-2.5 px-4">15 cm</td>
+                <td class="py-2.5 px-4 font-medium text-emerald-800">Até 14 fatias</td>
+                <td class="py-2.5 px-4 text-cafe/80">1,2 kg a 1,8 kg</td>
               </tr>
               <tr class="hover:bg-creme/40 transition">
-                <td class="py-3 px-4 font-bold text-cafe">M</td>
-                <td class="py-3 px-4">20 cm</td>
-                <td class="py-3 px-4 font-medium text-emerald-800">Até 28 fatias</td>
-                <td class="py-3 px-4 text-cafe/80">2,2 kg a 3,0 kg</td>
+                <td class="py-2.5 px-4 font-bold text-cafe">M</td>
+                <td class="py-2.5 px-4">20 cm</td>
+                <td class="py-2.5 px-4 font-medium text-emerald-800">Até 28 fatias</td>
+                <td class="py-2.5 px-4 text-cafe/80">2,2 kg a 3,0 kg</td>
               </tr>
               <tr class="hover:bg-creme/40 transition">
-                <td class="py-3 px-4 font-bold text-cafe">G</td>
-                <td class="py-3 px-4">25 cm</td>
-                <td class="py-3 px-4 font-medium text-emerald-800">Até 42 fatias</td>
-                <td class="py-3 px-4 text-cafe/80">3,5 kg a 4,4 kg</td>
+                <td class="py-2.5 px-4 font-bold text-cafe">G</td>
+                <td class="py-2.5 px-4">25 cm</td>
+                <td class="py-2.5 px-4 font-medium text-emerald-800">Até 42 fatias</td>
+                <td class="py-2.5 px-4 text-cafe/80">3,5 kg a 4,4 kg</td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <ul class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-cafe/75">
-          <li class="flex items-start gap-2"><i data-lucide="layers" class="w-4 h-4 text-douradoDark shrink-0 mt-0.5"></i> Bolos montados com <strong>3 camadas de massa</strong> e <strong>2 camadas de recheio</strong>.</li>
-          <li class="flex items-start gap-2"><i data-lucide="scale" class="w-4 h-4 text-douradoDark shrink-0 mt-0.5"></i> Porções calculadas com base em média de <strong>100 g por pessoa</strong> (padrão festa).</li>
-          <li class="flex items-start gap-2"><i data-lucide="info" class="w-4 h-4 text-douradoDark shrink-0 mt-0.5"></i> O peso pode variar de acordo com o recheio escolhido.</li>
-          <li class="flex items-start gap-2"><i data-lucide="scissors" class="w-4 h-4 text-douradoDark shrink-0 mt-0.5"></i> A quantidade de fatias pode variar conforme o modo de corte.</li>
-        </ul>
+        <p class="text-[11px] text-cafe/70 mt-3">
+          3 camadas de massa e 2 de recheio · Média de ~100 g/pessoa · Peso e fatias variam conforme recheio e corte.
+        </p>
       </div>
     </section>
 
-    <!-- Destaques do Instagram / Marketing (posts curados no Admin) -->
-    <section id="instagram" class="hidden max-w-6xl mx-auto px-4 pb-12">
-      <div class="bg-white rounded-3xl border border-rosa/30 p-6 md:p-8 shadow-sm">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-5">
+    <!-- Destaques do Instagram em Carrossel -->
+    <section id="instagram" class="hidden max-w-6xl mx-auto px-4 pb-10">
+      <div class="bg-white rounded-3xl border border-rosa/30 p-6 md:p-7 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
           <div>
             <span class="text-xs font-semibold uppercase tracking-wider text-douradoDark">Bastidores &amp; Campanhas</span>
-            <h2 class="font-serif text-2xl md:text-3xl font-bold text-cafe mt-1">Destaques do Instagram</h2>
-            <p class="text-sm text-cafe/70 mt-1">Acompanhe novidades e encomendas recentes em <a id="igSectionLink" href="https://www.instagram.com/rm.saboresefesta" target="_blank" rel="noopener" class="font-semibold text-douradoDark hover:underline">@rm.saboresefesta</a>.</p>
+            <h2 class="font-serif text-2xl md:text-3xl font-bold text-cafe mt-0.5">Instagram</h2>
           </div>
-          <a id="igFollowBtn" href="https://www.instagram.com/rm.saboresefesta" target="_blank" rel="noopener" class="px-4 py-2.5 rounded-xl bg-cafe text-white text-sm font-medium hover:bg-cafeDark transition inline-flex items-center gap-2 self-start">
-            <i class="fa-brands fa-instagram" aria-hidden="true"></i> Seguir no Instagram
-          </a>
+          <div class="flex items-center gap-2">
+            <button type="button" id="igPrevBtn" onclick="moveIgCarousel(-1)" aria-label="Post anterior" class="hidden w-9 h-9 rounded-xl border border-rosa/50 bg-creme text-cafe font-bold hover:bg-rosa/20 transition">‹</button>
+            <button type="button" id="igNextBtn" onclick="moveIgCarousel(1)" aria-label="Próximo post" class="hidden w-9 h-9 rounded-xl border border-rosa/50 bg-creme text-cafe font-bold hover:bg-rosa/20 transition">›</button>
+            <a id="igFollowBtn" href="https://www.instagram.com/rm.saboresefesta" target="_blank" rel="noopener" class="px-4 py-2 rounded-xl bg-cafe text-white text-xs sm:text-sm font-medium hover:bg-cafeDark transition inline-flex items-center gap-2">
+              <i class="fa-brands fa-instagram" aria-hidden="true"></i> <span id="igFollowLabel">@rm.saboresefesta</span>
+            </a>
+          </div>
         </div>
-        <div id="marketingPostsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+
+        <div id="igCarouselStage" class="max-w-xl mx-auto"></div>
+        <div id="igCarouselDots" class="flex justify-center gap-1.5 mt-4 hidden"></div>
       </div>
     </section>
 
@@ -457,6 +470,7 @@
     let produtos = [];
     let banners = [];
     let mktPosts = [];
+    let igIdx = 0;
     let bannerIdx = 0;
     let bannerTimer = null;
     let currentDiv = 'todos';
@@ -491,7 +505,7 @@
 
     // ================= HORÁRIO DE ATENDIMENTO =================
     const ATENDIMENTO = cfg.atendimento || {
-      dias: [1, 2, 3, 4, 5, 6], // 0=Dom, 1=Seg ... 6=Sáb
+      dias: [1, 2, 3, 4, 5, 6],
       inicio: 8,
       fim: 19
     };
@@ -737,7 +751,7 @@
       });
     }
 
-    // ================= MARKETING / INSTAGRAM =================
+    // ================= MARKETING / INSTAGRAM CARROSSEL =================
     async function loadMarketingPosts() {
       let list = [];
       if (hasSupabase) {
@@ -750,7 +764,14 @@
         try { list = JSON.parse(localStorage.getItem(MKT_KEY) || '[]').filter(p => p && p.ativo); } catch {}
       }
       mktPosts = list || [];
-      renderMarketingPosts();
+      igIdx = 0;
+      renderMarketingCarousel();
+    }
+
+    function moveIgCarousel(delta) {
+      if (!mktPosts.length) return;
+      igIdx = (igIdx + delta + mktPosts.length) % mktPosts.length;
+      renderMarketingCarousel();
     }
 
     async function sharePost(url, titulo) {
@@ -761,37 +782,62 @@
       try { await navigator.clipboard.writeText(url); showToast('Link copiado para compartilhar!'); } catch { showToast('Não foi possível copiar o link.'); }
     }
 
-    function renderMarketingPosts() {
+    function renderMarketingCarousel() {
       const sec = $('instagram');
-      const grid = $('marketingPostsGrid');
-      if (!sec || !grid) return;
-      if ($('igSectionLink')) { $('igSectionLink').href = IG_URL; $('igSectionLink').textContent = IG_HANDLE; }
+      const stage = $('igCarouselStage');
+      const dots = $('igCarouselDots');
+      const prev = $('igPrevBtn');
+      const next = $('igNextBtn');
+      if (!sec || !stage) return;
+
       if ($('igFollowBtn')) $('igFollowBtn').href = IG_URL;
+      if ($('igFollowLabel')) $('igFollowLabel').textContent = IG_HANDLE;
+
       if (!mktPosts.length) { sec.classList.add('hidden'); return; }
       sec.classList.remove('hidden');
-      grid.innerHTML = mktPosts.map(p => `
-        <article class="bg-creme/40 rounded-3xl border border-rosa/30 overflow-hidden flex flex-col justify-between shadow-sm hover:shadow-md transition">
-          <div>
-            ${p.imagem_capa
-              ? `<img src="${esc(p.imagem_capa)}" alt="${esc(p.titulo)}" loading="lazy" class="w-full aspect-[4/3] object-cover object-center bg-creme" />`
-              : `<div class="w-full aspect-[4/3] bg-rosa/15 flex items-center justify-center text-douradoDark text-xs font-semibold">${esc(IG_HANDLE)}</div>`}
-            <div class="p-4 space-y-1.5">
+
+      if (igIdx >= mktPosts.length) igIdx = 0;
+      const p = mktPosts[igIdx];
+
+      stage.innerHTML = `
+        <article class="bg-creme/45 rounded-3xl border border-rosa/30 overflow-hidden shadow-sm">
+          ${p.imagem_capa
+            ? `<img src="${esc(p.imagem_capa)}" alt="${esc(p.titulo)}" loading="lazy" class="w-full aspect-[4/3] object-cover object-center bg-creme" />`
+            : `<div class="w-full aspect-[4/3] bg-rosa/15 flex items-center justify-center text-douradoDark text-xs font-semibold">${esc(IG_HANDLE)}</div>`}
+          <div class="p-4 sm:p-5 space-y-2">
+            <div class="flex items-center justify-between gap-2">
               <span class="inline-block px-2.5 py-0.5 rounded-full bg-white border border-rosa/40 text-cafeDark text-[10px] font-semibold">${esc(p.campanha || 'Destaque')}</span>
-              <h3 class="font-serif text-lg font-bold text-cafe leading-snug">${esc(p.titulo)}</h3>
-              ${p.legenda ? `<p class="text-xs text-cafe/75 line-clamp-3">${esc(p.legenda)}</p>` : ''}
+              ${mktPosts.length > 1 ? `<span class="text-[11px] text-cafe/60">${igIdx + 1} / ${mktPosts.length}</span>` : ''}
             </div>
+            <h3 class="font-serif text-lg sm:text-xl font-bold text-cafe leading-snug">${esc(p.titulo)}</h3>
+            ${p.legenda ? `<p class="text-xs sm:text-sm text-cafe/75">${esc(p.legenda)}</p>` : ''}
           </div>
-          <div class="px-4 py-3 border-t border-rosa/20 bg-white flex items-center justify-between gap-2 text-xs">
+          <div class="px-4 sm:px-5 py-3 border-t border-rosa/20 bg-white flex items-center justify-between gap-2 text-xs">
             <a href="${esc(p.url_instagram)}" target="_blank" rel="noopener" class="font-semibold text-douradoDark hover:underline inline-flex items-center gap-1">Ver no Instagram ↗</a>
-            <button type="button" data-share-url="${esc(p.url_instagram)}" data-share-title="${esc(p.titulo)}" class="share-post-btn px-3 py-1.5 rounded-xl border border-rosa/50 text-cafe font-semibold hover:bg-rosa/10 inline-flex items-center gap-1">
+            <button type="button" data-share-url="${esc(p.url_instagram)}" data-share-title="${esc(p.titulo)}" class="share-post-btn px-3.5 py-1.5 rounded-xl border border-rosa/50 text-cafe font-semibold hover:bg-rosa/10 inline-flex items-center gap-1.5">
               <i data-lucide="share-2" class="w-3.5 h-3.5"></i> Compartilhar
             </button>
           </div>
         </article>
-      `).join('');
-      grid.querySelectorAll('.share-post-btn').forEach(btn => {
-        btn.addEventListener('click', () => sharePost(btn.dataset.shareUrl, btn.dataset.shareTitle));
+      `;
+
+      stage.querySelector('.share-post-btn')?.addEventListener('click', btn => {
+        sharePost(btn.currentTarget.dataset.shareUrl, btn.currentTarget.dataset.shareTitle);
       });
+
+      const multi = mktPosts.length > 1;
+      prev?.classList.toggle('hidden', !multi);
+      next?.classList.toggle('hidden', !multi);
+      dots?.classList.toggle('hidden', !multi);
+      if (dots && multi) {
+        dots.innerHTML = mktPosts.map((_, i) => `
+          <button type="button" data-igidx="${i}" class="ig-dot h-2 rounded-full transition-all ${i === igIdx ? 'w-6 bg-cafe' : 'w-2 bg-rosa/60'}" aria-label="Post ${i + 1}"></button>
+        `).join('');
+        dots.querySelectorAll('.ig-dot').forEach(btn => {
+          btn.addEventListener('click', () => { igIdx = Number(btn.dataset.igidx); renderMarketingCarousel(); });
+        });
+      }
+
       if (window.lucide) lucide.createIcons();
     }
 
@@ -861,6 +907,9 @@
     function openGuiaModal() { $('guiaModal').classList.remove('hidden'); $('guiaModal').classList.add('flex'); if (window.lucide) lucide.createIcons(); }
     function closeGuiaModal() { $('guiaModal').classList.add('hidden'); $('guiaModal').classList.remove('flex'); }
 
+    if ($('customOrderBtn')) {
+      $('customOrderBtn').href = `https://wa.me/${WHATSAPP_NUM}?text=${encodeURIComponent('Olá! Gostaria de um orçamento de encomenda personalizada na RM Sabores & Festa.')}`;
+    }
     $('cliData').min = new Date().toLocaleDateString('en-CA');
     document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeCart(); closeGuiaModal(); } });
     $('anoAtual').textContent = new Date().getFullYear();
