@@ -264,20 +264,25 @@
       </div>
     </section>
 
-    <!-- Avaliações de Clientes (V1.16) -->
+    <!-- Avaliações de Clientes (V1.16 - Carrossel) -->
     <section id="avaliacoes" class="hidden max-w-6xl mx-auto px-4 pb-10">
-      <div class="bg-white rounded-3xl border border-rosa/30 p-6 md:p-7 shadow-sm">
+      <div id="avaliacoesCard" class="bg-white rounded-3xl border border-rosa/30 p-6 md:p-7 shadow-sm">
         <div class="flex flex-wrap items-end justify-between gap-3 mb-5">
           <div>
             <span class="text-xs font-semibold uppercase tracking-wider text-douradoDark">Prova social</span>
             <h2 class="font-serif text-2xl md:text-3xl font-bold text-cafe mt-0.5">Avaliações de Clientes</h2>
             <p id="avaliacoesResumo" class="text-xs text-cafe/70 mt-1"></p>
           </div>
-          <button type="button" onclick="openAvaliacaoModal()" class="px-4 py-2 rounded-xl border border-rosa/50 bg-creme text-cafe text-xs sm:text-sm font-semibold hover:bg-rosa/10 transition">
-            + Deixar avaliação
-          </button>
+          <div class="flex items-center gap-2">
+            <button type="button" id="avPrevBtn" onclick="moveAvaliacoesCarousel(-1)" aria-label="Avaliação anterior" class="hidden w-9 h-9 rounded-xl border border-rosa/50 bg-creme text-cafe font-bold hover:bg-rosa/20 transition">‹</button>
+            <button type="button" id="avNextBtn" onclick="moveAvaliacoesCarousel(1)" aria-label="Próxima avaliação" class="hidden w-9 h-9 rounded-xl border border-rosa/50 bg-creme text-cafe font-bold hover:bg-rosa/20 transition">›</button>
+            <button type="button" onclick="openAvaliacaoModal()" class="px-4 py-2 rounded-xl border border-rosa/50 bg-creme text-cafe text-xs sm:text-sm font-semibold hover:bg-rosa/10 transition">
+              + Deixar avaliação
+            </button>
+          </div>
         </div>
         <div id="avaliacoesGrid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+        <div id="avaliacoesDots" class="flex justify-center gap-1.5 mt-4 hidden"></div>
       </div>
     </section>
 
@@ -532,6 +537,8 @@
     let mktPosts = [];
     let avaliacoes = [];
     let igIdx = 0;
+    let avIdx = 0;
+    let avTimer = null;
     let bannerIdx = 0;
     let bannerTimer = null;
     let currentDiv = 'todos';
@@ -832,7 +839,7 @@
       if (window.lucide) lucide.createIcons();
     }
 
-    // ================= AVALIAÇÕES (V1.16) =================
+    // ================= AVALIAÇÕES (V1.16 - Carrossel) =================
     function syncAggregateRatingSchema(list) {
       const prev = document.getElementById('rmAggregateRatingSchema');
       if (!list.length) { prev?.remove(); return; }
@@ -846,20 +853,43 @@
     async function loadAvaliacoes() {
       let list = [];
       if (hasSupabase) {
-        try { const { data, error } = await sb.from(AV_TABLE).select('*').eq('aprovado', true).order('created_at', { ascending: false }).limit(6); if (!error && Array.isArray(data)) list = data; } catch {}
+        try { const { data, error } = await sb.from(AV_TABLE).select('*').eq('aprovado', true).order('created_at', { ascending: false }).limit(12); if (!error && Array.isArray(data)) list = data; } catch {}
       }
       if (!list.length) { try { list = JSON.parse(localStorage.getItem(AV_KEY) || '[]').filter(a => a && a.aprovado); } catch {} }
-      avaliacoes = list; renderAvaliacoes(); syncAggregateRatingSchema(list);
+      avaliacoes = list; avIdx = 0; renderAvaliacoes(); syncAggregateRatingSchema(list);
     }
 
-    function renderAvaliacoes() {
-      const sec = $('avaliacoes'), navD = $('navAvaliacoes'), navM = $('navAvaliacoesMobile'), grid = $('avaliacoesGrid'), resumo = $('avaliacoesResumo');
+    function moveAvaliacoesCarousel(delta) {
+      if (avaliacoes.length <= 3) return;
+      avIdx = (avIdx + delta + avaliacoes.length) % avaliacoes.length;
+      renderAvaliacoes(false);
+    }
+
+    function startAvaliacoesAutoRotate() {
+      clearInterval(avTimer);
+      if (avaliacoes.length <= 3) return;
+      avTimer = setInterval(() => {
+        avIdx = (avIdx + 1) % avaliacoes.length;
+        renderAvaliacoes(false);
+      }, 6000);
+    }
+
+    function renderAvaliacoes(resetTimer = true) {
+      const sec = $('avaliacoes'), navD = $('navAvaliacoes'), navM = $('navAvaliacoesMobile'), grid = $('avaliacoesGrid'), resumo = $('avaliacoesResumo'), prev = $('avPrevBtn'), next = $('avNextBtn'), dots = $('avaliacoesDots');
       if (!sec || !grid) return;
-      if (!avaliacoes.length) { sec.classList.add('hidden'); navD?.classList.add('hidden'); navM?.classList.add('hidden'); return; }
+      if (!avaliacoes.length) {
+        clearInterval(avTimer);
+        sec.classList.add('hidden'); navD?.classList.add('hidden'); navM?.classList.add('hidden');
+        return;
+      }
       sec.classList.remove('hidden'); navD?.classList.remove('hidden'); navM?.classList.remove('hidden');
       const media = (avaliacoes.reduce((acc, a) => acc + (Number(a.nota) || 5), 0) / avaliacoes.length).toFixed(1);
       if (resumo) resumo.textContent = `Média ${media}/5 · ${avaliacoes.length} avaliação${avaliacoes.length === 1 ? '' : 'ões'} aprovada${avaliacoes.length === 1 ? '' : 's'}`;
-      grid.innerHTML = avaliacoes.slice(0, 3).map(a => {
+
+      const visibleCount = Math.min(3, avaliacoes.length);
+      const visiveis = Array.from({ length: visibleCount }, (_, offset) => avaliacoes[(avIdx + offset) % avaliacoes.length]);
+
+      grid.innerHTML = visiveis.map(a => {
         const nota = Math.max(1, Math.min(5, Number(a.nota) || 5));
         return `
           <article class="p-4 rounded-2xl border border-rosa/30 bg-creme/50 flex flex-col justify-between gap-3">
@@ -877,7 +907,20 @@
             <p class="text-xs font-semibold text-cafe">${esc(a.cliente_nome)}${a.bairro ? ` · <span class="font-normal text-cafe/70">${esc(a.bairro)}</span>` : ''}</p>
           </article>`;
       }).join('');
+
+      const multi = avaliacoes.length > 3;
+      prev?.classList.toggle('hidden', !multi);
+      next?.classList.toggle('hidden', !multi);
+      dots?.classList.toggle('hidden', !multi);
+      if (dots && multi) {
+        dots.innerHTML = avaliacoes.map((a, i) => `<button type="button" data-avidx="${i}" class="av-dot h-2 rounded-full transition-all ${i === avIdx ? 'w-6 bg-cafe' : 'w-2 bg-rosa/60'}" aria-label="Avaliação de ${esc(a.cliente_nome || i + 1)}"></button>`).join('');
+        dots.querySelectorAll('.av-dot').forEach(btn => btn.addEventListener('click', () => { avIdx = Number(btn.dataset.avidx); renderAvaliacoes(); }));
+      }
+      if (resetTimer) startAvaliacoesAutoRotate();
     }
+
+    $('avaliacoesCard')?.addEventListener('mouseenter', () => clearInterval(avTimer));
+    $('avaliacoesCard')?.addEventListener('mouseleave', () => startAvaliacoesAutoRotate());
 
     function openAvaliacaoModal() { $('avaliacaoModal')?.classList.remove('hidden'); $('avaliacaoModal')?.classList.add('flex'); if (window.lucide) lucide.createIcons(); }
     function closeAvaliacaoModal() { $('avaliacaoModal')?.classList.add('hidden'); $('avaliacaoModal')?.classList.remove('flex'); }
