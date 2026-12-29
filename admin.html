@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Painel Admin · V1.16 | RM Sabores &amp; Festa</title>
+  <title>Painel Admin · V1.17 | RM Sabores &amp; Festa</title>
   <meta name="robots" content="noindex, nofollow" />
   <link rel="icon" type="image/png" href="./logo-rm.png?v=20261229" />
   <link rel="apple-touch-icon" href="./logo-rm.png?v=20261229" />
@@ -43,7 +43,7 @@
     <div class="w-full max-w-md bg-white rounded-3xl border border-rosa/40 shadow-lg p-6 sm:p-8 space-y-5">
       <div class="text-center">
         <img src="./logo-rm.png?v=20261229" alt="RM Sabores &amp; Festa" class="w-16 h-16 mx-auto rounded-full object-cover border border-rosa/50 bg-white shadow-sm" />
-        <h1 class="font-serif text-2xl font-bold text-cafe mt-3">Painel Administrativo · V1.16</h1>
+        <h1 class="font-serif text-2xl font-bold text-cafe mt-3">Painel Administrativo · V1.17</h1>
         <p class="text-xs text-cafe/70 mt-1">RM Sabores &amp; Festa — Gestão de Vitrine, Pedidos e Marketing</p>
       </div>
 
@@ -85,7 +85,7 @@
         <div class="flex items-center gap-2.5">
           <img src="./logo-rm.png?v=20261229" alt="RM Sabores &amp; Festa" class="w-10 h-10 rounded-full object-cover border border-rosa/50 bg-white shrink-0" />
           <div class="leading-tight">
-            <p class="font-serif text-base sm:text-lg font-bold text-cafe">Admin · RM Sabores &amp; Festa <span class="text-xs font-sans font-semibold text-douradoDark">V1.16</span></p>
+            <p class="font-serif text-base sm:text-lg font-bold text-cafe">Admin · RM Sabores &amp; Festa <span class="text-xs font-sans font-semibold text-douradoDark">V1.17</span></p>
             <p id="sessionUser" class="text-[11px] text-cafe/65">Conectado</p>
           </div>
         </div>
@@ -144,7 +144,7 @@
 
           <label class="block text-xs font-semibold text-cafe">
             Nome do produto *
-            <input id="prodNome" type="text" required placeholder="Ex.: Bolo de Cenoura com Brigadeiro" class="mt-1 w-full px-3 py-2 rounded-xl border border-rosa/40 bg-creme/30 text-sm" />
+            <input id="prodNome" type="text" required placeholder="Ex.: Bolo Caseiro de Cenoura" class="mt-1 w-full px-3 py-2 rounded-xl border border-rosa/40 bg-creme/30 text-sm" />
           </label>
 
           <!-- Categoria & Subcategoria guiadas -->
@@ -162,9 +162,26 @@
           </div>
 
           <label class="block text-xs font-semibold text-cafe">
-            Preço
-            <input id="prodPreco" type="text" placeholder="Ex.: R$ 85,00 (ou deixe em branco para Sob consulta)" class="mt-1 w-full px-3 py-2 rounded-xl border border-rosa/40 bg-creme/30 text-sm" />
+            Preço base
+            <input id="prodPreco" type="text" placeholder="Ex.: R$ 45,00 (ou deixe em branco para Sob consulta)" class="mt-1 w-full px-3 py-2 rounded-xl border border-rosa/40 bg-creme/30 text-sm" />
           </label>
+
+          <!-- Flag Classificação por tamanho: P - M - G padrão + extras -->
+          <div class="rounded-2xl border border-rosa/35 bg-creme/50 p-3 space-y-2.5">
+            <div class="flex items-start justify-between gap-2">
+              <label class="inline-flex items-start gap-2 text-xs font-bold text-cafe cursor-pointer">
+                <input id="prodUseSizes" type="checkbox" checked onchange="toggleSizeBuilder()" class="mt-0.5 rounded border-rosa/50" />
+                <span>Classificação por tamanho: P - M - G como padrão</span>
+              </label>
+              <button type="button" id="addSizeRowBtn" onclick="addSizeRow()" class="px-2.5 py-1 rounded-lg bg-cafe text-white text-[11px] font-semibold hover:bg-cafeDark shrink-0">
+                + Tamanho
+              </button>
+            </div>
+            <p class="text-[11px] text-cafe/70">
+              No site será exibido <strong>Tamanho: Consultar</strong> com as opções cadastradas abaixo (fatias, gramas ou quilos).
+            </p>
+            <div id="sizeRowsBox" class="space-y-2"></div>
+          </div>
 
           <label class="block text-xs font-semibold text-cafe">
             Descrição
@@ -419,7 +436,7 @@
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 class="font-serif text-xl font-bold text-cafe">Banners Configurados</h2>
-              <p id="banCountLabel" class="text-[11px] text-cafe/65 mt-0.5">0 de 8 slots em uso</p>
+              <p id="banCountLabel" class="text-[11px] text-cafe/65 mt-0.5">0 de 8 slots configurados</p>
             </div>
             <div class="flex items-center gap-2">
               <button type="button" id="banAddBtn" onclick="addNextBannerSlot()" class="px-3 py-1.5 rounded-xl bg-douradoDark text-white text-xs font-semibold hover:opacity-95 transition">
@@ -441,7 +458,7 @@
         <div id="pedList" class="space-y-3"></div>
       </section>
 
-      <!-- ==================== ABA: AVALIAÇÕES (V1.16) ==================== -->
+      <!-- ==================== ABA: AVALIAÇÕES (V1.17) ==================== -->
       <section id="tab-avaliacoes" class="tab-panel hidden bg-white rounded-3xl border border-rosa/35 p-5 shadow-sm space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
@@ -635,6 +652,68 @@
       return { cat: s.slice(0, idx).trim(), sub: s.slice(idx + 1).trim() };
     }
 
+    // ==================== TAMANHOS (P - M - G PADRÃO + EXTRAS) ====================
+    const DEFAULT_SIZE_ROWS = [
+      { label: 'P', medida_tipo: 'gramas', medida_valor: '', preco: '' },
+      { label: 'M', medida_tipo: 'gramas', medida_valor: '', preco: '' },
+      { label: 'G', medida_tipo: 'gramas', medida_valor: '', preco: '' }
+    ];
+
+    function toggleSizeBuilder() {
+      const enabled = $('prodUseSizes').checked;
+      $('sizeRowsBox').classList.toggle('opacity-50', !enabled);
+      $('addSizeRowBtn').disabled = !enabled;
+      if (enabled && !$('sizeRowsBox').children.length) {
+        renderSizeRows(DEFAULT_SIZE_ROWS);
+      }
+    }
+
+    function renderSizeRows(rows = DEFAULT_SIZE_ROWS) {
+      const list = Array.isArray(rows) && rows.length ? rows : DEFAULT_SIZE_ROWS;
+      $('sizeRowsBox').innerHTML = list.map(r => `
+        <div class="size-row grid grid-cols-12 gap-1.5 items-center bg-white p-2 rounded-xl border border-rosa/30">
+          <input type="text" value="${esc(r.label || '')}" placeholder="P" class="sz-label col-span-2 px-2 py-1.5 rounded-lg border border-rosa/40 text-xs font-bold text-cafe text-center" />
+          <input type="number" step="any" min="0" value="${esc(r.medida_valor ?? '')}" placeholder="Qtd" class="sz-val col-span-3 px-2 py-1.5 rounded-lg border border-rosa/40 text-xs" />
+          <select class="sz-unit col-span-3 px-1.5 py-1.5 rounded-lg border border-rosa/40 text-xs bg-creme/30">
+            <option value="gramas" ${r.medida_tipo === 'gramas' ? 'selected' : ''}>gramas</option>
+            <option value="fatias" ${r.medida_tipo === 'fatias' ? 'selected' : ''}>fatias</option>
+            <option value="kg" ${r.medida_tipo === 'kg' ? 'selected' : ''}>kg</option>
+          </select>
+          <input type="text" value="${esc(r.preco || '')}" placeholder="R$ op." class="sz-price col-span-3 px-2 py-1.5 rounded-lg border border-rosa/40 text-xs" />
+          <button type="button" onclick="this.closest('.size-row').remove()" title="Remover tamanho" class="col-span-1 text-center text-xs font-bold text-red-600 hover:text-red-800">×</button>
+        </div>
+      `).join('');
+    }
+
+    function addSizeRow() {
+      const box = $('sizeRowsBox');
+      const wrap = document.createElement('div');
+      wrap.className = 'size-row grid grid-cols-12 gap-1.5 items-center bg-white p-2 rounded-xl border border-rosa/30';
+      wrap.innerHTML = `
+        <input type="text" value="" placeholder="GG" class="sz-label col-span-2 px-2 py-1.5 rounded-lg border border-rosa/40 text-xs font-bold text-cafe text-center" />
+        <input type="number" step="any" min="0" value="" placeholder="Qtd" class="sz-val col-span-3 px-2 py-1.5 rounded-lg border border-rosa/40 text-xs" />
+        <select class="sz-unit col-span-3 px-1.5 py-1.5 rounded-lg border border-rosa/40 text-xs bg-creme/30">
+          <option value="gramas" selected>gramas</option>
+          <option value="fatias">fatias</option>
+          <option value="kg">kg</option>
+        </select>
+        <input type="text" value="" placeholder="R$ op." class="sz-price col-span-3 px-2 py-1.5 rounded-lg border border-rosa/40 text-xs" />
+        <button type="button" onclick="this.closest('.size-row').remove()" title="Remover tamanho" class="col-span-1 text-center text-xs font-bold text-red-600 hover:text-red-800">×</button>
+      `;
+      box.appendChild(wrap);
+    }
+
+    function collectSizeConfig() {
+      const enabled = $('prodUseSizes').checked;
+      const rows = Array.from(document.querySelectorAll('#sizeRowsBox .size-row')).map(el => ({
+        label: el.querySelector('.sz-label')?.value.trim() || '',
+        medida_valor: el.querySelector('.sz-val')?.value.trim() || '',
+        medida_tipo: el.querySelector('.sz-unit')?.value || 'gramas',
+        preco: el.querySelector('.sz-price')?.value.trim() || ''
+      })).filter(r => r.label || r.medida_valor || r.preco);
+      return { enabled, rows };
+    }
+
     // ==================== HYPE & IDEIAS ====================
     const HYPE_TEMAS = [
       { nome: 'Capivara Cute', cat: 'infantil', dica: 'Tons terrosos, verde sálvia e balões pastel. Muito pedido em aniversários de 1 a 10 anos.' },
@@ -740,6 +819,8 @@
     // ==================== AUTENTICAÇÃO ====================
     async function initAuth() {
       populateCatSelect();
+      renderSizeRows(DEFAULT_SIZE_ROWS);
+      toggleSizeBuilder();
       renderHypeTemas();
       renderHypeSabores();
       if (!hasSupabase) {
@@ -816,7 +897,7 @@
       return data?.publicUrl || urlVal || null;
     }
 
-    async function safeUpsert(table, payload, optionalCols = ['imagem_2', 'imagem_3', 'imagem_4']) {
+    async function safeUpsert(table, payload, optionalCols = ['imagem_2', 'imagem_3', 'imagem_4', 'usar_classificacao_tamanho', 'tamanhos_config']) {
       let attempt = { ...payload };
       let res = await sb.from(table).upsert([attempt]).select();
       if (res.error && /column .* does not exist/i.test(res.error.message || '')) {
@@ -827,7 +908,7 @@
       return res.data;
     }
 
-    // ==================== PRODUTOS (ATÉ 3 FOTOS) ====================
+    // ==================== PRODUTOS (ATÉ 3 FOTOS + TAMANHOS) ====================
     async function loadProdutos() {
       let list = [];
       if (hasSupabase && !useLocal) {
@@ -870,6 +951,10 @@
       box.innerHTML = filtered.map(p => {
         const count = [p.imagem_url, p.imagem_2, p.imagem_3].filter(Boolean).length;
         const isPendente = String(p.status || '').toLowerCase() === 'pendente';
+        const sizes = Array.isArray(p.tamanhos_config) ? p.tamanhos_config : [];
+        const sizeBadge = p.usar_classificacao_tamanho !== false && sizes.length
+          ? `Tamanho: Consultar (${sizes.map(s => `${s.label}${s.medida_valor ? ` ${s.medida_valor}${s.medida_tipo === 'gramas' ? 'g' : s.medida_tipo === 'fatias' ? ' fat.' : 'kg'}` : ''}`).join(', ')})`
+          : 'Sem grade de tamanho';
         return `
           <div class="p-3 rounded-2xl border border-rosa/30 bg-creme/35 flex items-center gap-3">
             <div class="w-16 h-16 rounded-xl bg-creme border border-rosa/30 overflow-hidden shrink-0">
@@ -878,7 +963,7 @@
             <div class="min-w-0 flex-1">
               <p class="text-sm font-bold text-cafe truncate">${esc(p.nome)}</p>
               <p class="text-[11px] text-cafe/70 truncate">${esc(p.divisao || 'sabores')} · ${esc(p.categoria || 'Sem categoria')} · ${esc(p.preco || 'Sob consulta')}</p>
-              <p class="text-[10px] ${isPendente ? 'text-amber-700' : 'text-douradoDark'} font-semibold mt-0.5">${count} foto${count === 1 ? '' : 's'} · Status: ${esc(p.status || 'ativo')}</p>
+              <p class="text-[10px] ${isPendente ? 'text-amber-700' : 'text-douradoDark'} font-semibold mt-0.5">${count} foto${count === 1 ? '' : 's'} · ${esc(sizeBadge)}</p>
             </div>
             <div class="flex flex-col sm:flex-row gap-1.5 shrink-0">
               ${isPendente ? `<button type="button" onclick="approveProduto('${esc(p.id)}')" class="px-2.5 py-1.5 rounded-lg bg-emerald-700 text-white text-xs font-semibold hover:bg-emerald-800">Aprovar</button>` : ''}
@@ -920,6 +1005,9 @@
       const { cat, sub } = splitCat(p.categoria);
       populateCatSelect(cat, sub);
       $('prodPreco').value = p.preco || '';
+      $('prodUseSizes').checked = p.usar_classificacao_tamanho !== false;
+      renderSizeRows(Array.isArray(p.tamanhos_config) && p.tamanhos_config.length ? p.tamanhos_config : DEFAULT_SIZE_ROWS);
+      toggleSizeBuilder();
       $('prodDesc').value = p.descricao || '';
       $('prodImg1').value = p.imagem_url || '';
       $('prodImg2').value = p.imagem_2 || '';
@@ -931,6 +1019,9 @@
       $('prodFormTitle').textContent = 'Novo Produto';
       $('prodForm').reset();
       $('prodId').value = '';
+      $('prodUseSizes').checked = true;
+      renderSizeRows(DEFAULT_SIZE_ROWS);
+      toggleSizeBuilder();
       populateCatSelect();
     }
 
@@ -945,6 +1036,7 @@
           uploadIfSelected('prodFile2', 'prodImg2', 'produtos'),
           uploadIfSelected('prodFile3', 'prodImg3', 'produtos')
         ]);
+        const sizeCfg = collectSizeConfig();
         const id = $('prodId').value || makeUuid();
         const payload = {
           id,
@@ -953,13 +1045,15 @@
           nome: $('prodNome').value.trim(),
           categoria: getCategoriaString(),
           preco: $('prodPreco').value.trim(),
+          usar_classificacao_tamanho: sizeCfg.enabled,
+          tamanhos_config: sizeCfg.rows,
           descricao: $('prodDesc').value.trim(),
           imagem_url: img1,
           imagem_2: img2,
           imagem_3: img3
         };
         if (hasSupabase && !useLocal) {
-          await safeUpsert(PROD_TABLE, payload, ['imagem_2', 'imagem_3']);
+          await safeUpsert(PROD_TABLE, payload, ['imagem_2', 'imagem_3', 'usar_classificacao_tamanho', 'tamanhos_config']);
         }
         const idx = produtos.findIndex(x => String(x.id) === String(id));
         if (idx >= 0) produtos[idx] = { ...produtos[idx], ...payload };
@@ -1366,7 +1460,7 @@
       `).join('');
     }
 
-    // ==================== AVALIAÇÕES (V1.16) ====================
+    // ==================== AVALIAÇÕES (V1.17) ====================
     let pendingAvPhotoId = null;
 
     function triggerAvaliacaoPhoto(id) {
