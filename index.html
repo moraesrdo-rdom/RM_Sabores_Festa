@@ -240,25 +240,25 @@
       </div>
     </section>
 
-    <!-- Destaques do Instagram em Carrossel -->
+    <!-- Destaques do Instagram em Carrossel (2 posts por vez no desktop) -->
     <section id="instagram" class="hidden max-w-6xl mx-auto px-4 pb-10">
       <div class="bg-white rounded-3xl border border-rosa/30 p-6 md:p-7 shadow-sm">
-        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
           <div>
             <span class="text-xs font-semibold uppercase tracking-wider text-douradoDark">Bastidores &amp; Campanhas</span>
             <h2 class="font-serif text-2xl md:text-3xl font-bold text-cafe mt-0.5">Instagram</h2>
           </div>
           <div class="flex items-center gap-2">
-            <button type="button" id="igPrevBtn" onclick="moveIgCarousel(-1)" aria-label="Post anterior" class="hidden w-9 h-9 rounded-xl border border-rosa/50 bg-creme text-cafe font-bold hover:bg-rosa/20 transition">‹</button>
-            <button type="button" id="igNextBtn" onclick="moveIgCarousel(1)" aria-label="Próximo post" class="hidden w-9 h-9 rounded-xl border border-rosa/50 bg-creme text-cafe font-bold hover:bg-rosa/20 transition">›</button>
+            <button type="button" id="igPrevBtn" onclick="moveIgCarousel(-1)" aria-label="Post anterior" class="hidden w-9 h-9 rounded-full border border-rosa/50 bg-creme text-cafe font-bold hover:bg-rosa/20 transition flex items-center justify-center">‹</button>
+            <button type="button" id="igNextBtn" onclick="moveIgCarousel(1)" aria-label="Próximo post" class="hidden w-9 h-9 rounded-full border border-rosa/50 bg-creme text-cafe font-bold hover:bg-rosa/20 transition flex items-center justify-center">›</button>
             <a id="igFollowBtn" href="https://www.instagram.com/rm.saboresefesta" target="_blank" rel="noopener" class="px-4 py-2 rounded-xl bg-cafe text-white text-xs sm:text-sm font-medium hover:bg-cafeDark transition inline-flex items-center gap-2">
               <i class="fa-brands fa-instagram" aria-hidden="true"></i> <span id="igFollowLabel">@rm.saboresefesta</span>
             </a>
           </div>
         </div>
 
-        <div id="igCarouselStage" class="max-w-xl mx-auto"></div>
-        <div id="igCarouselDots" class="flex justify-center gap-1.5 mt-4 hidden"></div>
+        <div id="igCarouselStage" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+        <div id="igCarouselDots" class="flex justify-center gap-1.5 mt-5 hidden"></div>
       </div>
     </section>
 
@@ -463,6 +463,7 @@
     const MKT_TABLE = cfg.supabase?.marketingTable || 'rm_marketing_posts';
     const WHATSAPP_NUM = String(cfg.brand?.whatsappNumber || cfg.whatsapp || '5511913536697').replace(/\D/g, '');
     const IG_HANDLE = cfg.brand?.instagramHandle || '@rm.saboresefesta';
+    const IG_USER = IG_HANDLE.replace(/^@/, '');
     const IG_URL = cfg.brand?.instagramUrl || 'https://www.instagram.com/rm.saboresefesta';
     const hasSupabase = Boolean(cfg.supabase?.url && cfg.supabase?.anonKey && window.supabase);
     const sb = hasSupabase ? window.supabase.createClient(cfg.supabase.url, cfg.supabase.anonKey) : null;
@@ -751,7 +752,7 @@
       });
     }
 
-    // ================= MARKETING / INSTAGRAM CARROSSEL =================
+    // ================= MARKETING / INSTAGRAM (2 POSTS ESTILO FEED) =================
     async function loadMarketingPosts() {
       let list = [];
       if (hasSupabase) {
@@ -782,6 +783,58 @@
       try { await navigator.clipboard.writeText(url); showToast('Link copiado para compartilhar!'); } catch { showToast('Não foi possível copiar o link.'); }
     }
 
+    function renderIgCard(p) {
+      const caption = [p.titulo, p.legenda].filter(Boolean).join(' ');
+      return `
+        <article class="bg-white rounded-2xl border border-rosa/35 overflow-hidden shadow-sm flex flex-col justify-between">
+          <div>
+            <!-- Cabeçalho estilo Instagram -->
+            <div class="px-3.5 py-2.5 flex items-center justify-between gap-2 border-b border-rosa/20">
+              <a href="${esc(IG_URL)}" target="_blank" rel="noopener" class="flex items-center gap-2.5 min-w-0">
+                <div class="w-8 h-8 rounded-full bg-creme border border-dourado/60 flex items-center justify-center font-serif text-xs font-bold text-cafe shrink-0">RM</div>
+                <div class="leading-tight truncate">
+                  <p class="text-xs font-bold text-cafeDark truncate">${esc(IG_USER)}</p>
+                  <p class="text-[10px] text-cafe/65 truncate">Sorocaba, São Paulo</p>
+                </div>
+              </a>
+              <a href="${esc(p.url_instagram)}" target="_blank" rel="noopener" aria-label="Abrir post no Instagram" class="text-cafe/60 hover:text-cafe px-1.5 text-sm font-bold leading-none">•••</a>
+            </div>
+
+            <!-- Imagem do post -->
+            <a href="${esc(p.url_instagram)}" target="_blank" rel="noopener" class="block bg-creme">
+              ${p.imagem_capa
+                ? `<img src="${esc(p.imagem_capa)}" alt="${esc(p.titulo)}" loading="lazy" class="w-full aspect-[4/3] object-cover object-center" />`
+                : `<div class="w-full aspect-[4/3] bg-rosa/15 flex items-center justify-center text-douradoDark text-xs font-semibold">${esc(IG_HANDLE)}</div>`}
+            </a>
+
+            <!-- Barra de ícones estilo Instagram -->
+            <div class="px-3.5 pt-2.5 pb-1.5 flex items-center justify-between text-cafeDark">
+              <div class="flex items-center gap-3.5 text-base">
+                <a href="${esc(p.url_instagram)}" target="_blank" rel="noopener" aria-label="Curtir no Instagram" class="hover:text-rosaDark transition"><i class="fa-regular fa-heart"></i></a>
+                <a href="${esc(p.url_instagram)}" target="_blank" rel="noopener" aria-label="Comentar no Instagram" class="hover:text-douradoDark transition"><i class="fa-regular fa-comment"></i></a>
+                <button type="button" data-share-url="${esc(p.url_instagram)}" data-share-title="${esc(p.titulo)}" aria-label="Enviar" class="share-post-btn hover:text-douradoDark transition"><i class="fa-regular fa-paper-plane"></i></button>
+              </div>
+              <a href="${esc(p.url_instagram)}" target="_blank" rel="noopener" aria-label="Salvar no Instagram" class="text-base hover:text-douradoDark transition"><i class="fa-regular fa-bookmark"></i></a>
+            </div>
+
+            <!-- Legenda estilo Instagram -->
+            <div class="px-3.5 pb-3 text-xs text-cafeDark leading-relaxed">
+              ${p.campanha ? `<p class="text-[11px] font-semibold text-cafe mb-1">${esc(p.campanha)}</p>` : ''}
+              <p class="line-clamp-3"><span class="font-bold mr-1">${esc(IG_USER)}</span>${esc(caption)}</p>
+            </div>
+          </div>
+
+          <!-- Rodapé do card -->
+          <div class="px-3.5 py-2.5 border-t border-rosa/20 bg-creme/30 flex items-center justify-between gap-2 text-xs">
+            <a href="${esc(p.url_instagram)}" target="_blank" rel="noopener" class="font-semibold text-douradoDark hover:underline inline-flex items-center gap-1">Ver no Instagram ↗</a>
+            <button type="button" data-share-url="${esc(p.url_instagram)}" data-share-title="${esc(p.titulo)}" class="share-post-btn px-3 py-1 rounded-xl border border-rosa/50 bg-white text-cafe font-semibold hover:bg-rosa/10 inline-flex items-center gap-1.5">
+              <i data-lucide="share-2" class="w-3.5 h-3.5"></i> Compartilhar
+            </button>
+          </div>
+        </article>
+      `;
+    }
+
     function renderMarketingCarousel() {
       const sec = $('instagram');
       const stage = $('igCarouselStage');
@@ -797,39 +850,28 @@
       sec.classList.remove('hidden');
 
       if (igIdx >= mktPosts.length) igIdx = 0;
-      const p = mktPosts[igIdx];
 
-      stage.innerHTML = `
-        <article class="bg-creme/45 rounded-3xl border border-rosa/30 overflow-hidden shadow-sm">
-          ${p.imagem_capa
-            ? `<img src="${esc(p.imagem_capa)}" alt="${esc(p.titulo)}" loading="lazy" class="w-full aspect-[4/3] object-cover object-center bg-creme" />`
-            : `<div class="w-full aspect-[4/3] bg-rosa/15 flex items-center justify-center text-douradoDark text-xs font-semibold">${esc(IG_HANDLE)}</div>`}
-          <div class="p-4 sm:p-5 space-y-2">
-            <div class="flex items-center justify-between gap-2">
-              <span class="inline-block px-2.5 py-0.5 rounded-full bg-white border border-rosa/40 text-cafeDark text-[10px] font-semibold">${esc(p.campanha || 'Destaque')}</span>
-              ${mktPosts.length > 1 ? `<span class="text-[11px] text-cafe/60">${igIdx + 1} / ${mktPosts.length}</span>` : ''}
-            </div>
-            <h3 class="font-serif text-lg sm:text-xl font-bold text-cafe leading-snug">${esc(p.titulo)}</h3>
-            ${p.legenda ? `<p class="text-xs sm:text-sm text-cafe/75">${esc(p.legenda)}</p>` : ''}
-          </div>
-          <div class="px-4 sm:px-5 py-3 border-t border-rosa/20 bg-white flex items-center justify-between gap-2 text-xs">
-            <a href="${esc(p.url_instagram)}" target="_blank" rel="noopener" class="font-semibold text-douradoDark hover:underline inline-flex items-center gap-1">Ver no Instagram ↗</a>
-            <button type="button" data-share-url="${esc(p.url_instagram)}" data-share-title="${esc(p.titulo)}" class="share-post-btn px-3.5 py-1.5 rounded-xl border border-rosa/50 text-cafe font-semibold hover:bg-rosa/10 inline-flex items-center gap-1.5">
-              <i data-lucide="share-2" class="w-3.5 h-3.5"></i> Compartilhar
-            </button>
-          </div>
-        </article>
-      `;
+      const visiblePosts = mktPosts.length === 1
+        ? [mktPosts[0]]
+        : [mktPosts[igIdx], mktPosts[(igIdx + 1) % mktPosts.length]];
 
-      stage.querySelector('.share-post-btn')?.addEventListener('click', btn => {
-        sharePost(btn.currentTarget.dataset.shareUrl, btn.currentTarget.dataset.shareTitle);
+      stage.className = mktPosts.length === 1
+        ? 'grid grid-cols-1 max-w-md mx-auto gap-5'
+        : 'grid grid-cols-1 md:grid-cols-2 gap-5';
+
+      stage.innerHTML = visiblePosts.map(renderIgCard).join('');
+
+      stage.querySelectorAll('.share-post-btn').forEach(btn => {
+        btn.addEventListener('click', e => {
+          sharePost(e.currentTarget.dataset.shareUrl, e.currentTarget.dataset.shareTitle);
+        });
       });
 
-      const multi = mktPosts.length > 1;
+      const multi = mktPosts.length > 2;
       prev?.classList.toggle('hidden', !multi);
       next?.classList.toggle('hidden', !multi);
-      dots?.classList.toggle('hidden', !multi);
-      if (dots && multi) {
+      dots?.classList.toggle('hidden', mktPosts.length < 2);
+      if (dots && mktPosts.length >= 2) {
         dots.innerHTML = mktPosts.map((_, i) => `
           <button type="button" data-igidx="${i}" class="ig-dot h-2 rounded-full transition-all ${i === igIdx ? 'w-6 bg-cafe' : 'w-2 bg-rosa/60'}" aria-label="Post ${i + 1}"></button>
         `).join('');
