@@ -1,3 +1,6 @@
+Segue o `admin.html` completo mantendo toda a estrutura enviada intacta e adicionando apenas a aba **Usuários** (botão, seção com formulário + lista e CRUD com Supabase + fallback em `localStorage`, sem alterar senha do Supabase Auth direto pelo front-end por segurança de chave pública)[cite: 15].
+
+```html
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -109,6 +112,7 @@
         <button type="button" data-tab="avaliacoes" class="tab-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-creme text-cafe border border-rosa/40 hover:bg-rosa/10 transition inline-flex items-center gap-1.5">
           Avaliações <span id="tabAvBadge" class="px-1.5 py-0.5 text-[10px] rounded-full bg-amber-100 text-amber-900 font-bold">0</span>
         </button>
+        <button type="button" data-tab="usuarios" class="tab-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-creme text-cafe border border-rosa/40 hover:bg-rosa/10 transition">Usuários</button>
       </div>
     </header>
 
@@ -477,6 +481,61 @@
         <div id="avList" class="space-y-3"></div>
       </section>
 
+      <!-- ==================== ABA: USUÁRIOS ==================== -->
+      <section id="tab-usuarios" class="tab-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <form id="usrForm" class="lg:col-span-5 bg-white rounded-3xl border border-rosa/35 p-5 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 id="usrFormTitle" class="font-serif text-xl font-bold text-cafe">Novo Usuário</h2>
+            <button type="button" onclick="resetUsrForm()" class="text-xs text-douradoDark hover:underline">Limpar</button>
+          </div>
+          <input type="hidden" id="usrId" />
+
+          <label class="block text-xs font-semibold text-cafe">
+            Nome completo *
+            <input id="usrNome" type="text" required placeholder="Ex.: Maria Oliveira" class="mt-1 w-full px-3 py-2 rounded-xl border border-rosa/40 bg-creme/30 text-sm" />
+          </label>
+
+          <label class="block text-xs font-semibold text-cafe">
+            E-mail *
+            <input id="usrEmail" type="email" required placeholder="usuario@dominio.com" class="mt-1 w-full px-3 py-2 rounded-xl border border-rosa/40 bg-creme/30 text-sm" />
+          </label>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <label class="block text-xs font-semibold text-cafe">
+              Perfil
+              <select id="usrPerfil" class="mt-1 w-full px-3 py-2 rounded-xl border border-rosa/40 bg-creme/30 text-sm">
+                <option value="admin">Admin</option>
+                <option value="gerencial">Gerencial</option>
+                <option value="atendimento">Atendimento</option>
+              </select>
+            </label>
+            <label class="block text-xs font-semibold text-cafe">
+              Status
+              <select id="usrStatus" class="mt-1 w-full px-3 py-2 rounded-xl border border-rosa/40 bg-creme/30 text-sm">
+                <option value="ativo">Ativo</option>
+                <option value="inativo">Inativo</option>
+              </select>
+            </label>
+          </div>
+
+          <p class="text-[11px] text-cafe/65 bg-creme/60 border border-rosa/30 rounded-xl p-2.5">
+            Gerencia permissões e cadastro de equipe. Para criar/resetar credenciais de login no Supabase Auth, use o painel Authentication do Supabase.
+          </p>
+
+          <button type="submit" id="usrSaveBtn" class="w-full py-2.5 rounded-xl bg-douradoDark text-white text-sm font-semibold hover:opacity-95 transition">
+            Salvar usuário
+          </button>
+        </form>
+
+        <div class="lg:col-span-7 bg-white rounded-3xl border border-rosa/35 p-5 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="font-serif text-xl font-bold text-cafe">Usuários Cadastrados</h2>
+            <button type="button" onclick="loadUsuarios()" class="px-3 py-1.5 rounded-xl border border-rosa/40 bg-creme text-xs font-semibold text-cafe hover:bg-rosa/10">Atualizar</button>
+          </div>
+          <div id="usrList" class="space-y-3"></div>
+        </div>
+      </section>
+
     </main>
   </div>
 
@@ -502,6 +561,7 @@
     const BAN_TABLE = cfg.supabase?.bannersTable || 'rm_banners';
     const MKT_TABLE = cfg.supabase?.marketingTable || 'rm_marketing_posts';
     const AV_TABLE = cfg.supabase?.reviewsTable || 'rm_avaliacoes';
+    const USR_TABLE = cfg.supabase?.usersTable || 'rm_usuarios';
     const STORAGE_BUCKET = cfg.supabase?.bucket || 'rm-produtos';
     const SITE_URL = (cfg.brand?.siteUrl || 'https://moraesrdo-rdom.github.io/RM_Sabores_Festa/').replace(/\/?$/, '/');
 
@@ -510,6 +570,7 @@
     const BAN_KEY = 'rm_sabores_festa_banners_v1';
     const MKT_KEY = 'rm_sabores_festa_marketing_v1';
     const AV_KEY = 'rm_sabores_festa_avaliacoes_v1';
+    const USR_KEY = 'rm_sabores_festa_usuarios_v1';
     const MAX_BANNERS = 8;
 
     const hasSupabase = Boolean(cfg.supabase?.url && cfg.supabase?.anonKey && window.supabase);
@@ -521,6 +582,7 @@
     let banners = [];
     let pedidos = [];
     let avaliacoes = [];
+    let usuarios = [];
     let prodStatusFilter = 'todos';
     let modalResolver = null;
 
@@ -715,7 +777,6 @@
       return { enabled, rows };
     }
 
-
     // ==================== HYPE & IDEIAS ====================
     const HYPE_TEMAS = [
       { nome: 'Capivara Cute', cat: 'infantil', dica: 'Tons terrosos, verde sálvia e balões pastel. Muito pedido em aniversários de 1 a 10 anos.' },
@@ -867,6 +928,7 @@
       loadBanners();
       loadPedidos();
       loadAvaliacoes();
+      loadUsuarios();
       if (window.lucide) lucide.createIcons();
     }
 
@@ -1625,6 +1687,109 @@
           </div>
         </div>
       `).join('');
+    }
+
+    // ==================== USUÁRIOS ====================
+    async function loadUsuarios() {
+      let list = [];
+      if (hasSupabase && !useLocal) {
+        const { data, error } = await sb.from(USR_TABLE).select('*').order('created_at', { ascending: false });
+        if (!error && Array.isArray(data)) list = data;
+      }
+      if (!list.length) {
+        try { list = JSON.parse(localStorage.getItem(USR_KEY) || '[]'); } catch {}
+      }
+      usuarios = list;
+      renderUsuarios();
+    }
+
+    function renderUsuarios() {
+      const box = $('usrList');
+      if (!usuarios.length) {
+        box.innerHTML = '<p class="text-xs text-cafe/60 text-center py-8 border border-dashed border-rosa/40 rounded-2xl">Nenhum usuário cadastrado ainda.</p>';
+        return;
+      }
+      box.innerHTML = usuarios.map(u => `
+        <div class="p-3.5 rounded-2xl border border-rosa/30 bg-creme/35 flex flex-wrap items-center justify-between gap-3 text-xs">
+          <div class="min-w-0">
+            <p class="text-sm font-bold text-cafe truncate">${esc(u.nome)}</p>
+            <p class="text-[11px] text-cafe/70 truncate">${esc(u.email)} · ${esc(u.perfil || 'admin')} · ${esc(u.status || 'ativo')}</p>
+          </div>
+          <div class="flex gap-1.5 shrink-0">
+            <button type="button" onclick="editUsuario('${esc(u.id)}')" class="px-2.5 py-1.5 rounded-lg border border-rosa/50 bg-white text-xs font-semibold text-cafe hover:bg-rosa/10">Editar</button>
+            <button type="button" onclick="deleteUsuario('${esc(u.id)}')" class="px-2.5 py-1.5 rounded-lg border border-red-200 bg-red-50 text-xs font-semibold text-red-700 hover:bg-red-100">Excluir</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function editUsuario(id) {
+      const u = usuarios.find(x => String(x.id) === String(id));
+      if (!u) return;
+      $('usrFormTitle').textContent = 'Editar Usuário';
+      $('usrId').value = u.id;
+      $('usrNome').value = u.nome || '';
+      $('usrEmail').value = u.email || '';
+      $('usrPerfil').value = u.perfil || 'admin';
+      $('usrStatus').value = u.status || 'ativo';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function resetUsrForm() {
+      $('usrFormTitle').textContent = 'Novo Usuário';
+      $('usrForm').reset();
+      $('usrId').value = '';
+      $('usrPerfil').value = 'admin';
+      $('usrStatus').value = 'ativo';
+    }
+
+    $('usrForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      const btn = $('usrSaveBtn');
+      btn.disabled = true;
+      btn.textContent = 'Salvando...';
+      try {
+        const id = $('usrId').value || makeUuid();
+        const payload = {
+          id,
+          nome: $('usrNome').value.trim(),
+          email: $('usrEmail').value.trim().toLowerCase(),
+          perfil: $('usrPerfil').value,
+          status: $('usrStatus').value
+        };
+        if (hasSupabase && !useLocal) {
+          const { error } = await sb.from(USR_TABLE).upsert([payload]).select();
+          if (error) throw error;
+        }
+        const idx = usuarios.findIndex(x => String(x.id) === String(id));
+        if (idx >= 0) usuarios[idx] = { ...usuarios[idx], ...payload };
+        else usuarios.unshift({ ...payload, created_at: new Date().toISOString() });
+        localStorage.setItem(USR_KEY, JSON.stringify(usuarios));
+        resetUsrForm();
+        renderUsuarios();
+        await showModal('Sucesso', 'Usuário salvo com sucesso!');
+      } catch (err) {
+        await showModal('Erro', `Erro ao salvar usuário: ${err.message || err}`);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Salvar usuário';
+      }
+    });
+
+    async function deleteUsuario(id) {
+      const ok = await askConfirm('Excluir usuário', 'Deseja excluir este usuário?', 'Excluir');
+      if (!ok) return;
+      try {
+        if (hasSupabase && !useLocal) {
+          const { error } = await sb.from(USR_TABLE).delete().eq('id', id);
+          if (error) throw error;
+        }
+        usuarios = usuarios.filter(x => String(x.id) !== String(id));
+        localStorage.setItem(USR_KEY, JSON.stringify(usuarios));
+        renderUsuarios();
+      } catch (err) {
+        await showModal('Erro', `Erro ao excluir usuário: ${err.message || err}`);
+      }
     }
 
     initAuth();
