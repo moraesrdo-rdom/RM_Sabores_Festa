@@ -1,9 +1,10 @@
-// config.js — Configurações gerais da RM Sabores & Festa
+// config.js — Configurações gerais da RM Sabores & Festa (V1.16)
 window.RM_CONFIG = {
   adminEmail: "moraesrdo@gmail.com",
 
   brand: {
     name: "RM Sabores & Festa",
+    siteUrl: "https://moraesrdo-rdom.github.io/RM_Sabores_Festa/",
     instagramHandle: "@rm.saboresefesta",
     instagramUrl: "https://www.instagram.com/rm.saboresefesta",
     whatsappNumber: "5511913536697", // DDI + DDD + número
@@ -24,6 +25,8 @@ window.RM_CONFIG = {
     table: "rm_produtos",
     ordersTable: "rm_pedidos",
     bannersTable: "rm_banners",
+    marketingTable: "rm_marketing_posts",
+    reviewsTable: "rm_avaliacoes",
     usersTable: "rm_usuarios_admin"
   },
 
