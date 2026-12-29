@@ -1,6 +1,3 @@
-Segue o `admin.html` completo mantendo toda a estrutura enviada intacta e adicionando apenas a aba **Usuários** (botão, seção com formulário + lista e CRUD com Supabase + fallback em `localStorage`, sem alterar senha do Supabase Auth direto pelo front-end por segurança de chave pública)[cite: 15].
-
-```html
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -1758,8 +1755,13 @@ Segue o `admin.html` completo mantendo toda a estrutura enviada intacta e adicio
           status: $('usrStatus').value
         };
         if (hasSupabase && !useLocal) {
-          const { error } = await sb.from(USR_TABLE).upsert([payload]).select();
-          if (error) throw error;
+          let attempt = { ...payload };
+          let res = await sb.from(USR_TABLE).upsert([attempt]).select();
+          if (res.error && /column .* does not exist/i.test(res.error.message || '')) {
+            delete attempt.status;
+            res = await sb.from(USR_TABLE).upsert([attempt]).select();
+          }
+          if (res.error) throw res.error;
         }
         const idx = usuarios.findIndex(x => String(x.id) === String(id));
         if (idx >= 0) usuarios[idx] = { ...usuarios[idx], ...payload };
