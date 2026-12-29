@@ -249,29 +249,31 @@
     }
 
     // ==================== CLASSIFICAÇÃO POR TAMANHO (VITRINE) ====================
-    function renderTamanhoConsulta(p) {
-      const rows = Array.isArray(p.tamanhos_config) ? p.tamanhos_config : [];
-      if (p.usar_classificacao_tamanho === false && !rows.length) return '';
+function renderTamanhoConsulta(p) {
+  if (p.usar_classificacao_tamanho === false) return '';
+  const rows = Array.isArray(p.tamanhos_config) ? p.tamanhos_config : [];
+  if (!rows.length) return '';
 
-      const itens = rows.map(r => {
-        const unit = r.medida_tipo === 'gramas' ? 'g' : r.medida_tipo === 'fatias' ? ' fatias' : ' kg';
-        const med = r.medida_valor ? `${esc(r.medida_valor)}${unit}` : 'sob consulta';
-        const preco = r.preco ? ` · <strong>${esc(r.preco)}</strong>` : '';
-        return `<li><strong>${esc(r.label || 'Tamanho')}</strong>: ${med}${preco}</li>`;
-      }).join('');
+  const itens = rows.map(r => {
+    const unit = r.medida_tipo === 'gramas' ? 'g' : r.medida_tipo === 'fatias' ? ' fatias' : ' kg';
+    const med = r.medida_valor ? `${esc(r.medida_valor)}${unit}` : 'sob consulta';
+    const preco = r.preco ? ` · <strong>${esc(r.preco)}</strong>` : '';
+    return `<li><strong>${esc(r.label || 'Tamanho')}</strong>: ${med}${preco}</li>`;
+  }).join('');
 
-      return `
-        <details class="mt-2 rounded-xl border border-rosa/35 bg-creme/60 px-3 py-2 text-xs text-cafe">
-          <summary class="cursor-pointer font-semibold text-douradoDark flex items-center justify-between list-none">
-            <span>Tamanho: Consultar</span>
-            <span class="text-[10px] text-cafe/60">ver opções ▾</span>
-          </summary>
-          <ul class="mt-1.5 space-y-0.5 pl-4 list-disc text-[11px] text-cafe/85">
-            ${itens || '<li>Opções P, M e G sob consulta</li>'}
-          </ul>
-        </details>
-      `;
-    }
+  return `
+    <details class="mt-2 rounded-xl border border-rosa/35 bg-creme/60 px-3 py-2 text-xs text-cafe">
+      <summary class="cursor-pointer font-semibold text-douradoDark flex items-center justify-between list-none">
+        <span>Tamanho: Consultar</span>
+        <span class="text-[10px] text-cafe/60">ver opções ▾</span>
+      </summary>
+      <ul class="mt-1.5 space-y-0.5 pl-4 list-disc text-[11px] text-cafe/85">
+        ${itens}
+      </ul>
+    </details>
+  `;
+}
+
 
     // ==================== BANNERS ====================
     async function loadBanners() {
