@@ -240,7 +240,7 @@
       </div>
     </section>
 
-    <!-- Destaques do Instagram em Carrossel (2 posts por vez no desktop) -->
+    <!-- Destaques do Instagram em Carrossel (2 posts por vez no desktop, até 4 fotos por post) -->
     <section id="instagram" class="hidden max-w-6xl mx-auto px-4 pb-10">
       <div class="bg-white rounded-3xl border border-rosa/30 p-6 md:p-7 shadow-sm">
         <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
@@ -489,6 +489,64 @@
     };
     const isBolo = p => { const t = `${p.categoria || ''} ${p.nome || ''}`; return /\bbolos?\b/i.test(t) && !/pote|fatia|cupcake/i.test(t); };
 
+    // Extrai até `max` URLs de imagem (suporta array `imagens`, colunas `imagem_2/3/4` ou lista separada por vírgula/quebra de linha)
+    function extractImages(item, primaryField, max = 3) {
+      const list = [];
+      const pushUrl = v => {
+        if (!v) return;
+        String(v).split(/[\n,]+/).map(x => x.trim()).filter(Boolean).forEach(u => {
+          if (!list.includes(u)) list.push(u);
+        });
+      };
+      if (Array.isArray(item.imagens)) item.imagens.forEach(pushUrl);
+      else if (typeof item.imagens === 'string' && item.imagens.trim().startsWith('[')) {
+        try { JSON.parse(item.imagens).forEach(pushUrl); } catch {}
+      }
+      pushUrl(item[primaryField]);
+      for (let i = 2; i <= max; i++) pushUrl(item[`imagem_${i}`]);
+      return list.slice(0, max);
+    }
+
+    // Controle genérico de mini-carrossel interno (Vitrine e Posts do Instagram)
+    function setCardSlide(wrap, idx) {
+      const imgs = wrap.querySelectorAll('[data-slide]');
+      const dots = wrap.querySelectorAll('[data-dot]');
+      const counter = wrap.querySelector('[data-counter]');
+      const total = imgs.length;
+      if (!total) return;
+      const next = (idx + total) % total;
+      wrap.dataset.idx = String(next);
+      imgs.forEach((el, i) => { el.classList.toggle('hidden', i !== next); });
+      dots.forEach((el, i) => {
+        el.className = i === next
+          ? 'w-2 h-2 rounded-full bg-white shadow transition-all'
+          : 'w-1.5 h-1.5 rounded-full bg-white/55 transition-all';
+      });
+      if (counter) counter.textContent = `${next + 1}/${total}`;
+    }
+
+    document.addEventListener('click', e => {
+      const navBtn = e.target.closest('[data-carousel-nav]');
+      if (navBtn) {
+        e.preventDefault();
+        e.stopPropagation();
+        const wrap = navBtn.closest('[data-mini-carousel]');
+        if (!wrap) return;
+        const curr = Number(wrap.dataset.idx || 0);
+        const delta = Number(navBtn.dataset.carouselNav || 0);
+        setCardSlide(wrap, curr + delta);
+        return;
+      }
+      const dotBtn = e.target.closest('[data-dot]');
+      if (dotBtn) {
+        e.preventDefault();
+        e.stopPropagation();
+        const wrap = dotBtn.closest('[data-mini-carousel]');
+        if (!wrap) return;
+        setCardSlide(wrap, Number(dotBtn.dataset.dot || 0));
+      }
+    });
+
     function splitCat(raw) {
       const s = String(raw || '').trim();
       const idx = s.indexOf('>');
@@ -712,13 +770,22 @@
         const bolo = isBolo(p);
         const { cat, sub } = splitCat(p.categoria);
         const catLabel = sub ? `${cat} · ${sub}` : (cat || 'Catálogo');
+        const imgs = extractImages(p, 'imagem_url', 3);
+        const multi = imgs.length > 1;
         return `
           <article class="bg-white rounded-3xl border border-rosa/30 overflow-hidden shadow-sm hover:shadow-md transition flex flex-col">
-            <div class="relative aspect-[4/3] bg-creme overflow-hidden">
-              ${p.imagem_url
-                ? `<img src="${esc(p.imagem_url)}" alt="${esc(p.nome)}" class="w-full h-full object-cover object-center" loading="lazy" />`
+            <div class="relative aspect-[4/3] bg-creme overflow-hidden group" ${multi ? 'data-mini-carousel data-idx="0"' : ''}>
+              ${imgs.length
+                ? imgs.map((url, i) => `<img src="${esc(url)}" alt="${esc(p.nome)} (${i + 1})" data-slide="${i}" class="w-full h-full object-cover object-center ${i === 0 ? '' : 'hidden'}" loading="lazy" />`).join('')
                 : `<div class="w-full h-full flex items-center justify-center text-cafe/35 text-xs">Sem imagem</div>`}
-              ${p.status === 'destaque' ? `<span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[10px] font-bold bg-douradoDark text-white shadow">Destaque</span>` : ''}
+              ${p.status === 'destaque' ? `<span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[10px] font-bold bg-douradoDark text-white shadow z-10">Destaque</span>` : ''}
+              ${multi ? `
+                <span data-counter class="absolute top-3 right-3 px-2 py-0.5 rounded-full bg-black/60 text-white text-[10px] font-semibold z-10">1/${imgs.length}</span>
+                <button type="button" data-carousel-nav="-1" aria-label="Foto anterior" class="absolute left-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-black/45 hover:bg-black/65 text-white text-sm font-bold flex items-center justify-center transition z-10">‹</button>
+                <button type="button" data-carousel-nav="1" aria-label="Próxima foto" class="absolute right-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-black/45 hover:bg-black/65 text-white text-sm font-bold flex items-center justify-center transition z-10">›</button>
+                <div class="absolute bottom-2.5 left-1/2 -translate-x-1/2 flex items-center gap-1.5 z-10">
+                  ${imgs.map((_, i) => `<button type="button" data-dot="${i}" aria-label="Ir para foto ${i + 1}" class="${i === 0 ? 'w-2 h-2 rounded-full bg-white shadow' : 'w-1.5 h-1.5 rounded-full bg-white/55'} transition-all"></button>`).join('')}
+                </div>` : ''}
             </div>
             <div class="p-4 flex-1 flex flex-col">
               <div class="flex items-center justify-between gap-2 text-[11px] text-cafe/65 mb-1">
@@ -752,7 +819,7 @@
       });
     }
 
-    // ================= MARKETING / INSTAGRAM (2 POSTS ESTILO FEED) =================
+    // ================= MARKETING / INSTAGRAM (2 POSTS ESTILO FEED, ATÉ 4 FOTOS POR POST) =================
     async function loadMarketingPosts() {
       let list = [];
       if (hasSupabase) {
@@ -785,6 +852,8 @@
 
     function renderIgCard(p) {
       const caption = [p.titulo, p.legenda].filter(Boolean).join(' ');
+      const imgs = extractImages(p, 'imagem_capa', 4);
+      const multi = imgs.length > 1;
       return `
         <article class="bg-white rounded-2xl border border-rosa/35 overflow-hidden shadow-sm flex flex-col justify-between">
           <div>
@@ -800,12 +869,21 @@
               <a href="${esc(p.url_instagram)}" target="_blank" rel="noopener" aria-label="Abrir post no Instagram" class="text-cafe/60 hover:text-cafe px-1.5 text-sm font-bold leading-none">•••</a>
             </div>
 
-            <!-- Imagem do post -->
-            <a href="${esc(p.url_instagram)}" target="_blank" rel="noopener" class="block bg-creme">
-              ${p.imagem_capa
-                ? `<img src="${esc(p.imagem_capa)}" alt="${esc(p.titulo)}" loading="lazy" class="w-full aspect-[4/3] object-cover object-center" />`
-                : `<div class="w-full aspect-[4/3] bg-rosa/15 flex items-center justify-center text-douradoDark text-xs font-semibold">${esc(IG_HANDLE)}</div>`}
-            </a>
+            <!-- Carrossel interno estilo Instagram (até 4 imagens) -->
+            <div class="relative bg-creme overflow-hidden" ${multi ? 'data-mini-carousel data-idx="0"' : ''}>
+              <a href="${esc(p.url_instagram)}" target="_blank" rel="noopener" class="block">
+                ${imgs.length
+                  ? imgs.map((url, i) => `<img src="${esc(url)}" alt="${esc(p.titulo)} (${i + 1})" data-slide="${i}" loading="lazy" class="w-full aspect-[4/3] object-cover object-center ${i === 0 ? '' : 'hidden'}" />`).join('')
+                  : `<div class="w-full aspect-[4/3] bg-rosa/15 flex items-center justify-center text-douradoDark text-xs font-semibold">${esc(IG_HANDLE)}</div>`}
+              </a>
+              ${multi ? `
+                <span data-counter class="absolute top-3 right-3 px-2 py-0.5 rounded-full bg-black/65 text-white text-[10px] font-semibold z-10">1/${imgs.length}</span>
+                <button type="button" data-carousel-nav="-1" aria-label="Imagem anterior" class="absolute left-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-white/90 hover:bg-white text-cafeDark text-sm font-bold shadow flex items-center justify-center transition z-10">‹</button>
+                <button type="button" data-carousel-nav="1" aria-label="Próxima imagem" class="absolute right-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-white/90 hover:bg-white text-cafeDark text-sm font-bold shadow flex items-center justify-center transition z-10">›</button>
+                <div class="absolute bottom-2.5 left-1/2 -translate-x-1/2 flex items-center gap-1.5 z-10">
+                  ${imgs.map((_, i) => `<button type="button" data-dot="${i}" aria-label="Ir para imagem ${i + 1}" class="${i === 0 ? 'w-2 h-2 rounded-full bg-white shadow' : 'w-1.5 h-1.5 rounded-full bg-white/55'} transition-all"></button>`).join('')}
+                </div>` : ''}
+            </div>
 
             <!-- Barra de ícones estilo Instagram -->
             <div class="px-3.5 pt-2.5 pb-1.5 flex items-center justify-between text-cafeDark">
