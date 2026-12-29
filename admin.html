@@ -1126,7 +1126,11 @@
       }
     }
 
-    // ==================== BANNERS ====================
+    // ==================== BANNERS (CHAVE POR SLOT) ====================
+    function bannerKey(b) {
+      return b && b.slot !== undefined && b.slot !== null && b.slot !== '' ? String(b.slot) : String(b.id || '');
+    }
+
     async function loadBanners() {
       let list = [];
       if (hasSupabase && !useLocal) {
@@ -1146,28 +1150,30 @@
         box.innerHTML = '<p class="text-xs text-cafe/60 text-center py-8 border border-dashed border-rosa/40 rounded-2xl">Nenhum banner cadastrado.</p>';
         return;
       }
-      box.innerHTML = banners.map(b => `
-        <div class="p-3 rounded-2xl border border-rosa/30 bg-creme/35 flex items-center gap-3">
-          <div class="w-20 h-14 rounded-xl bg-creme border border-rosa/30 overflow-hidden shrink-0">
-            ${b.imagem_url ? `<img src="${esc(b.imagem_url)}" alt="${esc(b.titulo)}" class="w-full h-full object-cover" />` : `<div class="w-full h-full flex items-center justify-center text-[10px] text-cafe/40">Sem foto</div>`}
-          </div>
-          <div class="min-w-0 flex-1">
-            <p class="text-sm font-bold text-cafe truncate">Slot ${esc(b.slot)} · ${esc(b.titulo)}</p>
-            <p class="text-[11px] text-cafe/70 truncate">${esc(b.tag || 'Sem tag')} · ${b.ativo ? 'Ativo' : 'Inativo'}</p>
-          </div>
-          <div class="flex flex-col sm:flex-row gap-1.5 shrink-0">
-            <button type="button" onclick="editBanner('${esc(b.id)}')" class="px-2.5 py-1.5 rounded-lg border border-rosa/50 bg-white text-xs font-semibold text-cafe hover:bg-rosa/10">Editar</button>
-            <button type="button" onclick="deleteBanner('${esc(b.id)}')" class="px-2.5 py-1.5 rounded-lg border border-red-200 bg-red-50 text-xs font-semibold text-red-700 hover:bg-red-100">Excluir</button>
-          </div>
-        </div>
-      `).join('');
+      box.innerHTML = banners.map(b => {
+        const key = bannerKey(b);
+        return `
+          <div class="p-3 rounded-2xl border border-rosa/30 bg-creme/35 flex items-center gap-3">
+            <div class="w-20 h-14 rounded-xl bg-creme border border-rosa/30 overflow-hidden shrink-0">
+              ${b.imagem_url ? `<img src="${esc(b.imagem_url)}" alt="${esc(b.titulo)}" class="w-full h-full object-cover" />` : `<div class="w-full h-full flex items-center justify-center text-[10px] text-cafe/40">Sem foto</div>`}
+            </div>
+            <div class="min-w-0 flex-1">
+              <p class="text-sm font-bold text-cafe truncate">Slot ${esc(b.slot)} · ${esc(b.titulo)}</p>
+              <p class="text-[11px] text-cafe/70 truncate">${esc(b.tag || 'Sem tag')} · ${b.ativo ? 'Ativo' : 'Inativo'}</p>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-1.5 shrink-0">
+              <button type="button" onclick="editBanner('${esc(key)}')" class="px-2.5 py-1.5 rounded-lg border border-rosa/50 bg-white text-xs font-semibold text-cafe hover:bg-rosa/10">Editar</button>
+              <button type="button" onclick="deleteBanner('${esc(key)}')" class="px-2.5 py-1.5 rounded-lg border border-red-200 bg-red-50 text-xs font-semibold text-red-700 hover:bg-red-100">Excluir</button>
+            </div>
+          </div>`;
+      }).join('');
     }
 
-    function editBanner(id) {
-      const b = banners.find(x => String(x.id) === String(id));
+    function editBanner(key) {
+      const b = banners.find(x => bannerKey(x) === String(key));
       if (!b) return;
       $('banFormTitle').textContent = 'Editar Banner';
-      $('banId').value = b.id;
+      $('banId').value = b.id || '';
       $('banSlot').value = b.slot || 1;
       $('banDiv').value = b.divisao || 'sabores';
       $('banTag').value = b.tag || '';
@@ -1194,10 +1200,9 @@
       btn.textContent = 'Salvando...';
       try {
         const imgUrl = await uploadIfSelected('banFile', 'banImg', 'banners');
-        const id = $('banId').value || `ban_${Date.now()}`;
+        const slotNum = Number($('banSlot').value || 1);
         const payload = {
-          id,
-          slot: Number($('banSlot').value || 1),
+          slot: slotNum,
           divisao: $('banDiv').value,
           tag: $('banTag').value.trim(),
           titulo: $('banTitulo').value.trim(),
@@ -1209,11 +1214,11 @@
           ativo: $('banAtivo').checked
         };
         if (hasSupabase && !useLocal) {
-          const { error } = await sb.from(BAN_TABLE).upsert([payload]);
+          const { error } = await sb.from(BAN_TABLE).upsert([payload], { onConflict: 'slot' });
           if (error) throw error;
         }
-        const idx = banners.findIndex(x => String(x.id) === String(id));
-        if (idx >= 0) banners[idx] = payload;
+        const idx = banners.findIndex(x => Number(x.slot) === slotNum);
+        if (idx >= 0) banners[idx] = { ...banners[idx], ...payload };
         else banners.push(payload);
         banners.sort((a, b) => (a.slot || 0) - (b.slot || 0));
         localStorage.setItem(BAN_KEY, JSON.stringify(banners));
@@ -1228,15 +1233,20 @@
       }
     });
 
-    async function deleteBanner(id) {
+    async function deleteBanner(key) {
+      const target = banners.find(x => bannerKey(x) === String(key));
+      const slotNum = Number(target?.slot ?? key);
       const ok = await askConfirm('Excluir banner', 'Deseja excluir este banner?', 'Excluir');
       if (!ok) return;
       try {
         if (hasSupabase && !useLocal) {
-          const { error } = await sb.from(BAN_TABLE).delete().eq('id', id);
+          const query = Number.isFinite(slotNum) && slotNum > 0
+            ? sb.from(BAN_TABLE).delete().eq('slot', slotNum)
+            : sb.from(BAN_TABLE).delete().eq('id', key);
+          const { error } = await query;
           if (error) throw error;
         }
-        banners = banners.filter(x => String(x.id) !== String(id));
+        banners = banners.filter(x => bannerKey(x) !== String(key));
         localStorage.setItem(BAN_KEY, JSON.stringify(banners));
         renderBanners();
       } catch (err) {
