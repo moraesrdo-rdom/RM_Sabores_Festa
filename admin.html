@@ -705,6 +705,7 @@
 
     function collectSizeConfig() {
       const enabled = $('prodUseSizes').checked;
+      if (!enabled) return { enabled: false, rows: [] };
       const rows = Array.from(document.querySelectorAll('#sizeRowsBox .size-row')).map(el => ({
         label: el.querySelector('.sz-label')?.value.trim() || '',
         medida_valor: el.querySelector('.sz-val')?.value.trim() || '',
@@ -713,6 +714,7 @@
       })).filter(r => r.label || r.medida_valor || r.preco);
       return { enabled, rows };
     }
+
 
     // ==================== HYPE & IDEIAS ====================
     const HYPE_TEMAS = [
