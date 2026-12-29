@@ -78,7 +78,6 @@
 
   <!-- Aplicação Admin -->
   <div id="adminApp" class="hidden min-h-screen flex flex-col">
-    <!-- Header -->
     <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-rosa/30">
       <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-2.5">
@@ -89,16 +88,11 @@
           </div>
         </div>
         <div class="flex items-center gap-2">
-          <a href="./index.html" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-xl border border-rosa/40 bg-creme text-xs font-semibold text-cafe hover:bg-rosa/10 transition">
-            Ver site ↗
-          </a>
-          <button type="button" onclick="logout()" class="px-3 py-1.5 rounded-xl bg-cafe text-white text-xs font-semibold hover:bg-cafeDark transition">
-            Sair
-          </button>
+          <a href="./index.html" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-xl border border-rosa/40 bg-creme text-xs font-semibold text-cafe hover:bg-rosa/10 transition">Ver site ↗</a>
+          <button type="button" onclick="logout()" class="px-3 py-1.5 rounded-xl bg-cafe text-white text-xs font-semibold hover:bg-cafeDark transition">Sair</button>
         </div>
       </div>
 
-      <!-- Abas -->
       <div class="max-w-7xl mx-auto px-4 pb-2 flex flex-wrap gap-2">
         <button type="button" data-tab="produtos" class="tab-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-cafe text-white transition">Produtos (até 3 fotos)</button>
         <button type="button" data-tab="marketing" class="tab-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-creme text-cafe border border-rosa/40 hover:bg-rosa/10 transition">Instagram / Marketing (até 4 fotos)</button>
@@ -110,7 +104,7 @@
 
     <main class="max-w-7xl w-full mx-auto px-4 py-6 flex-1 space-y-6">
 
-      <!-- ==================== ABA: PRODUTOS ==================== -->
+      <!-- ABA: PRODUTOS -->
       <section id="tab-produtos" class="tab-panel grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <form id="prodForm" class="lg:col-span-5 bg-white rounded-3xl border border-rosa/35 p-5 shadow-sm space-y-3">
           <div class="flex items-center justify-between">
@@ -143,7 +137,6 @@
             <input id="prodNome" type="text" required placeholder="Ex.: Bolo de Cenoura com Brigadeiro" class="mt-1 w-full px-3 py-2 rounded-xl border border-rosa/40 bg-creme/30 text-sm" />
           </label>
 
-          <!-- Categoria & Subcategoria guiadas -->
           <div class="grid grid-cols-2 gap-2.5">
             <label class="block text-xs font-semibold text-cafe">
               Categoria
@@ -167,22 +160,18 @@
             <textarea id="prodDesc" rows="2" placeholder="Detalhes, recheios, rendimento..." class="mt-1 w-full px-3 py-2 rounded-xl border border-rosa/40 bg-creme/30 text-sm"></textarea>
           </label>
 
-          <!-- Até 3 imagens do produto -->
           <div class="rounded-2xl border border-rosa/30 bg-creme/40 p-3 space-y-2.5">
             <p class="text-xs font-bold text-cafe">Fotos do carrossel (até 3 imagens)</p>
-
             <div class="space-y-1">
               <span class="text-[11px] font-semibold text-cafe/80">Foto 1 (principal)</span>
               <input id="prodImg1" type="url" placeholder="URL da imagem 1 (opcional)" class="w-full px-2.5 py-1.5 rounded-xl border border-rosa/40 bg-white text-xs" />
               <input id="prodFile1" type="file" accept="image/*" class="block w-full text-[11px] text-cafe/70 file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:bg-rosa/25 file:text-cafe file:font-semibold" />
             </div>
-
             <div class="space-y-1 pt-1.5 border-t border-rosa/20">
               <span class="text-[11px] font-semibold text-cafe/80">Foto 2 (opcional)</span>
               <input id="prodImg2" type="url" placeholder="URL da imagem 2 (opcional)" class="w-full px-2.5 py-1.5 rounded-xl border border-rosa/40 bg-white text-xs" />
               <input id="prodFile2" type="file" accept="image/*" class="block w-full text-[11px] text-cafe/70 file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:bg-rosa/25 file:text-cafe file:font-semibold" />
             </div>
-
             <div class="space-y-1 pt-1.5 border-t border-rosa/20">
               <span class="text-[11px] font-semibold text-cafe/80">Foto 3 (opcional)</span>
               <input id="prodImg3" type="url" placeholder="URL da imagem 3 (opcional)" class="w-full px-2.5 py-1.5 rounded-xl border border-rosa/40 bg-white text-xs" />
@@ -190,9 +179,7 @@
             </div>
           </div>
 
-          <button type="submit" id="prodSaveBtn" class="w-full py-2.5 rounded-xl bg-douradoDark text-white text-sm font-semibold hover:opacity-95 transition">
-            Salvar produto
-          </button>
+          <button type="submit" id="prodSaveBtn" class="w-full py-2.5 rounded-xl bg-douradoDark text-white text-sm font-semibold hover:opacity-95 transition">Salvar produto</button>
         </form>
 
         <div class="lg:col-span-7 bg-white rounded-3xl border border-rosa/35 p-5 shadow-sm space-y-4">
@@ -213,7 +200,7 @@
         </div>
       </section>
 
-      <!-- ==================== ABA: MARKETING / INSTAGRAM ==================== -->
+      <!-- ABA: MARKETING / INSTAGRAM -->
       <section id="tab-marketing" class="tab-panel hidden space-y-6">
         <div class="bg-white rounded-3xl border border-rosa/35 p-5 shadow-sm space-y-3">
           <h2 class="font-serif text-xl font-bold text-cafe">Copy &amp; Link UTM Rápido</h2>
@@ -240,12 +227,10 @@
               Título / chamada *
               <input id="mktTitulo" type="text" required placeholder="Ex.: A Páscoa ficou ainda mais deliciosa por aqui..." class="mt-1 w-full px-3 py-2 rounded-xl border border-rosa/40 bg-creme/30 text-sm" />
             </label>
-
             <label class="block text-xs font-semibold text-cafe">
               URL do post no Instagram *
               <input id="mktUrl" type="url" required placeholder="https://www.instagram.com/p/..." class="mt-1 w-full px-3 py-2 rounded-xl border border-rosa/40 bg-creme/30 text-sm" />
             </label>
-
             <div class="grid grid-cols-2 gap-2.5">
               <label class="block text-xs font-semibold text-cafe">
                 Campanha / tag
@@ -259,25 +244,21 @@
 
             <div class="rounded-2xl border border-rosa/30 bg-creme/40 p-3 space-y-2.5">
               <p class="text-xs font-bold text-cafe">Fotos do post (até 4 imagens no carrossel)</p>
-
               <div class="space-y-1">
                 <span class="text-[11px] font-semibold text-cafe/80">Imagem 1 (capa)</span>
                 <input id="mktImg1" type="url" placeholder="URL da imagem de capa (opcional)" class="w-full px-2.5 py-1.5 rounded-xl border border-rosa/40 bg-white text-xs" />
                 <input id="mktFile1" type="file" accept="image/*" class="block w-full text-[11px] text-cafe/70 file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:bg-rosa/25 file:text-cafe file:font-semibold" />
               </div>
-
               <div class="space-y-1 pt-1.5 border-t border-rosa/20">
                 <span class="text-[11px] font-semibold text-cafe/80">Imagem 2 (opcional)</span>
                 <input id="mktImg2" type="url" placeholder="URL da imagem 2 (opcional)" class="w-full px-2.5 py-1.5 rounded-xl border border-rosa/40 bg-white text-xs" />
                 <input id="mktFile2" type="file" accept="image/*" class="block w-full text-[11px] text-cafe/70 file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:bg-rosa/25 file:text-cafe file:font-semibold" />
               </div>
-
               <div class="space-y-1 pt-1.5 border-t border-rosa/20">
                 <span class="text-[11px] font-semibold text-cafe/80">Imagem 3 (opcional)</span>
                 <input id="mktImg3" type="url" placeholder="URL da imagem 3 (opcional)" class="w-full px-2.5 py-1.5 rounded-xl border border-rosa/40 bg-white text-xs" />
                 <input id="mktFile3" type="file" accept="image/*" class="block w-full text-[11px] text-cafe/70 file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:bg-rosa/25 file:text-cafe file:font-semibold" />
               </div>
-
               <div class="space-y-1 pt-1.5 border-t border-rosa/20">
                 <span class="text-[11px] font-semibold text-cafe/80">Imagem 4 (opcional)</span>
                 <input id="mktImg4" type="url" placeholder="URL da imagem 4 (opcional)" class="w-full px-2.5 py-1.5 rounded-xl border border-rosa/40 bg-white text-xs" />
@@ -289,15 +270,10 @@
               Legenda
               <textarea id="mktLegenda" rows="3" placeholder="Texto que aparece abaixo da foto no card..." class="mt-1 w-full px-3 py-2 rounded-xl border border-rosa/40 bg-creme/30 text-sm"></textarea>
             </label>
-
             <label class="inline-flex items-center gap-2 text-xs font-semibold text-cafe cursor-pointer">
-              <input id="mktAtivo" type="checkbox" checked class="rounded border-rosa/50" />
-              Exibir no site
+              <input id="mktAtivo" type="checkbox" checked class="rounded border-rosa/50" /> Exibir no site
             </label>
-
-            <button type="submit" id="mktSaveBtn" class="w-full py-2.5 rounded-xl bg-douradoDark text-white text-sm font-semibold hover:opacity-95 transition">
-              Salvar post
-            </button>
+            <button type="submit" id="mktSaveBtn" class="w-full py-2.5 rounded-xl bg-douradoDark text-white text-sm font-semibold hover:opacity-95 transition">Salvar post</button>
           </form>
 
           <div class="lg:col-span-7 bg-white rounded-3xl border border-rosa/35 p-5 shadow-sm space-y-4">
@@ -310,7 +286,7 @@
         </div>
       </section>
 
-      <!-- ==================== ABA: HYPE & IDEIAS ==================== -->
+      <!-- ABA: HYPE & IDEIAS -->
       <section id="tab-hype" class="tab-panel hidden space-y-6">
         <div class="bg-white rounded-3xl border border-rosa/35 p-5 shadow-sm space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-3">
@@ -344,7 +320,7 @@
         </div>
       </section>
 
-      <!-- ==================== ABA: BANNERS ==================== -->
+      <!-- ABA: BANNERS -->
       <section id="tab-banners" class="tab-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <form id="banForm" class="lg:col-span-5 bg-white rounded-3xl border border-rosa/35 p-5 shadow-sm space-y-3">
           <div class="flex items-center justify-between">
@@ -354,61 +330,24 @@
           <input type="hidden" id="banId" />
 
           <div class="grid grid-cols-2 gap-2.5">
-            <label class="block text-xs font-semibold text-cafe">
-              Slot (1 a 5)
-              <input id="banSlot" type="number" min="1" max="5" value="1" class="mt-1 w-full px-3 py-2 rounded-xl border border-rosa/40 bg-creme/30 text-sm" />
-            </label>
-            <label class="block text-xs font-semibold text-cafe">
-              Destino CTA
-              <select id="banDiv" class="mt-1 w-full px-3 py-2 rounded-xl border border-rosa/40 bg-creme/30 text-sm">
-                <option value="sabores">RM Sabores</option>
-                <option value="festa">RM Festa</option>
-                <option value="pedido">Abrir Pedido</option>
-              </select>
-            </label>
+            <label class="block text-xs font-semibold text-cafe">Slot (1 a 5)<input id="banSlot" type="number" min="1" max="5" value="1" class="mt-1 w-full px-3 py-2 rounded-xl border border-rosa/40 bg-creme/30 text-sm" /></label>
+            <label class="block text-xs font-semibold text-cafe">Destino CTA<select id="banDiv" class="mt-1 w-full px-3 py-2 rounded-xl border border-rosa/40 bg-creme/30 text-sm"><option value="sabores">RM Sabores</option><option value="festa">RM Festa</option><option value="pedido">Abrir Pedido</option></select></label>
           </div>
-
-          <label class="block text-xs font-semibold text-cafe">
-            Tag / selo
-            <input id="banTag" type="text" placeholder="Ex.: Páscoa 2027" class="mt-1 w-full px-3 py-2 rounded-xl border border-rosa/40 bg-creme/30 text-sm" />
-          </label>
-          <label class="block text-xs font-semibold text-cafe">
-            Título *
-            <input id="banTitulo" type="text" required placeholder="Ex.: Ovos de Colher Artesanais" class="mt-1 w-full px-3 py-2 rounded-xl border border-rosa/40 bg-creme/30 text-sm" />
-          </label>
-          <label class="block text-xs font-semibold text-cafe">
-            Subtítulo
-            <input id="banSub" type="text" placeholder="Ex.: Encomendas abertas em Sorocaba" class="mt-1 w-full px-3 py-2 rounded-xl border border-rosa/40 bg-creme/30 text-sm" />
-          </label>
-          <label class="block text-xs font-semibold text-cafe">
-            Texto do botão
-            <input id="banCta" type="text" placeholder="Ver catálogo" class="mt-1 w-full px-3 py-2 rounded-xl border border-rosa/40 bg-creme/30 text-sm" />
-          </label>
+          <label class="block text-xs font-semibold text-cafe">Tag / selo<input id="banTag" type="text" placeholder="Ex.: Páscoa 2027" class="mt-1 w-full px-3 py-2 rounded-xl border border-rosa/40 bg-creme/30 text-sm" /></label>
+          <label class="block text-xs font-semibold text-cafe">Título *<input id="banTitulo" type="text" required placeholder="Ex.: Ovos de Colher Artesanais" class="mt-1 w-full px-3 py-2 rounded-xl border border-rosa/40 bg-creme/30 text-sm" /></label>
+          <label class="block text-xs font-semibold text-cafe">Subtítulo<input id="banSub" type="text" placeholder="Ex.: Encomendas abertas em Sorocaba" class="mt-1 w-full px-3 py-2 rounded-xl border border-rosa/40 bg-creme/30 text-sm" /></label>
+          <label class="block text-xs font-semibold text-cafe">Texto do botão<input id="banCta" type="text" placeholder="Ver catálogo" class="mt-1 w-full px-3 py-2 rounded-xl border border-rosa/40 bg-creme/30 text-sm" /></label>
           <div class="grid grid-cols-2 gap-2.5">
-            <label class="block text-xs font-semibold text-cafe">
-              Início (opcional)
-              <input id="banIni" type="date" class="mt-1 w-full px-3 py-2 rounded-xl border border-rosa/40 bg-creme/30 text-sm" />
-            </label>
-            <label class="block text-xs font-semibold text-cafe">
-              Fim (opcional)
-              <input id="banFim" type="date" class="mt-1 w-full px-3 py-2 rounded-xl border border-rosa/40 bg-creme/30 text-sm" />
-            </label>
+            <label class="block text-xs font-semibold text-cafe">Início (opcional)<input id="banIni" type="date" class="mt-1 w-full px-3 py-2 rounded-xl border border-rosa/40 bg-creme/30 text-sm" /></label>
+            <label class="block text-xs font-semibold text-cafe">Fim (opcional)<input id="banFim" type="date" class="mt-1 w-full px-3 py-2 rounded-xl border border-rosa/40 bg-creme/30 text-sm" /></label>
           </div>
-
           <div class="space-y-1">
             <span class="text-xs font-semibold text-cafe">Imagem do banner</span>
             <input id="banImg" type="url" placeholder="URL da imagem (opcional)" class="w-full px-3 py-2 rounded-xl border border-rosa/40 bg-creme/30 text-xs" />
             <input id="banFile" type="file" accept="image/*" class="block w-full text-[11px] text-cafe/70 file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:bg-rosa/25 file:text-cafe file:font-semibold" />
           </div>
-
-          <label class="inline-flex items-center gap-2 text-xs font-semibold text-cafe cursor-pointer">
-            <input id="banAtivo" type="checkbox" checked class="rounded border-rosa/50" />
-            Banner ativo
-          </label>
-
-          <button type="submit" id="banSaveBtn" class="w-full py-2.5 rounded-xl bg-douradoDark text-white text-sm font-semibold hover:opacity-95 transition">
-            Salvar banner
-          </button>
+          <label class="inline-flex items-center gap-2 text-xs font-semibold text-cafe cursor-pointer"><input id="banAtivo" type="checkbox" checked class="rounded border-rosa/50" /> Banner ativo</label>
+          <button type="submit" id="banSaveBtn" class="w-full py-2.5 rounded-xl bg-douradoDark text-white text-sm font-semibold hover:opacity-95 transition">Salvar banner</button>
         </form>
 
         <div class="lg:col-span-7 bg-white rounded-3xl border border-rosa/35 p-5 shadow-sm space-y-4">
@@ -420,7 +359,7 @@
         </div>
       </section>
 
-      <!-- ==================== ABA: PEDIDOS ==================== -->
+      <!-- ABA: PEDIDOS -->
       <section id="tab-pedidos" class="tab-panel hidden bg-white rounded-3xl border border-rosa/35 p-5 shadow-sm space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <h2 class="font-serif text-xl font-bold text-cafe">Pedidos Recebidos</h2>
@@ -462,10 +401,7 @@
     const sb = hasSupabase ? window.supabase.createClient(cfg.supabase.url, cfg.supabase.anonKey) : null;
     let useLocal = false;
 
-    let produtos = [];
-    let marketing = [];
-    let banners = [];
-    let pedidos = [];
+    let produtos = [], marketing = [], banners = [], pedidos = [];
     let prodStatusFilter = 'todos';
     let modalResolver = null;
 
@@ -473,7 +409,15 @@
     const esc = s => String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const R = n => (Number(n) || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 
-    // ==================== POP-UP DO SISTEMA (SEM CONFIRM/ALERT NATIVO) ====================
+    function makeId(prefix = 'id') {
+      if (crypto?.randomUUID) return crypto.randomUUID();
+      return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => {
+        const r = (Math.random() * 16) | 0;
+        const v = c === 'x' ? r : (r & 0x3) | 0x8;
+        return v.toString(16);
+      });
+    }
+
     function openSystemModal({ title = 'Aviso', body = '', confirmMode = false, confirmLabel = 'OK', cancelLabel = 'Cancelar' }) {
       $('msgTitle').textContent = title;
       $('msgBody').textContent = body;
@@ -484,7 +428,6 @@
       $('msgModal').classList.add('flex');
       return new Promise(resolve => { modalResolver = resolve; });
     }
-
     function resolveModal(result) {
       $('msgModal').classList.add('hidden');
       $('msgModal').classList.remove('flex');
@@ -492,22 +435,11 @@
       modalResolver = null;
       if (r) r(Boolean(result));
     }
+    const showModal = (title, body) => openSystemModal({ title, body, confirmMode: false, confirmLabel: 'OK' });
+    const closeModal = () => resolveModal(false);
+    const askConfirm = (title, body, confirmLabel = 'Excluir') => openSystemModal({ title, body, confirmMode: true, confirmLabel, cancelLabel: 'Cancelar' });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && modalResolver) resolveModal(false); });
 
-    function showModal(title, body) {
-      return openSystemModal({ title, body, confirmMode: false, confirmLabel: 'OK' });
-    }
-    function closeModal() {
-      resolveModal(false);
-    }
-    function askConfirm(title, body, confirmLabel = 'Excluir') {
-      return openSystemModal({ title, body, confirmMode: true, confirmLabel, cancelLabel: 'Cancelar' });
-    }
-
-    document.addEventListener('keydown', e => {
-      if (e.key === 'Escape' && modalResolver) resolveModal(false);
-    });
-
-    // ==================== CATEGORIAS & SUBCATEGORIAS ====================
     const CAT_MAP = {
       sabores: {
         'Bolos': ['Aniversário', 'Caseiro', 'Tradicionais', 'No Pote', 'Fatia', 'Personalizado'],
@@ -528,82 +460,50 @@
       const cats = Object.keys(map);
       const sel = $('prodCatSelect');
       sel.innerHTML = cats.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('') + `<option value="__outra__">Outra...</option>`;
-
-      if (selectedCat && cats.includes(selectedCat)) {
-        sel.value = selectedCat;
-        $('prodCatCustom').classList.add('hidden');
-        $('prodCatCustom').value = '';
-      } else if (selectedCat) {
-        sel.value = '__outra__';
-        $('prodCatCustom').classList.remove('hidden');
-        $('prodCatCustom').value = selectedCat;
-      } else {
-        sel.value = cats[0] || '__outra__';
-        $('prodCatCustom').classList.toggle('hidden', sel.value !== '__outra__');
-        $('prodCatCustom').value = '';
-      }
+      if (selectedCat && cats.includes(selectedCat)) { sel.value = selectedCat; $('prodCatCustom').classList.add('hidden'); $('prodCatCustom').value = ''; }
+      else if (selectedCat) { sel.value = '__outra__'; $('prodCatCustom').classList.remove('hidden'); $('prodCatCustom').value = selectedCat; }
+      else { sel.value = cats[0] || '__outra__'; $('prodCatCustom').classList.toggle('hidden', sel.value !== '__outra__'); $('prodCatCustom').value = ''; }
       populateSubSelect(selectedSub);
     }
 
     function populateSubSelect(selectedSub = '') {
       const div = $('prodDiv').value || 'sabores';
       const cat = $('prodCatSelect').value;
-      const map = CAT_MAP[div] || {};
-      const subs = map[cat] || [];
+      const subs = (CAT_MAP[div] || {})[cat] || [];
       const sel = $('prodSubSelect');
       sel.innerHTML = `<option value="">Nenhuma</option>` + subs.map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join('') + `<option value="__outra__">Outra...</option>`;
-
-      if (selectedSub && subs.includes(selectedSub)) {
-        sel.value = selectedSub;
-        $('prodSubCustom').classList.add('hidden');
-        $('prodSubCustom').value = '';
-      } else if (selectedSub) {
-        sel.value = '__outra__';
-        $('prodSubCustom').classList.remove('hidden');
-        $('prodSubCustom').value = selectedSub;
-      } else {
-        sel.value = '';
-        $('prodSubCustom').classList.add('hidden');
-        $('prodSubCustom').value = '';
-      }
+      if (selectedSub && subs.includes(selectedSub)) { sel.value = selectedSub; $('prodSubCustom').classList.add('hidden'); $('prodSubCustom').value = ''; }
+      else if (selectedSub) { sel.value = '__outra__'; $('prodSubCustom').classList.remove('hidden'); $('prodSubCustom').value = selectedSub; }
+      else { sel.value = ''; $('prodSubCustom').classList.add('hidden'); $('prodSubCustom').value = ''; }
     }
 
     $('prodDiv').addEventListener('change', () => populateCatSelect());
-    $('prodCatSelect').addEventListener('change', () => {
-      $('prodCatCustom').classList.toggle('hidden', $('prodCatSelect').value !== '__outra__');
-      populateSubSelect();
-    });
-    $('prodSubSelect').addEventListener('change', () => {
-      $('prodSubCustom').classList.toggle('hidden', $('prodSubSelect').value !== '__outra__');
-    });
+    $('prodCatSelect').addEventListener('change', () => { $('prodCatCustom').classList.toggle('hidden', $('prodCatSelect').value !== '__outra__'); populateSubSelect(); });
+    $('prodSubSelect').addEventListener('change', () => { $('prodSubCustom').classList.toggle('hidden', $('prodSubSelect').value !== '__outra__'); });
 
     function getCategoriaString() {
       const cat = $('prodCatSelect').value === '__outra__' ? $('prodCatCustom').value.trim() : $('prodCatSelect').value;
       const sub = $('prodSubSelect').value === '__outra__' ? $('prodSubCustom').value.trim() : $('prodSubSelect').value;
-      if (cat && sub) return `${cat} > ${sub}`;
-      return cat || sub || '';
+      return cat && sub ? `${cat} > ${sub}` : (cat || sub || '');
     }
 
     function splitCat(raw) {
       const s = String(raw || '').trim();
       const idx = s.indexOf('>');
-      if (idx === -1) return { cat: s, sub: '' };
-      return { cat: s.slice(0, idx).trim(), sub: s.slice(idx + 1).trim() };
+      return idx === -1 ? { cat: s, sub: '' } : { cat: s.slice(0, idx).trim(), sub: s.slice(idx + 1).trim() };
     }
 
-    // ==================== HYPE & IDEIAS ====================
     const HYPE_TEMAS = [
       { nome: 'Capivara Cute', cat: 'infantil', dica: 'Tons terrosos, verde sálvia e balões pastel. Muito pedido em aniversários de 1 a 10 anos.' },
-      { nome: 'Divertida Mente 2', cat: 'infantil', dica: 'Cores vibrantes (amarelo, roxo, azul, laranja) com topo de bolo e brigadeiros coloridos.' },
+      { nome: 'Divertida Mente 2', cat: 'infantil', dica: 'Cores vibrantes com topo de bolo e brigadeiros coloridos.' },
       { nome: 'Stich / Lilo & Stitch', cat: 'infantil', dica: 'Paleta azul e lilás com detalhes tropicais. Ótimo para Pegue e Monte.' },
-      { nome: 'Bento Cake & Flork', cat: 'adulto', dica: 'Bolo PP com frases divertidas e acabamento clean para casais e amigos.' },
-      { nome: 'Vintage Lambeth (Coquette)', cat: 'adulto', dica: 'Bicos delicados, lacinhos de cetim e tons de rosa/creme. Alto valor agregado.' },
+      { nome: 'Bento Cake & Flork', cat: 'adulto', dica: 'Bolo PP com frases divertidas e acabamento clean.' },
+      { nome: 'Vintage Lambeth (Coquette)', cat: 'adulto', dica: 'Bicos delicados, lacinhos de cetim e tons de rosa/creme.' },
       { nome: 'Boteco / Churrasco', cat: 'adulto', dica: 'Combo com cento de salgados variados + bolo temático simples.' },
       { nome: 'Páscoa Artesanal', cat: 'sazonal', dica: 'Ovos de colher, mini degustação e caixas presenteáveis.' },
       { nome: 'Festa Junina na Caixa', cat: 'sazonal', dica: 'Bolo de fubá/milho, paçoca, doces típicos e bandeirinhas.' },
       { nome: 'Natal & Ano Novo', cat: 'sazonal', dica: 'Sobremesas na travessa, chocotones trufados e bolos decorados.' }
     ];
-
     const HYPE_SABORES = [
       { nome: 'Pistache com Frutas Vermelhas', cat: 'doce', dica: 'Tendência forte para bolos de aniversário, fatias e ovos de colher.' },
       { nome: 'Ninho com Nutella', cat: 'doce', dica: 'Campeão de vendas em brigadeiros, bolos no pote e recheios.' },
@@ -613,162 +513,70 @@
       { nome: 'Mini Empada de Frango Cremoso', cat: 'salgado', dica: 'Ótima opção de salgado assado para festas corporativas e infantis.' }
     ];
 
-    function renderHypeTemas(filtro = 'todos') {
-      const box = $('hypeTemasGrid');
-      const list = HYPE_TEMAS.filter(t => filtro === 'todos' || t.cat === filtro);
-      box.innerHTML = list.map(t => `
+    function renderHype(boxId, list, div, catFallback, subFallback) {
+      $(boxId).innerHTML = list.map(item => `
         <div class="p-4 rounded-2xl border border-rosa/30 bg-creme/40 flex flex-col justify-between gap-2">
           <div>
             <div class="flex items-center justify-between gap-2">
-              <p class="text-sm font-bold text-cafe">${esc(t.nome)}</p>
-              <span class="px-2 py-0.5 rounded-full bg-white border border-rosa/40 text-[10px] font-semibold text-douradoDark capitalize">${esc(t.cat)}</span>
+              <p class="text-sm font-bold text-cafe">${esc(item.nome)}</p>
+              <span class="px-2 py-0.5 rounded-full bg-white border border-rosa/40 text-[10px] font-semibold text-douradoDark capitalize">${esc(item.cat)}</span>
             </div>
-            <p class="text-xs text-cafe/75 mt-1">${esc(t.dica)}</p>
+            <p class="text-xs text-cafe/75 mt-1">${esc(item.dica)}</p>
           </div>
-          <button type="button" onclick="usarIdeiaProduto('${esc(t.nome)}','festa','Decoração','Pegue e Monte')" class="self-start text-[11px] font-semibold text-douradoDark hover:underline">
-            + Usar em Novo Produto
-          </button>
-        </div>
-      `).join('');
+          <button type="button" onclick="usarIdeiaProduto('${esc(item.nome)}','${div}','${typeof catFallback === 'function' ? catFallback(item.cat) : catFallback}','${subFallback}')" class="self-start text-[11px] font-semibold text-douradoDark hover:underline">+ Usar em Novo Produto</button>
+        </div>`).join('');
     }
+    function renderHypeTemas(f = 'todos') { renderHype('hypeTemasGrid', HYPE_TEMAS.filter(t => f === 'todos' || t.cat === f), 'festa', 'Decoração', 'Pegue e Monte'); }
+    function renderHypeSabores(f = 'todos') { renderHype('hypeSaboresGrid', HYPE_SABORES.filter(s => f === 'todos' || s.cat === f), 'sabores', c => c === 'salgado' ? 'Salgados' : 'Doces', ''); }
+    function usarIdeiaProduto(nome, div, cat, sub) { switchTab('produtos'); resetProdForm(); $('prodDiv').value = div; populateCatSelect(cat, sub); $('prodNome').value = nome; window.scrollTo({ top: 0, behavior: 'smooth' }); }
 
-    function renderHypeSabores(filtro = 'todos') {
-      const box = $('hypeSaboresGrid');
-      const list = HYPE_SABORES.filter(s => filtro === 'todos' || s.cat === filtro);
-      box.innerHTML = list.map(s => `
-        <div class="p-4 rounded-2xl border border-rosa/30 bg-creme/40 flex flex-col justify-between gap-2">
-          <div>
-            <div class="flex items-center justify-between gap-2">
-              <p class="text-sm font-bold text-cafe">${esc(s.nome)}</p>
-              <span class="px-2 py-0.5 rounded-full bg-white border border-rosa/40 text-[10px] font-semibold text-douradoDark capitalize">${esc(s.cat)}</span>
-            </div>
-            <p class="text-xs text-cafe/75 mt-1">${esc(s.dica)}</p>
-          </div>
-          <button type="button" onclick="usarIdeiaProduto('${esc(s.nome)}','sabores','${s.cat === 'salgado' ? 'Salgados' : 'Doces'}','')" class="self-start text-[11px] font-semibold text-douradoDark hover:underline">
-            + Usar em Novo Produto
-          </button>
-        </div>
-      `).join('');
-    }
+    document.querySelectorAll('.htema-btn').forEach(btn => btn.addEventListener('click', () => {
+      document.querySelectorAll('.htema-btn').forEach(b => b.className = b === btn ? 'htema-btn px-3 py-1 rounded-full text-xs font-semibold bg-cafe text-white' : 'htema-btn px-3 py-1 rounded-full text-xs font-semibold bg-creme text-cafe border border-rosa/40');
+      renderHypeTemas(btn.dataset.htema);
+    }));
+    document.querySelectorAll('.hsabor-btn').forEach(btn => btn.addEventListener('click', () => {
+      document.querySelectorAll('.hsabor-btn').forEach(b => b.className = b === btn ? 'hsabor-btn px-3 py-1 rounded-full text-xs font-semibold bg-cafe text-white' : 'hsabor-btn px-3 py-1 rounded-full text-xs font-semibold bg-creme text-cafe border border-rosa/40');
+      renderHypeSabores(btn.dataset.hsabor);
+    }));
 
-    function usarIdeiaProduto(nome, div, cat, sub) {
-      switchTab('produtos');
-      resetProdForm();
-      $('prodDiv').value = div;
-      populateCatSelect(cat, sub);
-      $('prodNome').value = nome;
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    document.querySelectorAll('.htema-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.htema-btn').forEach(b => {
-          b.className = b === btn
-            ? 'htema-btn px-3 py-1 rounded-full text-xs font-semibold bg-cafe text-white'
-            : 'htema-btn px-3 py-1 rounded-full text-xs font-semibold bg-creme text-cafe border border-rosa/40';
-        });
-        renderHypeTemas(btn.dataset.htema);
-      });
-    });
-
-    document.querySelectorAll('.hsabor-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.hsabor-btn').forEach(b => {
-          b.className = b === btn
-            ? 'hsabor-btn px-3 py-1 rounded-full text-xs font-semibold bg-cafe text-white'
-            : 'hsabor-btn px-3 py-1 rounded-full text-xs font-semibold bg-creme text-cafe border border-rosa/40';
-        });
-        renderHypeSabores(btn.dataset.hsabor);
-      });
-    });
-
-    // ==================== ABAS ====================
     function switchTab(target) {
-      document.querySelectorAll('.tab-btn').forEach(b => {
-        b.className = b.dataset.tab === target
-          ? 'tab-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-cafe text-white transition'
-          : 'tab-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-creme text-cafe border border-rosa/40 hover:bg-rosa/10 transition';
-      });
+      document.querySelectorAll('.tab-btn').forEach(b => b.className = b.dataset.tab === target ? 'tab-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-cafe text-white transition' : 'tab-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-creme text-cafe border border-rosa/40 hover:bg-rosa/10 transition');
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('hidden', p.id !== `tab-${target}`));
     }
     document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
 
-    // ==================== AUTENTICAÇÃO ====================
     async function initAuth() {
-      populateCatSelect();
-      renderHypeTemas();
-      renderHypeSabores();
-      if (!hasSupabase) {
-        $('loginNoSbBox').classList.remove('hidden');
-        return;
-      }
+      populateCatSelect(); renderHypeTemas(); renderHypeSabores();
+      if (!hasSupabase) { $('loginNoSbBox').classList.remove('hidden'); return; }
       const { data } = await sb.auth.getSession();
-      if (data?.session) {
-        enterAdmin(data.session.user?.email || 'Admin');
-      }
+      if (data?.session) enterAdmin(data.session.user?.email || 'Admin');
     }
 
     $('loginForm').addEventListener('submit', async e => {
-      e.preventDefault();
-      $('loginError').classList.add('hidden');
-      if (!hasSupabase) {
-        enterLocalMode();
-        return;
-      }
-      const email = $('loginEmail').value.trim();
-      const password = $('loginPassword').value;
-      const { data, error } = await sb.auth.signInWithPassword({ email, password });
-      if (error) {
-        $('loginError').textContent = error.message || 'Não foi possível entrar.';
-        $('loginError').classList.remove('hidden');
-        return;
-      }
-      enterAdmin(data.user?.email || email);
+      e.preventDefault(); $('loginError').classList.add('hidden');
+      if (!hasSupabase) return enterLocalMode();
+      const { data, error } = await sb.auth.signInWithPassword({ email: $('loginEmail').value.trim(), password: $('loginPassword').value });
+      if (error) { $('loginError').textContent = error.message || 'Não foi possível entrar.'; $('loginError').classList.remove('hidden'); return; }
+      enterAdmin(data.user?.email || $('loginEmail').value.trim());
     });
-
-    function enterLocalMode() {
-      useLocal = true;
-      enterAdmin('Modo Local (sem Supabase)');
-    }
-
+    function enterLocalMode() { useLocal = true; enterAdmin('Modo Local (sem Supabase)'); }
     function enterAdmin(label) {
-      $('sessionUser').textContent = label;
-      $('loginScreen').classList.add('hidden');
-      $('adminApp').classList.remove('hidden');
-      loadProdutos();
-      loadMarketing();
-      loadBanners();
-      loadPedidos();
+      $('sessionUser').textContent = label; $('loginScreen').classList.add('hidden'); $('adminApp').classList.remove('hidden');
+      loadProdutos(); loadMarketing(); loadBanners(); loadPedidos();
       if (window.lucide) lucide.createIcons();
     }
+    async function logout() { if (hasSupabase && !useLocal) await sb.auth.signOut(); location.reload(); }
 
-    async function logout() {
-      if (hasSupabase && !useLocal) {
-        await sb.auth.signOut();
-      }
-      location.reload();
-    }
-
-    // ==================== UPLOAD DE IMAGEM ====================
     async function uploadIfSelected(fileInputId, urlInputId, folder) {
       const urlVal = $(urlInputId).value.trim();
       const file = $(fileInputId).files?.[0];
       if (!file) return urlVal || null;
-
-      if (!hasSupabase || useLocal) {
-        return await new Promise(resolve => {
-          const reader = new FileReader();
-          reader.onload = () => resolve(reader.result);
-          reader.readAsDataURL(file);
-        });
-      }
-
+      if (!hasSupabase || useLocal) return await new Promise(resolve => { const r = new FileReader(); r.onload = () => resolve(r.result); r.readAsDataURL(file); });
       const ext = (file.name.split('.').pop() || 'jpg').toLowerCase().replace(/[^a-z0-9]/g, '');
       const path = `${folder}/${Date.now()}_${Math.random().toString(36).slice(2, 8)}.${ext}`;
       const { error } = await sb.storage.from(STORAGE_BUCKET).upload(path, file, { upsert: true, contentType: file.type || 'image/jpeg' });
       if (error) throw new Error(`Erro no upload (${file.name}): ${error.message}`);
-      const { data } = sb.storage.from(STORAGE_BUCKET).getPublicUrl(path);
-      return data?.publicUrl || urlVal || null;
+      return sb.storage.from(STORAGE_BUCKET).getPublicUrl(path).data?.publicUrl || urlVal || null;
     }
 
     async function safeUpsert(table, payload, optionalCols = ['imagem_2', 'imagem_3', 'imagem_4']) {
@@ -782,31 +590,18 @@
       return res.data;
     }
 
-    // ==================== PRODUTOS (ATÉ 3 FOTOS) ====================
     async function loadProdutos() {
       let list = [];
-      if (hasSupabase && !useLocal) {
-        const { data, error } = await sb.from(PROD_TABLE).select('*').order('created_at', { ascending: false });
-        if (!error && Array.isArray(data)) list = data;
-      }
-      if (!list.length) {
-        try { list = JSON.parse(localStorage.getItem(LOCAL_KEY) || '[]'); } catch {}
-      }
-      produtos = list;
-      renderProdutos();
+      if (hasSupabase && !useLocal) { const { data, error } = await sb.from(PROD_TABLE).select('*').order('created_at', { ascending: false }); if (!error && Array.isArray(data)) list = data; }
+      if (!list.length) { try { list = JSON.parse(localStorage.getItem(LOCAL_KEY) || '[]'); } catch {} }
+      produtos = list; renderProdutos();
     }
 
-    document.querySelectorAll('.pstatus-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        prodStatusFilter = btn.dataset.pstatus;
-        document.querySelectorAll('.pstatus-btn').forEach(b => {
-          b.className = b === btn
-            ? 'pstatus-btn px-3 py-1 rounded-full text-xs font-semibold bg-cafe text-white'
-            : 'pstatus-btn px-3 py-1 rounded-full text-xs font-semibold bg-creme text-cafe border border-rosa/40';
-        });
-        renderProdutos();
-      });
-    });
+    document.querySelectorAll('.pstatus-btn').forEach(btn => btn.addEventListener('click', () => {
+      prodStatusFilter = btn.dataset.pstatus;
+      document.querySelectorAll('.pstatus-btn').forEach(b => b.className = b === btn ? 'pstatus-btn px-3 py-1 rounded-full text-xs font-semibold bg-cafe text-white' : 'pstatus-btn px-3 py-1 rounded-full text-xs font-semibold bg-creme text-cafe border border-rosa/40');
+      renderProdutos();
+    }));
 
     function renderProdutos() {
       const q = $('prodSearch').value.trim().toLowerCase();
@@ -817,433 +612,213 @@
         if (prodStatusFilter === 'pausado' && st !== 'pausado') return false;
         return !q || `${p.nome} ${p.categoria} ${p.divisao} ${st}`.toLowerCase().includes(q);
       });
-      const box = $('prodList');
-      if (!filtered.length) {
-        box.innerHTML = '<p class="text-xs text-cafe/60 text-center py-8 border border-dashed border-rosa/40 rounded-2xl">Nenhum produto encontrado.</p>';
-        return;
-      }
-      box.innerHTML = filtered.map(p => {
-        const count = [p.imagem_url, p.imagem_2, p.imagem_3].filter(Boolean).length;
-        const isPendente = String(p.status || '').toLowerCase() === 'pendente';
-        return `
-          <div class="p-3 rounded-2xl border border-rosa/30 bg-creme/35 flex items-center gap-3">
-            <div class="w-16 h-16 rounded-xl bg-creme border border-rosa/30 overflow-hidden shrink-0">
-              ${p.imagem_url ? `<img src="${esc(p.imagem_url)}" alt="${esc(p.nome)}" class="w-full h-full object-cover" />` : `<div class="w-full h-full flex items-center justify-center text-[10px] text-cafe/40">Sem foto</div>`}
-            </div>
-            <div class="min-w-0 flex-1">
-              <p class="text-sm font-bold text-cafe truncate">${esc(p.nome)}</p>
-              <p class="text-[11px] text-cafe/70 truncate">${esc(p.divisao || 'sabores')} · ${esc(p.categoria || 'Sem categoria')} · ${esc(p.preco || 'Sob consulta')}</p>
-              <p class="text-[10px] ${isPendente ? 'text-amber-700' : 'text-douradoDark'} font-semibold mt-0.5">${count} foto${count === 1 ? '' : 's'} · Status: ${esc(p.status || 'ativo')}</p>
-            </div>
-            <div class="flex flex-col sm:flex-row gap-1.5 shrink-0">
-              ${isPendente ? `<button type="button" onclick="approveProduto('${esc(p.id)}')" class="px-2.5 py-1.5 rounded-lg bg-emerald-700 text-white text-xs font-semibold hover:bg-emerald-800">Aprovar</button>` : ''}
-              <button type="button" onclick="editProduto('${esc(p.id)}')" class="px-2.5 py-1.5 rounded-lg border border-rosa/50 bg-white text-xs font-semibold text-cafe hover:bg-rosa/10">Editar</button>
-              <button type="button" onclick="deleteProduto('${esc(p.id)}')" class="px-2.5 py-1.5 rounded-lg border border-red-200 bg-red-50 text-xs font-semibold text-red-700 hover:bg-red-100">Excluir</button>
-            </div>
-          </div>`;
-      }).join('');
+      $('prodList').innerHTML = !filtered.length
+        ? '<p class="text-xs text-cafe/60 text-center py-8 border border-dashed border-rosa/40 rounded-2xl">Nenhum produto encontrado.</p>'
+        : filtered.map(p => {
+            const count = [p.imagem_url, p.imagem_2, p.imagem_3].filter(Boolean).length;
+            const isPendente = String(p.status || '').toLowerCase() === 'pendente';
+            return `
+              <div class="p-3 rounded-2xl border border-rosa/30 bg-creme/35 flex items-center gap-3">
+                <div class="w-16 h-16 rounded-xl bg-creme border border-rosa/30 overflow-hidden shrink-0">${p.imagem_url ? `<img src="${esc(p.imagem_url)}" alt="${esc(p.nome)}" class="w-full h-full object-cover" />` : `<div class="w-full h-full flex items-center justify-center text-[10px] text-cafe/40">Sem foto</div>`}</div>
+                <div class="min-w-0 flex-1">
+                  <p class="text-sm font-bold text-cafe truncate">${esc(p.nome)}</p>
+                  <p class="text-[11px] text-cafe/70 truncate">${esc(p.divisao || 'sabores')} · ${esc(p.categoria || 'Sem categoria')} · ${esc(p.preco || 'Sob consulta')}</p>
+                  <p class="text-[10px] ${isPendente ? 'text-amber-700' : 'text-douradoDark'} font-semibold mt-0.5">${count} foto${count === 1 ? '' : 's'} · Status: ${esc(p.status || 'ativo')}</p>
+                </div>
+                <div class="flex flex-col sm:flex-row gap-1.5 shrink-0">
+                  ${isPendente ? `<button type="button" onclick="approveProduto('${esc(p.id)}')" class="px-2.5 py-1.5 rounded-lg bg-emerald-700 text-white text-xs font-semibold hover:bg-emerald-800">Aprovar</button>` : ''}
+                  <button type="button" onclick="editProduto('${esc(p.id)}')" class="px-2.5 py-1.5 rounded-lg border border-rosa/50 bg-white text-xs font-semibold text-cafe hover:bg-rosa/10">Editar</button>
+                  <button type="button" onclick="deleteProduto('${esc(p.id)}')" class="px-2.5 py-1.5 rounded-lg border border-red-200 bg-red-50 text-xs font-semibold text-red-700 hover:bg-red-100">Excluir</button>
+                </div>
+              </div>`;
+          }).join('');
     }
     $('prodSearch').addEventListener('input', renderProdutos);
 
     async function approveProduto(id) {
       const p = produtos.find(x => String(x.id) === String(id));
-      if (!p) return;
-      const ok = await askConfirm('Aprovar produto', `Publicar "${p.nome}" na vitrine do site como Ativo?`, 'Aprovar');
-      if (!ok) return;
+      if (!p || !(await askConfirm('Aprovar produto', `Publicar "${p.nome}" na vitrine do site como Ativo?`, 'Aprovar'))) return;
       try {
-        if (hasSupabase && !useLocal) {
-          const { error } = await sb.from(PROD_TABLE).update({ status: 'ativo' }).eq('id', id);
-          if (error) throw error;
-        }
-        p.status = 'ativo';
-        localStorage.setItem(LOCAL_KEY, JSON.stringify(produtos));
-        renderProdutos();
+        if (hasSupabase && !useLocal) { const { error } = await sb.from(PROD_TABLE).update({ status: 'ativo' }).eq('id', id); if (error) throw error; }
+        p.status = 'ativo'; localStorage.setItem(LOCAL_KEY, JSON.stringify(produtos)); renderProdutos();
         await showModal('Publicado', `"${p.nome}" agora está ativo na vitrine.`);
-      } catch (err) {
-        await showModal('Erro', `Erro ao aprovar produto: ${err.message || err}`);
-      }
+      } catch (err) { await showModal('Erro', `Erro ao aprovar produto: ${err.message || err}`); }
     }
 
     function editProduto(id) {
-      const p = produtos.find(x => String(x.id) === String(id));
-      if (!p) return;
-      $('prodFormTitle').textContent = 'Editar Produto';
-      $('prodId').value = p.id;
-      $('prodDiv').value = p.divisao || 'sabores';
-      $('prodStatus').value = p.status || 'ativo';
-      $('prodNome').value = p.nome || '';
-      const { cat, sub } = splitCat(p.categoria);
-      populateCatSelect(cat, sub);
-      $('prodPreco').value = p.preco || '';
-      $('prodDesc').value = p.descricao || '';
-      $('prodImg1').value = p.imagem_url || '';
-      $('prodImg2').value = p.imagem_2 || '';
-      $('prodImg3').value = p.imagem_3 || '';
+      const p = produtos.find(x => String(x.id) === String(id)); if (!p) return;
+      $('prodFormTitle').textContent = 'Editar Produto'; $('prodId').value = p.id; $('prodDiv').value = p.divisao || 'sabores';
+      $('prodStatus').value = p.status || 'ativo'; $('prodNome').value = p.nome || '';
+      const { cat, sub } = splitCat(p.categoria); populateCatSelect(cat, sub);
+      $('prodPreco').value = p.preco || ''; $('prodDesc').value = p.descricao || '';
+      $('prodImg1').value = p.imagem_url || ''; $('prodImg2').value = p.imagem_2 || ''; $('prodImg3').value = p.imagem_3 || '';
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
-
-    function resetProdForm() {
-      $('prodFormTitle').textContent = 'Novo Produto';
-      $('prodForm').reset();
-      $('prodId').value = '';
-      populateCatSelect();
-    }
+    function resetProdForm() { $('prodFormTitle').textContent = 'Novo Produto'; $('prodForm').reset(); $('prodId').value = ''; populateCatSelect(); }
 
     $('prodForm').addEventListener('submit', async e => {
-      e.preventDefault();
-      const btn = $('prodSaveBtn');
-      btn.disabled = true;
-      btn.textContent = 'Salvando...';
+      e.preventDefault(); const btn = $('prodSaveBtn'); btn.disabled = true; btn.textContent = 'Salvando...';
       try {
-        const [img1, img2, img3] = await Promise.all([
-          uploadIfSelected('prodFile1', 'prodImg1', 'produtos'),
-          uploadIfSelected('prodFile2', 'prodImg2', 'produtos'),
-          uploadIfSelected('prodFile3', 'prodImg3', 'produtos')
-        ]);
-        const existingId = $('prodId').value;
-        const id = existingId || (crypto.randomUUID ? crypto.randomUUID() : `prod_${Date.now()}`);
-        const payload = {
-          id,
-          divisao: $('prodDiv').value,
-          status: $('prodStatus').value,
-          nome: $('prodNome').value.trim(),
-          categoria: getCategoriaString(),
-          preco: $('prodPreco').value.trim(),
-          descricao: $('prodDesc').value.trim(),
-          imagem_url: img1,
-          imagem_2: img2,
-          imagem_3: img3
-        };
-        if (hasSupabase && !useLocal) {
-          await safeUpsert(PROD_TABLE, payload, ['imagem_2', 'imagem_3']);
-        }
+        const [img1, img2, img3] = await Promise.all([uploadIfSelected('prodFile1', 'prodImg1', 'produtos'), uploadIfSelected('prodFile2', 'prodImg2', 'produtos'), uploadIfSelected('prodFile3', 'prodImg3', 'produtos')]);
+        const id = $('prodId').value || makeId('prod');
+        const payload = { id, divisao: $('prodDiv').value, status: $('prodStatus').value, nome: $('prodNome').value.trim(), categoria: getCategoriaString(), preco: $('prodPreco').value.trim(), descricao: $('prodDesc').value.trim(), imagem_url: img1, imagem_2: img2, imagem_3: img3 };
+        if (hasSupabase && !useLocal) await safeUpsert(PROD_TABLE, payload, ['imagem_2', 'imagem_3']);
         const idx = produtos.findIndex(x => String(x.id) === String(id));
-        if (idx >= 0) produtos[idx] = { ...produtos[idx], ...payload };
-        else produtos.unshift({ ...payload, created_at: new Date().toISOString() });
-        localStorage.setItem(LOCAL_KEY, JSON.stringify(produtos));
-        resetProdForm();
-        renderProdutos();
+        if (idx >= 0) produtos[idx] = { ...produtos[idx], ...payload }; else produtos.unshift({ ...payload, created_at: new Date().toISOString() });
+        localStorage.setItem(LOCAL_KEY, JSON.stringify(produtos)); resetProdForm(); renderProdutos();
         await showModal('Sucesso', 'Produto salvo com sucesso!');
-      } catch (err) {
-        await showModal('Erro', `Erro ao salvar produto: ${err.message || err}`);
-      } finally {
-        btn.disabled = false;
-        btn.textContent = 'Salvar produto';
-      }
+      } catch (err) { await showModal('Erro', `Erro ao salvar produto: ${err.message || err}`); }
+      finally { btn.disabled = false; btn.textContent = 'Salvar produto'; }
     });
 
     async function deleteProduto(id) {
-      const ok = await askConfirm('Excluir produto', 'Deseja excluir este produto? Essa ação não pode ser desfeita.', 'Excluir');
-      if (!ok) return;
+      if (!(await askConfirm('Excluir produto', 'Deseja excluir este produto? Essa ação não pode ser desfeita.', 'Excluir'))) return;
       try {
-        if (hasSupabase && !useLocal) {
-          const { error } = await sb.from(PROD_TABLE).delete().eq('id', id);
-          if (error) throw error;
-        }
-        produtos = produtos.filter(x => String(x.id) !== String(id));
-        localStorage.setItem(LOCAL_KEY, JSON.stringify(produtos));
-        renderProdutos();
-      } catch (err) {
-        await showModal('Erro', `Erro ao excluir produto: ${err.message || err}`);
-      }
+        if (hasSupabase && !useLocal) { const { error } = await sb.from(PROD_TABLE).delete().eq('id', id); if (error) throw error; }
+        produtos = produtos.filter(x => String(x.id) !== String(id)); localStorage.setItem(LOCAL_KEY, JSON.stringify(produtos)); renderProdutos();
+      } catch (err) { await showModal('Erro', `Erro ao excluir produto: ${err.message || err}`); }
     }
 
-    // ==================== MARKETING / INSTAGRAM (ATÉ 4 FOTOS) ====================
     function gerarUtm() {
       const camp = ($('utmCampanha').value.trim() || 'campanha').toLowerCase().replace(/[^a-z0-9-_]+/g, '-');
       const txt = $('utmTexto').value.trim() || 'Encomendas abertas em Sorocaba! Garanta seu bolo e doces.';
-      const link = `${SITE_URL}?utm_source=instagram&utm_medium=social&utm_campaign=${encodeURIComponent(camp)}`;
-      $('utmResultado').value = `${txt}\nConfira o cardápio e monte seu pedido: ${link}`;
+      $('utmResultado').value = `${txt}\nConfira o cardápio e monte seu pedido: ${SITE_URL}?utm_source=instagram&utm_medium=social&utm_campaign=${encodeURIComponent(camp)}`;
     }
-
     async function copiarUtm() {
-      const val = $('utmResultado').value;
-      if (!val) return showModal('Aviso', 'Clique em "Gerar texto + link" primeiro.');
-      try {
-        await navigator.clipboard.writeText(val);
-        await showModal('Copiado', 'Texto e link copiados para a área de transferência!');
-      } catch {
-        await showModal('Aviso', 'Não foi possível copiar automaticamente.');
-      }
+      if (!$('utmResultado').value) return showModal('Aviso', 'Clique em "Gerar texto + link" primeiro.');
+      try { await navigator.clipboard.writeText($('utmResultado').value); await showModal('Copiado', 'Texto e link copiados para a área de transferência!'); }
+      catch { await showModal('Aviso', 'Não foi possível copiar automaticamente.'); }
     }
 
     async function loadMarketing() {
       let list = [];
-      if (hasSupabase && !useLocal) {
-        const { data, error } = await sb.from(MKT_TABLE).select('*').order('ordem', { ascending: true }).order('created_at', { ascending: false });
-        if (!error && Array.isArray(data)) list = data;
-      }
-      if (!list.length) {
-        try { list = JSON.parse(localStorage.getItem(MKT_KEY) || '[]'); } catch {}
-      }
-      marketing = list;
-      renderMarketing();
+      if (hasSupabase && !useLocal) { const { data, error } = await sb.from(MKT_TABLE).select('*').order('ordem', { ascending: true }).order('created_at', { ascending: false }); if (!error && Array.isArray(data)) list = data; }
+      if (!list.length) { try { list = JSON.parse(localStorage.getItem(MKT_KEY) || '[]'); } catch {} }
+      marketing = list; renderMarketing();
     }
 
     function renderMarketing() {
-      const box = $('mktList');
-      if (!marketing.length) {
-        box.innerHTML = '<p class="text-xs text-cafe/60 text-center py-8 border border-dashed border-rosa/40 rounded-2xl">Nenhum post cadastrado ainda.</p>';
-        return;
-      }
-      box.innerHTML = marketing.map(p => {
-        const count = [p.imagem_capa, p.imagem_2, p.imagem_3, p.imagem_4].filter(Boolean).length;
-        return `
-          <div class="p-3 rounded-2xl border border-rosa/30 bg-creme/35 flex items-center gap-3">
-            <div class="w-16 h-16 rounded-xl bg-creme border border-rosa/30 overflow-hidden shrink-0">
-              ${p.imagem_capa ? `<img src="${esc(p.imagem_capa)}" alt="${esc(p.titulo)}" class="w-full h-full object-cover" />` : `<div class="w-full h-full flex items-center justify-center text-[10px] text-cafe/40">Sem foto</div>`}
-            </div>
-            <div class="min-w-0 flex-1">
-              <p class="text-sm font-bold text-cafe truncate">${esc(p.titulo)}</p>
-              <p class="text-[11px] text-cafe/70 truncate">${esc(p.campanha || 'Destaque')} · Ordem ${esc(p.ordem ?? 0)} · ${p.ativo ? 'Ativo' : 'Oculto'}</p>
-              <p class="text-[10px] text-douradoDark font-semibold mt-0.5">${count} foto${count === 1 ? '' : 's'} no carrossel</p>
-            </div>
-            <div class="flex flex-col sm:flex-row gap-1.5 shrink-0">
-              <button type="button" onclick="editMarketing('${esc(p.id)}')" class="px-2.5 py-1.5 rounded-lg border border-rosa/50 bg-white text-xs font-semibold text-cafe hover:bg-rosa/10">Editar</button>
-              <button type="button" onclick="deleteMarketing('${esc(p.id)}')" class="px-2.5 py-1.5 rounded-lg border border-red-200 bg-red-50 text-xs font-semibold text-red-700 hover:bg-red-100">Excluir</button>
-            </div>
-          </div>`;
-      }).join('');
+      $('mktList').innerHTML = !marketing.length
+        ? '<p class="text-xs text-cafe/60 text-center py-8 border border-dashed border-rosa/40 rounded-2xl">Nenhum post cadastrado ainda.</p>'
+        : marketing.map(p => {
+            const count = [p.imagem_capa, p.imagem_2, p.imagem_3, p.imagem_4].filter(Boolean).length;
+            return `
+              <div class="p-3 rounded-2xl border border-rosa/30 bg-creme/35 flex items-center gap-3">
+                <div class="w-16 h-16 rounded-xl bg-creme border border-rosa/30 overflow-hidden shrink-0">${p.imagem_capa ? `<img src="${esc(p.imagem_capa)}" alt="${esc(p.titulo)}" class="w-full h-full object-cover" />` : `<div class="w-full h-full flex items-center justify-center text-[10px] text-cafe/40">Sem foto</div>`}</div>
+                <div class="min-w-0 flex-1">
+                  <p class="text-sm font-bold text-cafe truncate">${esc(p.titulo)}</p>
+                  <p class="text-[11px] text-cafe/70 truncate">${esc(p.campanha || 'Destaque')} · Ordem ${esc(p.ordem ?? 0)} · ${p.ativo ? 'Ativo' : 'Oculto'}</p>
+                  <p class="text-[10px] text-douradoDark font-semibold mt-0.5">${count} foto${count === 1 ? '' : 's'} no carrossel</p>
+                </div>
+                <div class="flex flex-col sm:flex-row gap-1.5 shrink-0">
+                  <button type="button" onclick="editMarketing('${esc(p.id)}')" class="px-2.5 py-1.5 rounded-lg border border-rosa/50 bg-white text-xs font-semibold text-cafe hover:bg-rosa/10">Editar</button>
+                  <button type="button" onclick="deleteMarketing('${esc(p.id)}')" class="px-2.5 py-1.5 rounded-lg border border-red-200 bg-red-50 text-xs font-semibold text-red-700 hover:bg-red-100">Excluir</button>
+                </div>
+              </div>`;
+          }).join('');
     }
 
     function editMarketing(id) {
-      const p = marketing.find(x => String(x.id) === String(id));
-      if (!p) return;
-      $('mktFormTitle').textContent = 'Editar Post';
-      $('mktId').value = p.id;
-      $('mktTitulo').value = p.titulo || '';
-      $('mktUrl').value = p.url_instagram || '';
-      $('mktCampanha').value = p.campanha || '';
-      $('mktOrdem').value = p.ordem ?? 0;
-      $('mktImg1').value = p.imagem_capa || '';
-      $('mktImg2').value = p.imagem_2 || '';
-      $('mktImg3').value = p.imagem_3 || '';
-      $('mktImg4').value = p.imagem_4 || '';
-      $('mktLegenda').value = p.legenda || '';
-      $('mktAtivo').checked = Boolean(p.ativo);
+      const p = marketing.find(x => String(x.id) === String(id)); if (!p) return;
+      $('mktFormTitle').textContent = 'Editar Post'; $('mktId').value = p.id; $('mktTitulo').value = p.titulo || ''; $('mktUrl').value = p.url_instagram || '';
+      $('mktCampanha').value = p.campanha || ''; $('mktOrdem').value = p.ordem ?? 0; $('mktImg1').value = p.imagem_capa || ''; $('mktImg2').value = p.imagem_2 || '';
+      $('mktImg3').value = p.imagem_3 || ''; $('mktImg4').value = p.imagem_4 || ''; $('mktLegenda').value = p.legenda || ''; $('mktAtivo').checked = Boolean(p.ativo);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
-
-    function resetMktForm() {
-      $('mktFormTitle').textContent = 'Post do Instagram';
-      $('mktForm').reset();
-      $('mktId').value = '';
-      $('mktAtivo').checked = true;
-    }
+    function resetMktForm() { $('mktFormTitle').textContent = 'Post do Instagram'; $('mktForm').reset(); $('mktId').value = ''; $('mktAtivo').checked = true; }
 
     $('mktForm').addEventListener('submit', async e => {
-      e.preventDefault();
-      const btn = $('mktSaveBtn');
-      btn.disabled = true;
-      btn.textContent = 'Salvando...';
+      e.preventDefault(); const btn = $('mktSaveBtn'); btn.disabled = true; btn.textContent = 'Salvando...';
       try {
-        const [img1, img2, img3, img4] = await Promise.all([
-          uploadIfSelected('mktFile1', 'mktImg1', 'marketing'),
-          uploadIfSelected('mktFile2', 'mktImg2', 'marketing'),
-          uploadIfSelected('mktFile3', 'mktImg3', 'marketing'),
-          uploadIfSelected('mktFile4', 'mktImg4', 'marketing')
-        ]);
-        const id = $('mktId').value || `mkt_${Date.now()}`;
-        const payload = {
-          id,
-          titulo: $('mktTitulo').value.trim(),
-          url_instagram: $('mktUrl').value.trim(),
-          campanha: $('mktCampanha').value.trim() || 'Destaque',
-          ordem: Number($('mktOrdem').value || 0),
-          imagem_capa: img1,
-          imagem_2: img2,
-          imagem_3: img3,
-          imagem_4: img4,
-          legenda: $('mktLegenda').value.trim(),
-          ativo: $('mktAtivo').checked
-        };
-        if (hasSupabase && !useLocal) {
-          await safeUpsert(MKT_TABLE, payload, ['imagem_2', 'imagem_3', 'imagem_4']);
-        }
+        const [img1, img2, img3, img4] = await Promise.all([uploadIfSelected('mktFile1', 'mktImg1', 'marketing'), uploadIfSelected('mktFile2', 'mktImg2', 'marketing'), uploadIfSelected('mktFile3', 'mktImg3', 'marketing'), uploadIfSelected('mktFile4', 'mktImg4', 'marketing')]);
+        const id = $('mktId').value || makeId('mkt');
+        const payload = { id, titulo: $('mktTitulo').value.trim(), url_instagram: $('mktUrl').value.trim(), campanha: $('mktCampanha').value.trim() || 'Destaque', ordem: Number($('mktOrdem').value || 0), imagem_capa: img1, imagem_2: img2, imagem_3: img3, imagem_4: img4, legenda: $('mktLegenda').value.trim(), ativo: $('mktAtivo').checked };
+        if (hasSupabase && !useLocal) await safeUpsert(MKT_TABLE, payload, ['imagem_2', 'imagem_3', 'imagem_4']);
         const idx = marketing.findIndex(x => String(x.id) === String(id));
-        if (idx >= 0) marketing[idx] = { ...marketing[idx], ...payload };
-        else marketing.unshift({ ...payload, created_at: new Date().toISOString() });
-        localStorage.setItem(MKT_KEY, JSON.stringify(marketing));
-        resetMktForm();
-        renderMarketing();
+        if (idx >= 0) marketing[idx] = { ...marketing[idx], ...payload }; else marketing.unshift({ ...payload, created_at: new Date().toISOString() });
+        localStorage.setItem(MKT_KEY, JSON.stringify(marketing)); resetMktForm(); renderMarketing();
         await showModal('Sucesso', 'Post do Instagram salvo com sucesso!');
-      } catch (err) {
-        await showModal('Erro', `Erro ao salvar post: ${err.message || err}`);
-      } finally {
-        btn.disabled = false;
-        btn.textContent = 'Salvar post';
-      }
+      } catch (err) { await showModal('Erro', `Erro ao salvar post: ${err.message || err}`); }
+      finally { btn.disabled = false; btn.textContent = 'Salvar post'; }
     });
 
     async function deleteMarketing(id) {
-      const ok = await askConfirm('Excluir post', 'Deseja excluir este post do Instagram?', 'Excluir');
-      if (!ok) return;
+      if (!(await askConfirm('Excluir post', 'Deseja excluir este post do Instagram?', 'Excluir'))) return;
       try {
-        if (hasSupabase && !useLocal) {
-          const { error } = await sb.from(MKT_TABLE).delete().eq('id', id);
-          if (error) throw error;
-        }
-        marketing = marketing.filter(x => String(x.id) !== String(id));
-        localStorage.setItem(MKT_KEY, JSON.stringify(marketing));
-        renderMarketing();
-      } catch (err) {
-        await showModal('Erro', `Erro ao excluir post: ${err.message || err}`);
-      }
+        if (hasSupabase && !useLocal) { const { error } = await sb.from(MKT_TABLE).delete().eq('id', id); if (error) throw error; }
+        marketing = marketing.filter(x => String(x.id) !== String(id)); localStorage.setItem(MKT_KEY, JSON.stringify(marketing)); renderMarketing();
+      } catch (err) { await showModal('Erro', `Erro ao excluir post: ${err.message || err}`); }
     }
 
-    // ==================== BANNERS ====================
     async function loadBanners() {
       let list = [];
-      if (hasSupabase && !useLocal) {
-        const { data, error } = await sb.from(BAN_TABLE).select('*').order('slot', { ascending: true });
-        if (!error && Array.isArray(data)) list = data;
-      }
-      if (!list.length) {
-        try { list = JSON.parse(localStorage.getItem(BAN_KEY) || '[]'); } catch {}
-      }
-      banners = list;
-      renderBanners();
+      if (hasSupabase && !useLocal) { const { data, error } = await sb.from(BAN_TABLE).select('*').order('slot', { ascending: true }); if (!error && Array.isArray(data)) list = data; }
+      if (!list.length) { try { list = JSON.parse(localStorage.getItem(BAN_KEY) || '[]'); } catch {} }
+      banners = list; renderBanners();
     }
 
     function renderBanners() {
-      const box = $('banList');
-      if (!banners.length) {
-        box.innerHTML = '<p class="text-xs text-cafe/60 text-center py-8 border border-dashed border-rosa/40 rounded-2xl">Nenhum banner cadastrado.</p>';
-        return;
-      }
-      box.innerHTML = banners.map(b => `
-        <div class="p-3 rounded-2xl border border-rosa/30 bg-creme/35 flex items-center gap-3">
-          <div class="w-20 h-14 rounded-xl bg-creme border border-rosa/30 overflow-hidden shrink-0">
-            ${b.imagem_url ? `<img src="${esc(b.imagem_url)}" alt="${esc(b.titulo)}" class="w-full h-full object-cover" />` : `<div class="w-full h-full flex items-center justify-center text-[10px] text-cafe/40">Sem foto</div>`}
-          </div>
-          <div class="min-w-0 flex-1">
-            <p class="text-sm font-bold text-cafe truncate">Slot ${esc(b.slot)} · ${esc(b.titulo)}</p>
-            <p class="text-[11px] text-cafe/70 truncate">${esc(b.tag || 'Sem tag')} · ${b.ativo ? 'Ativo' : 'Inativo'}</p>
-          </div>
-          <div class="flex flex-col sm:flex-row gap-1.5 shrink-0">
-            <button type="button" onclick="editBanner('${esc(b.id)}')" class="px-2.5 py-1.5 rounded-lg border border-rosa/50 bg-white text-xs font-semibold text-cafe hover:bg-rosa/10">Editar</button>
-            <button type="button" onclick="deleteBanner('${esc(b.id)}')" class="px-2.5 py-1.5 rounded-lg border border-red-200 bg-red-50 text-xs font-semibold text-red-700 hover:bg-red-100">Excluir</button>
-          </div>
-        </div>
-      `).join('');
+      $('banList').innerHTML = !banners.length
+        ? '<p class="text-xs text-cafe/60 text-center py-8 border border-dashed border-rosa/40 rounded-2xl">Nenhum banner cadastrado.</p>'
+        : banners.map(b => `
+            <div class="p-3 rounded-2xl border border-rosa/30 bg-creme/35 flex items-center gap-3">
+              <div class="w-20 h-14 rounded-xl bg-creme border border-rosa/30 overflow-hidden shrink-0">${b.imagem_url ? `<img src="${esc(b.imagem_url)}" alt="${esc(b.titulo)}" class="w-full h-full object-cover" />` : `<div class="w-full h-full flex items-center justify-center text-[10px] text-cafe/40">Sem foto</div>`}</div>
+              <div class="min-w-0 flex-1"><p class="text-sm font-bold text-cafe truncate">Slot ${esc(b.slot)} · ${esc(b.titulo)}</p><p class="text-[11px] text-cafe/70 truncate">${esc(b.tag || 'Sem tag')} · ${b.ativo ? 'Ativo' : 'Inativo'}</p></div>
+              <div class="flex flex-col sm:flex-row gap-1.5 shrink-0">
+                <button type="button" onclick="editBanner('${esc(b.id)}')" class="px-2.5 py-1.5 rounded-lg border border-rosa/50 bg-white text-xs font-semibold text-cafe hover:bg-rosa/10">Editar</button>
+                <button type="button" onclick="deleteBanner('${esc(b.id)}')" class="px-2.5 py-1.5 rounded-lg border border-red-200 bg-red-50 text-xs font-semibold text-red-700 hover:bg-red-100">Excluir</button>
+              </div>
+            </div>`).join('');
     }
 
     function editBanner(id) {
-      const b = banners.find(x => String(x.id) === String(id));
-      if (!b) return;
-      $('banFormTitle').textContent = 'Editar Banner';
-      $('banId').value = b.id;
-      $('banSlot').value = b.slot || 1;
-      $('banDiv').value = b.divisao || 'sabores';
-      $('banTag').value = b.tag || '';
-      $('banTitulo').value = b.titulo || '';
-      $('banSub').value = b.subtitulo || '';
-      $('banCta').value = b.cta_texto || '';
-      $('banIni').value = b.data_inicio || '';
-      $('banFim').value = b.data_fim || '';
-      $('banImg').value = b.imagem_url || '';
-      $('banAtivo').checked = Boolean(b.ativo);
+      const b = banners.find(x => String(x.id) === String(id)); if (!b) return;
+      $('banFormTitle').textContent = 'Editar Banner'; $('banId').value = b.id; $('banSlot').value = b.slot || 1; $('banDiv').value = b.divisao || 'sabores';
+      $('banTag').value = b.tag || ''; $('banTitulo').value = b.titulo || ''; $('banSub').value = b.subtitulo || ''; $('banCta').value = b.cta_texto || '';
+      $('banIni').value = b.data_inicio || ''; $('banFim').value = b.data_fim || ''; $('banImg').value = b.imagem_url || ''; $('banAtivo').checked = Boolean(b.ativo);
     }
-
-    function resetBanForm() {
-      $('banFormTitle').textContent = 'Banner Sazonal';
-      $('banForm').reset();
-      $('banId').value = '';
-      $('banAtivo').checked = true;
-    }
+    function resetBanForm() { $('banFormTitle').textContent = 'Banner Sazonal'; $('banForm').reset(); $('banId').value = ''; $('banAtivo').checked = true; }
 
     $('banForm').addEventListener('submit', async e => {
-      e.preventDefault();
-      const btn = $('banSaveBtn');
-      btn.disabled = true;
-      btn.textContent = 'Salvando...';
+      e.preventDefault(); const btn = $('banSaveBtn'); btn.disabled = true; btn.textContent = 'Salvando...';
       try {
         const imgUrl = await uploadIfSelected('banFile', 'banImg', 'banners');
-        const id = $('banId').value || `ban_${Date.now()}`;
-        const payload = {
-          id,
-          slot: Number($('banSlot').value || 1),
-          divisao: $('banDiv').value,
-          tag: $('banTag').value.trim(),
-          titulo: $('banTitulo').value.trim(),
-          subtitulo: $('banSub').value.trim(),
-          cta_texto: $('banCta').value.trim() || 'Ver catálogo',
-          data_inicio: $('banIni').value || null,
-          data_fim: $('banFim').value || null,
-          imagem_url: imgUrl,
-          ativo: $('banAtivo').checked
-        };
-        if (hasSupabase && !useLocal) {
-          const { error } = await sb.from(BAN_TABLE).upsert([payload]);
-          if (error) throw error;
-        }
+        const id = $('banId').value || makeId('ban');
+        const payload = { id, slot: Number($('banSlot').value || 1), divisao: $('banDiv').value, tag: $('banTag').value.trim(), titulo: $('banTitulo').value.trim(), subtitulo: $('banSub').value.trim(), cta_texto: $('banCta').value.trim() || 'Ver catálogo', data_inicio: $('banIni').value || null, data_fim: $('banFim').value || null, imagem_url: imgUrl, ativo: $('banAtivo').checked };
+        if (hasSupabase && !useLocal) { const { error } = await sb.from(BAN_TABLE).upsert([payload]); if (error) throw error; }
         const idx = banners.findIndex(x => String(x.id) === String(id));
-        if (idx >= 0) banners[idx] = payload;
-        else banners.push(payload);
-        banners.sort((a, b) => (a.slot || 0) - (b.slot || 0));
-        localStorage.setItem(BAN_KEY, JSON.stringify(banners));
-        resetBanForm();
-        renderBanners();
+        if (idx >= 0) banners[idx] = payload; else banners.push(payload);
+        banners.sort((a, b) => (a.slot || 0) - (b.slot || 0)); localStorage.setItem(BAN_KEY, JSON.stringify(banners)); resetBanForm(); renderBanners();
         await showModal('Sucesso', 'Banner salvo com sucesso!');
-      } catch (err) {
-        await showModal('Erro', `Erro ao salvar banner: ${err.message || err}`);
-      } finally {
-        btn.disabled = false;
-        btn.textContent = 'Salvar banner';
-      }
+      } catch (err) { await showModal('Erro', `Erro ao salvar banner: ${err.message || err}`); }
+      finally { btn.disabled = false; btn.textContent = 'Salvar banner'; }
     });
 
     async function deleteBanner(id) {
-      const ok = await askConfirm('Excluir banner', 'Deseja excluir este banner?', 'Excluir');
-      if (!ok) return;
+      if (!(await askConfirm('Excluir banner', 'Deseja excluir este banner?', 'Excluir'))) return;
       try {
-        if (hasSupabase && !useLocal) {
-          const { error } = await sb.from(BAN_TABLE).delete().eq('id', id);
-          if (error) throw error;
-        }
-        banners = banners.filter(x => String(x.id) !== String(id));
-        localStorage.setItem(BAN_KEY, JSON.stringify(banners));
-        renderBanners();
-      } catch (err) {
-        await showModal('Erro', `Erro ao excluir banner: ${err.message || err}`);
-      }
+        if (hasSupabase && !useLocal) { const { error } = await sb.from(BAN_TABLE).delete().eq('id', id); if (error) throw error; }
+        banners = banners.filter(x => String(x.id) !== String(id)); localStorage.setItem(BAN_KEY, JSON.stringify(banners)); renderBanners();
+      } catch (err) { await showModal('Erro', `Erro ao excluir banner: ${err.message || err}`); }
     }
 
-    // ==================== PEDIDOS ====================
     async function loadPedidos() {
       let list = [];
-      if (hasSupabase && !useLocal) {
-        const { data, error } = await sb.from(PED_TABLE).select('*').order('created_at', { ascending: false });
-        if (!error && Array.isArray(data)) list = data;
-      }
-      if (!list.length) {
-        try { list = JSON.parse(localStorage.getItem(PED_KEY) || '[]'); } catch {}
-      }
-      pedidos = list;
-      renderPedidos();
+      if (hasSupabase && !useLocal) { const { data, error } = await sb.from(PED_TABLE).select('*').order('created_at', { ascending: false }); if (!error && Array.isArray(data)) list = data; }
+      if (!list.length) { try { list = JSON.parse(localStorage.getItem(PED_KEY) || '[]'); } catch {} }
+      pedidos = list; renderPedidos();
     }
 
     function renderPedidos() {
-      const box = $('pedList');
-      if (!pedidos.length) {
-        box.innerHTML = '<p class="text-xs text-cafe/60 text-center py-8 border border-dashed border-rosa/40 rounded-2xl">Nenhum pedido registrado ainda.</p>';
-        return;
-      }
-      box.innerHTML = pedidos.map(p => `
-        <div class="p-4 rounded-2xl border border-rosa/30 bg-creme/35 space-y-1.5 text-xs">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <p class="text-sm font-bold text-cafe">${esc(p.codigo || p.id)} · ${esc(p.cliente_nome)}</p>
-            <span class="px-2.5 py-0.5 rounded-full bg-white border border-rosa/40 text-douradoDark font-semibold">${esc(p.status || 'novo')}</span>
-          </div>
-          <p class="text-cafe/75">
-            ${p.data_entrega ? `Entrega: <strong>${esc(p.data_entrega.split('-').reverse().join('/'))}</strong> · ` : ''}
-            ${p.cliente_fone ? `WhatsApp: ${esc(p.cliente_fone)} · ` : ''}
-            Total estimado: <strong>${R(p.total)}</strong>
-          </p>
-          ${Array.isArray(p.itens) ? `<p class="text-cafe/80">${p.itens.map(i => `${i.qtd}x ${esc(i.nome)}`).join(' · ')}</p>` : ''}
-          ${p.observacoes ? `<p class="text-cafe/70 italic">Obs.: ${esc(p.observacoes)}</p>` : ''}
-        </div>
-      `).join('');
+      $('pedList').innerHTML = !pedidos.length
+        ? '<p class="text-xs text-cafe/60 text-center py-8 border border-dashed border-rosa/40 rounded-2xl">Nenhum pedido registrado ainda.</p>'
+        : pedidos.map(p => `
+            <div class="p-4 rounded-2xl border border-rosa/30 bg-creme/35 space-y-1.5 text-xs">
+              <div class="flex flex-wrap items-center justify-between gap-2"><p class="text-sm font-bold text-cafe">${esc(p.codigo || p.id)} · ${esc(p.cliente_nome)}</p><span class="px-2.5 py-0.5 rounded-full bg-white border border-rosa/40 text-douradoDark font-semibold">${esc(p.status || 'novo')}</span></div>
+              <p class="text-cafe/75">${p.data_entrega ? `Entrega: <strong>${esc(p.data_entrega.split('-').reverse().join('/'))}</strong> · ` : ''}${p.cliente_fone ? `WhatsApp: ${esc(p.cliente_fone)} · ` : ''}Total estimado: <strong>${R(p.total)}</strong></p>
+              ${Array.isArray(p.itens) ? `<p class="text-cafe/80">${p.itens.map(i => `${i.qtd}x ${esc(i.nome)}`).join(' · ')}</p>` : ''}
+              ${p.observacoes ? `<p class="text-cafe/70 italic">Obs.: ${esc(p.observacoes)}</p>` : ''}
+            </div>`).join('');
     }
 
     initAuth();
