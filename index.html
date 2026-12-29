@@ -864,6 +864,10 @@
         return `
           <article class="p-4 rounded-2xl border border-rosa/30 bg-creme/50 flex flex-col justify-between gap-3">
             <div>
+              ${a.imagem_url ? `
+                <div class="mb-3 rounded-xl overflow-hidden border border-rosa/25 aspect-[4/3] bg-white">
+                  <img src="${esc(a.imagem_url)}" alt="Foto enviada por ${esc(a.cliente_nome)}" class="w-full h-full object-cover object-center" loading="lazy" />
+                </div>` : ''}
               <div class="flex items-center justify-between gap-2 text-douradoDark text-sm">
                 <span aria-label="${nota} de 5 estrelas">${'★'.repeat(nota)}</span>
                 ${a.item_pedido ? `<span class="text-[10px] font-semibold text-cafe/70 bg-white px-2 py-0.5 rounded-full border border-rosa/30">${esc(a.item_pedido)}</span>` : ''}
