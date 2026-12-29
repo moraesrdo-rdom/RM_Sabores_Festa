@@ -102,6 +102,7 @@
       <div class="max-w-7xl mx-auto px-4 pb-2 flex flex-wrap gap-2">
         <button type="button" data-tab="produtos" class="tab-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-cafe text-white transition">Produtos (até 3 fotos)</button>
         <button type="button" data-tab="marketing" class="tab-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-creme text-cafe border border-rosa/40 hover:bg-rosa/10 transition">Instagram / Marketing (até 4 fotos)</button>
+        <button type="button" data-tab="hype" class="tab-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-creme text-cafe border border-rosa/40 hover:bg-rosa/10 transition">Hype &amp; Ideias</button>
         <button type="button" data-tab="banners" class="tab-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-creme text-cafe border border-rosa/40 hover:bg-rosa/10 transition">Banners</button>
         <button type="button" data-tab="pedidos" class="tab-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-creme text-cafe border border-rosa/40 hover:bg-rosa/10 transition">Pedidos</button>
       </div>
@@ -141,16 +142,24 @@
             <input id="prodNome" type="text" required placeholder="Ex.: Bolo de Cenoura com Brigadeiro" class="mt-1 w-full px-3 py-2 rounded-xl border border-rosa/40 bg-creme/30 text-sm" />
           </label>
 
+          <!-- Categoria & Subcategoria guiadas -->
           <div class="grid grid-cols-2 gap-2.5">
             <label class="block text-xs font-semibold text-cafe">
-              Categoria (use &gt; para subcategoria)
-              <input id="prodCat" type="text" placeholder="Ex.: Bolos > Tradicionais" class="mt-1 w-full px-3 py-2 rounded-xl border border-rosa/40 bg-creme/30 text-sm" />
+              Categoria
+              <select id="prodCatSelect" class="mt-1 w-full px-3 py-2 rounded-xl border border-rosa/40 bg-creme/30 text-sm"></select>
+              <input id="prodCatCustom" type="text" placeholder="Digite a categoria..." class="hidden mt-1.5 w-full px-3 py-1.5 rounded-xl border border-rosa/40 bg-white text-xs" />
             </label>
             <label class="block text-xs font-semibold text-cafe">
-              Preço
-              <input id="prodPreco" type="text" placeholder="Ex.: R$ 85,00" class="mt-1 w-full px-3 py-2 rounded-xl border border-rosa/40 bg-creme/30 text-sm" />
+              Subcategoria
+              <select id="prodSubSelect" class="mt-1 w-full px-3 py-2 rounded-xl border border-rosa/40 bg-creme/30 text-sm"></select>
+              <input id="prodSubCustom" type="text" placeholder="Digite a subcategoria..." class="hidden mt-1.5 w-full px-3 py-1.5 rounded-xl border border-rosa/40 bg-white text-xs" />
             </label>
           </div>
+
+          <label class="block text-xs font-semibold text-cafe">
+            Preço
+            <input id="prodPreco" type="text" placeholder="Ex.: R$ 85,00 (ou deixe em branco para Sob consulta)" class="mt-1 w-full px-3 py-2 rounded-xl border border-rosa/40 bg-creme/30 text-sm" />
+          </label>
 
           <label class="block text-xs font-semibold text-cafe">
             Descrição
@@ -199,7 +208,6 @@
 
       <!-- ==================== ABA: MARKETING / INSTAGRAM ==================== -->
       <section id="tab-marketing" class="tab-panel hidden space-y-6">
-        <!-- Gerador de Copy & Link UTM -->
         <div class="bg-white rounded-3xl border border-rosa/35 p-5 shadow-sm space-y-3">
           <h2 class="font-serif text-xl font-bold text-cafe">Copy &amp; Link UTM Rápido</h2>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
@@ -242,7 +250,6 @@
               </label>
             </div>
 
-            <!-- Até 4 imagens do carrossel do Instagram -->
             <div class="rounded-2xl border border-rosa/30 bg-creme/40 p-3 space-y-2.5">
               <p class="text-xs font-bold text-cafe">Fotos do post (até 4 imagens no carrossel)</p>
 
@@ -293,6 +300,40 @@
             </div>
             <div id="mktList" class="space-y-3"></div>
           </div>
+        </div>
+      </section>
+
+      <!-- ==================== ABA: HYPE & IDEIAS ==================== -->
+      <section id="tab-hype" class="tab-panel hidden space-y-6">
+        <div class="bg-white rounded-3xl border border-rosa/35 p-5 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="font-serif text-xl font-bold text-cafe">Hype de Temas de Festa</h2>
+              <p class="text-xs text-cafe/70 mt-0.5">Ideias em alta para montar kits, decoração Pegue e Monte e divulgar no Instagram.</p>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" data-htema="todos" class="htema-btn px-3 py-1 rounded-full text-xs font-semibold bg-cafe text-white">Todos</button>
+              <button type="button" data-htema="infantil" class="htema-btn px-3 py-1 rounded-full text-xs font-semibold bg-creme text-cafe border border-rosa/40">Infantil</button>
+              <button type="button" data-htema="adulto" class="htema-btn px-3 py-1 rounded-full text-xs font-semibold bg-creme text-cafe border border-rosa/40">Adulto</button>
+              <button type="button" data-htema="sazonal" class="htema-btn px-3 py-1 rounded-full text-xs font-semibold bg-creme text-cafe border border-rosa/40">Sazonal</button>
+            </div>
+          </div>
+          <div id="hypeTemasGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+        </div>
+
+        <div class="bg-white rounded-3xl border border-rosa/35 p-5 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="font-serif text-xl font-bold text-cafe">Hype de Doces &amp; Salgados</h2>
+              <p class="text-xs text-cafe/70 mt-0.5">Combinações que vendem bem na vitrine e rendem bons vídeos curtos.</p>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" data-hsabor="todos" class="hsabor-btn px-3 py-1 rounded-full text-xs font-semibold bg-cafe text-white">Todos</button>
+              <button type="button" data-hsabor="doce" class="hsabor-btn px-3 py-1 rounded-full text-xs font-semibold bg-creme text-cafe border border-rosa/40">Doces &amp; Bolos</button>
+              <button type="button" data-hsabor="salgado" class="hsabor-btn px-3 py-1 rounded-full text-xs font-semibold bg-creme text-cafe border border-rosa/40">Salgados</button>
+            </div>
+          </div>
+          <div id="hypeSaboresGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
         </div>
       </section>
 
@@ -433,21 +474,197 @@
       $('msgModal').classList.remove('flex');
     }
 
-    // ==================== ABAS ====================
-    document.querySelectorAll('.tab-btn').forEach(btn => {
+    // ==================== CATEGORIAS & SUBCATEGORIAS ====================
+    const CAT_MAP = {
+      sabores: {
+        'Bolos': ['Aniversário', 'Caseiro', 'Tradicionais', 'No Pote', 'Fatia', 'Personalizado'],
+        'Doces': ['Frito de massa', 'Brigadeiros', 'Gourmet', 'Tradicionais', 'Tortas'],
+        'Salgados': ['Cento Variado', 'Fritos', 'Assados', 'Mini Lanches'],
+        'Kits': ['Kit Festa', 'Combo Família', 'Coffee Break']
+      },
+      festa: {
+        'Decoração': ['Kits', 'Pegue e Monte', 'Painel & Balões', 'Mesa Posta'],
+        'Lembrancinhas': ['Personalizadas', 'Doces Embalados', 'Caixinhas'],
+        'Aluguel': ['Boleiras & Suportes', 'Cilindros', 'Estruturas']
+      }
+    };
+
+    function populateCatSelect(selectedCat = '', selectedSub = '') {
+      const div = $('prodDiv').value || 'sabores';
+      const map = CAT_MAP[div] || {};
+      const cats = Object.keys(map);
+      const sel = $('prodCatSelect');
+      sel.innerHTML = cats.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('') + `<option value="__outra__">Outra...</option>`;
+
+      if (selectedCat && cats.includes(selectedCat)) {
+        sel.value = selectedCat;
+        $('prodCatCustom').classList.add('hidden');
+        $('prodCatCustom').value = '';
+      } else if (selectedCat) {
+        sel.value = '__outra__';
+        $('prodCatCustom').classList.remove('hidden');
+        $('prodCatCustom').value = selectedCat;
+      } else {
+        sel.value = cats[0] || '__outra__';
+        $('prodCatCustom').classList.toggle('hidden', sel.value !== '__outra__');
+        $('prodCatCustom').value = '';
+      }
+      populateSubSelect(selectedSub);
+    }
+
+    function populateSubSelect(selectedSub = '') {
+      const div = $('prodDiv').value || 'sabores';
+      const cat = $('prodCatSelect').value;
+      const map = CAT_MAP[div] || {};
+      const subs = map[cat] || [];
+      const sel = $('prodSubSelect');
+      sel.innerHTML = `<option value="">Nenhuma</option>` + subs.map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join('') + `<option value="__outra__">Outra...</option>`;
+
+      if (selectedSub && subs.includes(selectedSub)) {
+        sel.value = selectedSub;
+        $('prodSubCustom').classList.add('hidden');
+        $('prodSubCustom').value = '';
+      } else if (selectedSub) {
+        sel.value = '__outra__';
+        $('prodSubCustom').classList.remove('hidden');
+        $('prodSubCustom').value = selectedSub;
+      } else {
+        sel.value = '';
+        $('prodSubCustom').classList.add('hidden');
+        $('prodSubCustom').value = '';
+      }
+    }
+
+    $('prodDiv').addEventListener('change', () => populateCatSelect());
+    $('prodCatSelect').addEventListener('change', () => {
+      $('prodCatCustom').classList.toggle('hidden', $('prodCatSelect').value !== '__outra__');
+      populateSubSelect();
+    });
+    $('prodSubSelect').addEventListener('change', () => {
+      $('prodSubCustom').classList.toggle('hidden', $('prodSubSelect').value !== '__outra__');
+    });
+
+    function getCategoriaString() {
+      const cat = $('prodCatSelect').value === '__outra__' ? $('prodCatCustom').value.trim() : $('prodCatSelect').value;
+      const sub = $('prodSubSelect').value === '__outra__' ? $('prodSubCustom').value.trim() : $('prodSubSelect').value;
+      if (cat && sub) return `${cat} > ${sub}`;
+      return cat || sub || '';
+    }
+
+    function splitCat(raw) {
+      const s = String(raw || '').trim();
+      const idx = s.indexOf('>');
+      if (idx === -1) return { cat: s, sub: '' };
+      return { cat: s.slice(0, idx).trim(), sub: s.slice(idx + 1).trim() };
+    }
+
+    // ==================== HYPE & IDEIAS ====================
+    const HYPE_TEMAS = [
+      { nome: 'Capivara Cute', cat: 'infantil', dica: 'Tons terrosos, verde sálvia e balões pastel. Muito pedido em aniversários de 1 a 10 anos.' },
+      { nome: 'Divertida Mente 2', cat: 'infantil', dica: 'Cores vibrantes (amarelo, roxo, azul, laranja) com topo de bolo e brigadeiros coloridos.' },
+      { nome: 'Stich / Lilo & Stitch', cat: 'infantil', dica: 'Paleta azul e lilás com detalhes tropicais. Ótimo para Pegue e Monte.' },
+      { nome: 'Bento Cake & Flork', cat: 'adulto', dica: 'Bolo PP com frases divertidas e acabamento clean para casais e amigos.' },
+      { nome: 'Vintage Lambeth (Coquette)', cat: 'adulto', dica: 'Bicos delicados, lacinhos de cetim e tons de rosa/creme. Alto valor agregado.' },
+      { nome: 'Boteco / Churrasco', cat: 'adulto', dica: 'Combo com cento de salgados variados + bolo temático simples.' },
+      { nome: 'Páscoa Artesanal', cat: 'sazonal', dica: 'Ovos de colher, mini degustação e caixas presenteáveis.' },
+      { nome: 'Festa Junina na Caixa', cat: 'sazonal', dica: 'Bolo de fubá/milho, paçoca, doces típicos e bandeirinhas.' },
+      { nome: 'Natal & Ano Novo', cat: 'sazonal', dica: 'Sobremesas na travessa, chocotones trufados e bolos decorados.' }
+    ];
+
+    const HYPE_SABORES = [
+      { nome: 'Pistache com Frutas Vermelhas', cat: 'doce', dica: 'Tendência forte para bolos de aniversário, fatias e ovos de colher.' },
+      { nome: 'Ninho com Nutella', cat: 'doce', dica: 'Campeão de vendas em brigadeiros, bolos no pote e recheios.' },
+      { nome: 'Red Velvet com Cream Cheese', cat: 'doce', dica: 'Visual marcante para fotos no Instagram e vitrine.' },
+      { nome: 'Cueca Virada Artesanal', cat: 'doce', dica: 'Doce afetivo de massa frita, perfeito para café da tarde e combos.' },
+      { nome: 'Cento de Salgados Variados', cat: 'salgado', dica: 'Coxinha, bolinha de queijo, kibe e risoles sempre frescos.' },
+      { nome: 'Mini Empada de Frango Cremoso', cat: 'salgado', dica: 'Ótima opção de salgado assado para festas corporativas e infantis.' }
+    ];
+
+    function renderHypeTemas(filtro = 'todos') {
+      const box = $('hypeTemasGrid');
+      const list = HYPE_TEMAS.filter(t => filtro === 'todos' || t.cat === filtro);
+      box.innerHTML = list.map(t => `
+        <div class="p-4 rounded-2xl border border-rosa/30 bg-creme/40 flex flex-col justify-between gap-2">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <p class="text-sm font-bold text-cafe">${esc(t.nome)}</p>
+              <span class="px-2 py-0.5 rounded-full bg-white border border-rosa/40 text-[10px] font-semibold text-douradoDark capitalize">${esc(t.cat)}</span>
+            </div>
+            <p class="text-xs text-cafe/75 mt-1">${esc(t.dica)}</p>
+          </div>
+          <button type="button" onclick="usarIdeiaProduto('${esc(t.nome)}','festa','Decoração','Pegue e Monte')" class="self-start text-[11px] font-semibold text-douradoDark hover:underline">
+            + Usar em Novo Produto
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function renderHypeSabores(filtro = 'todos') {
+      const box = $('hypeSaboresGrid');
+      const list = HYPE_SABORES.filter(s => filtro === 'todos' || s.cat === filtro);
+      box.innerHTML = list.map(s => `
+        <div class="p-4 rounded-2xl border border-rosa/30 bg-creme/40 flex flex-col justify-between gap-2">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <p class="text-sm font-bold text-cafe">${esc(s.nome)}</p>
+              <span class="px-2 py-0.5 rounded-full bg-white border border-rosa/40 text-[10px] font-semibold text-douradoDark capitalize">${esc(s.cat)}</span>
+            </div>
+            <p class="text-xs text-cafe/75 mt-1">${esc(s.dica)}</p>
+          </div>
+          <button type="button" onclick="usarIdeiaProduto('${esc(s.nome)}','sabores','${s.cat === 'salgado' ? 'Salgados' : 'Doces'}','')" class="self-start text-[11px] font-semibold text-douradoDark hover:underline">
+            + Usar em Novo Produto
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function usarIdeiaProduto(nome, div, cat, sub) {
+      switchTab('produtos');
+      resetProdForm();
+      $('prodDiv').value = div;
+      populateCatSelect(cat, sub);
+      $('prodNome').value = nome;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.querySelectorAll('.htema-btn').forEach(btn => {
       btn.addEventListener('click', () => {
-        const target = btn.dataset.tab;
-        document.querySelectorAll('.tab-btn').forEach(b => {
-          b.className = b.dataset.tab === target
-            ? 'tab-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-cafe text-white transition'
-            : 'tab-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-creme text-cafe border border-rosa/40 hover:bg-rosa/10 transition';
+        document.querySelectorAll('.htema-btn').forEach(b => {
+          b.className = b === btn
+            ? 'htema-btn px-3 py-1 rounded-full text-xs font-semibold bg-cafe text-white'
+            : 'htema-btn px-3 py-1 rounded-full text-xs font-semibold bg-creme text-cafe border border-rosa/40';
         });
-        document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('hidden', p.id !== `tab-${target}`));
+        renderHypeTemas(btn.dataset.htema);
       });
     });
 
+    document.querySelectorAll('.hsabor-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.hsabor-btn').forEach(b => {
+          b.className = b === btn
+            ? 'hsabor-btn px-3 py-1 rounded-full text-xs font-semibold bg-cafe text-white'
+            : 'hsabor-btn px-3 py-1 rounded-full text-xs font-semibold bg-creme text-cafe border border-rosa/40';
+        });
+        renderHypeSabores(btn.dataset.hsabor);
+      });
+    });
+
+    // ==================== ABAS ====================
+    function switchTab(target) {
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        b.className = b.dataset.tab === target
+          ? 'tab-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-cafe text-white transition'
+          : 'tab-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-creme text-cafe border border-rosa/40 hover:bg-rosa/10 transition';
+      });
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('hidden', p.id !== `tab-${target}`));
+    }
+    document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
+
     // ==================== AUTENTICAÇÃO ====================
     async function initAuth() {
+      populateCatSelect();
+      renderHypeTemas();
+      renderHypeSabores();
       if (!hasSupabase) {
         $('loginNoSbBox').classList.remove('hidden');
         return;
@@ -521,7 +738,6 @@
       return data?.publicUrl || urlVal || null;
     }
 
-    // Helper: tenta salvar com imagem_2/3/4; se a coluna ainda não existir no Supabase, salva sem ela
     async function safeUpsert(table, payload, optionalCols = ['imagem_2', 'imagem_3', 'imagem_4']) {
       let attempt = { ...payload };
       let res = await sb.from(table).upsert([attempt]).select();
@@ -584,7 +800,8 @@
       $('prodDiv').value = p.divisao || 'sabores';
       $('prodStatus').value = p.status || 'ativo';
       $('prodNome').value = p.nome || '';
-      $('prodCat').value = p.categoria || '';
+      const { cat, sub } = splitCat(p.categoria);
+      populateCatSelect(cat, sub);
       $('prodPreco').value = p.preco || '';
       $('prodDesc').value = p.descricao || '';
       $('prodImg1').value = p.imagem_url || '';
@@ -597,6 +814,7 @@
       $('prodFormTitle').textContent = 'Novo Produto';
       $('prodForm').reset();
       $('prodId').value = '';
+      populateCatSelect();
     }
 
     $('prodForm').addEventListener('submit', async e => {
@@ -616,7 +834,7 @@
           divisao: $('prodDiv').value,
           status: $('prodStatus').value,
           nome: $('prodNome').value.trim(),
-          categoria: $('prodCat').value.trim(),
+          categoria: getCategoriaString(),
           preco: $('prodPreco').value.trim(),
           descricao: $('prodDesc').value.trim(),
           imagem_url: img1,
