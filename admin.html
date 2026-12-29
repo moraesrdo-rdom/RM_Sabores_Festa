@@ -454,6 +454,9 @@
     </main>
   </div>
 
+  <!-- Input oculto para foto das avaliações (exclusivo do admin) -->
+  <input id="avPhotoInput" type="file" accept="image/*" class="hidden" onchange="onAvaliacaoPhotoSelected(event)" />
+
   <!-- Modal de Feedback / Confirmação do Sistema -->
   <div id="msgModal" role="dialog" aria-modal="true" aria-labelledby="msgTitle" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-4" onclick="if(event.target===this) resolveModal(false)">
     <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-rosa/40 space-y-4">
@@ -1299,6 +1302,79 @@
     }
 
     // ==================== AVALIAÇÕES (V1.16) ====================
+    let pendingAvPhotoId = null;
+
+    function triggerAvaliacaoPhoto(id) {
+      pendingAvPhotoId = String(id);
+      const inp = $('avPhotoInput');
+      if (!inp) return;
+      inp.value = '';
+      inp.click();
+    }
+
+    async function onAvaliacaoPhotoSelected(event) {
+      const file = event?.target?.files?.[0];
+      const id = pendingAvPhotoId;
+      pendingAvPhotoId = null;
+      if (!file || !id) return;
+
+      const av = avaliacoes.find(x => String(x.id) === String(id));
+      if (!av) return;
+
+      try {
+        let url = null;
+        if (!hasSupabase || useLocal) {
+          url = await new Promise(resolve => {
+            const reader = new FileReader();
+            reader.onload = () => resolve(reader.result);
+            reader.readAsDataURL(file);
+          });
+        } else {
+          const ext = (file.name.split('.').pop() || 'jpg').toLowerCase().replace(/[^a-z0-9]/g, '');
+          const path = `avaliacoes/${id}_${Date.now()}.${ext}`;
+          const { error } = await sb.storage
+            .from(STORAGE_BUCKET)
+            .upload(path, file, { upsert: true, contentType: file.type || 'image/jpeg' });
+          if (error) throw new Error(`Erro no upload: ${error.message}`);
+          const { data } = sb.storage.from(STORAGE_BUCKET).getPublicUrl(path);
+          url = data?.publicUrl || null;
+        }
+
+        if (!url) throw new Error('URL pública não gerada.');
+
+        if (hasSupabase && !useLocal) {
+          const { error } = await sb.from(AV_TABLE).update({ imagem_url: url }).eq('id', id);
+          if (error) throw error;
+        }
+
+        av.imagem_url = url;
+        localStorage.setItem(AV_KEY, JSON.stringify(avaliacoes));
+        renderAvaliacoes();
+        await showModal('Foto salva', `Foto vinculada à avaliação de ${av.cliente_nome || 'cliente'}.`);
+      } catch (err) {
+        await showModal('Erro', `Não foi possível salvar a foto: ${err.message || err}`);
+      }
+    }
+
+    async function removeAvaliacaoPhoto(id) {
+      const av = avaliacoes.find(x => String(x.id) === String(id));
+      if (!av) return;
+      const ok = await askConfirm('Remover foto', 'Deseja remover a foto desta avaliação?', 'Remover');
+      if (!ok) return;
+
+      try {
+        if (hasSupabase && !useLocal) {
+          const { error } = await sb.from(AV_TABLE).update({ imagem_url: null }).eq('id', id);
+          if (error) throw error;
+        }
+        av.imagem_url = null;
+        localStorage.setItem(AV_KEY, JSON.stringify(avaliacoes));
+        renderAvaliacoes();
+      } catch (err) {
+        await showModal('Erro', `Erro ao remover foto: ${err.message || err}`);
+      }
+    }
+
     async function loadAvaliacoes() {
       let list = [];
       if (hasSupabase && !useLocal) {
@@ -1363,17 +1439,24 @@
       }
       box.innerHTML = list.map(a => `
         <div class="p-4 rounded-2xl border border-rosa/30 bg-creme/35 flex flex-wrap items-start justify-between gap-3 text-xs">
-          <div class="space-y-1 max-w-2xl">
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="font-bold text-cafe text-sm">${esc(a.cliente_nome)}</span>
-              <span class="text-douradoDark font-semibold">${'★'.repeat(Math.max(1, Math.min(5, Number(a.nota) || 5)))}</span>
-              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${a.aprovado ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-900'}">${a.aprovado ? 'Aprovada' : 'Pendente'}</span>
-              ${a.bairro ? `<span class="text-cafe/60">${esc(a.bairro)}</span>` : ''}
+          <div class="flex items-start gap-3 max-w-2xl">
+            ${a.imagem_url
+              ? `<img src="${esc(a.imagem_url)}" alt="Foto de ${esc(a.cliente_nome)}" class="w-16 h-16 rounded-xl object-cover border border-rosa/40 shrink-0 bg-white" />`
+              : `<div class="w-16 h-16 rounded-xl border border-dashed border-rosa/40 bg-white/70 flex items-center justify-center text-[10px] text-cafe/45 shrink-0">Sem foto</div>`}
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-bold text-cafe text-sm">${esc(a.cliente_nome)}</span>
+                <span class="text-douradoDark font-semibold">${'★'.repeat(Math.max(1, Math.min(5, Number(a.nota) || 5)))}</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${a.aprovado ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-900'}">${a.aprovado ? 'Aprovada' : 'Pendente'}</span>
+                ${a.bairro ? `<span class="text-cafe/60">${esc(a.bairro)}</span>` : ''}
+              </div>
+              ${a.item_pedido ? `<p class="text-[11px] text-cafe/70">Item: ${esc(a.item_pedido)}</p>` : ''}
+              <p class="text-sm text-cafeDark">"${esc(a.comentario)}"</p>
             </div>
-            ${a.item_pedido ? `<p class="text-[11px] text-cafe/70">Item: ${esc(a.item_pedido)}</p>` : ''}
-            <p class="text-sm text-cafeDark">"${esc(a.comentario)}"</p>
           </div>
           <div class="flex flex-wrap gap-1.5 shrink-0">
+            <button type="button" onclick="triggerAvaliacaoPhoto('${esc(a.id)}')" class="px-3 py-1.5 rounded-xl border border-rosa/50 bg-white text-cafe font-semibold hover:bg-rosa/10">${a.imagem_url ? 'Trocar foto' : '+ Foto'}</button>
+            ${a.imagem_url ? `<button type="button" onclick="removeAvaliacaoPhoto('${esc(a.id)}')" class="px-3 py-1.5 rounded-xl border border-rosa/40 bg-creme text-cafe font-semibold hover:bg-rosa/10">Sem foto</button>` : ''}
             ${!a.aprovado
               ? `<button type="button" onclick="setAvaliacaoAprovado('${esc(a.id)}', true)" class="px-3 py-1.5 rounded-xl bg-emerald-700 text-white font-semibold hover:bg-emerald-800">Aprovar</button>`
               : `<button type="button" onclick="setAvaliacaoAprovado('${esc(a.id)}', false)" class="px-3 py-1.5 rounded-xl border border-rosa/50 bg-white text-cafe font-semibold hover:bg-rosa/10">Ocultar</button>`}
