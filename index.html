@@ -114,7 +114,7 @@
       <div id="marketingGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
     </section>
 
-    <!-- ==================== AVALIAÇÕES ==================== -->
+    <!-- ==================== AVALIAÇÕES (LAYOUT INSPIRADO NO INSTAGRAM) ==================== -->
     <section id="avaliacoes" class="space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
@@ -125,7 +125,7 @@
           Deixar avaliação
         </button>
       </div>
-      <div id="reviewsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      <div id="reviewsGrid" class="flex gap-4 overflow-x-auto pb-3 snap-x snap-mandatory scroll-smooth"></div>
     </section>
 
   </main>
@@ -180,7 +180,7 @@
         <input id="revNome" type="text" required placeholder="Seu nome *" class="w-full px-3.5 py-2 rounded-xl border border-rosa/40 bg-creme/30 text-sm" />
         <div class="grid grid-cols-2 gap-2.5">
           <input id="revBairro" type="text" placeholder="Bairro (opcional)" class="w-full px-3.5 py-2 rounded-xl border border-rosa/40 bg-creme/30 text-sm" />
-          <select id="revNota" class="w-full px-3 py-2 rounded-xl border border-rosa/40 bg-creme/30 text-sm">
+          <select id="revNota" class="w-full px-3.5 py-2 rounded-xl border border-rosa/40 bg-creme/30 text-sm">
             <option value="5">5 estrelas</option>
             <option value="4">4 estrelas</option>
             <option value="3">3 estrelas</option>
@@ -629,7 +629,7 @@ function renderTamanhoConsulta(p) {
       `).join('');
     }
 
-    // ==================== AVALIAÇÕES ====================
+    // ==================== AVALIAÇÕES (LAYOUT INSPIRADO NO INSTAGRAM) ====================
     async function loadAvaliacoes() {
       let list = [];
       if (hasSupabase) {
@@ -646,22 +646,49 @@ function renderTamanhoConsulta(p) {
     function renderAvaliacoes() {
       const box = $('reviewsGrid');
       if (!avaliacoes.length) {
-        box.innerHTML = '<p class="col-span-full text-center text-xs text-cafe/60 py-8 bg-white rounded-3xl border border-dashed border-rosa/40">Seja o primeiro a deixar uma avaliação!</p>';
+        box.innerHTML = '<p class="w-full text-center text-xs text-cafe/60 py-8 bg-white rounded-3xl border border-dashed border-rosa/40">Seja o primeiro a deixar uma avaliação!</p>';
         return;
       }
-      box.innerHTML = avaliacoes.map(a => `
-        <article class="bg-white rounded-3xl border border-rosa/35 p-4 shadow-sm space-y-2">
-          <div class="flex items-start justify-between gap-2">
-            <div>
-              <p class="text-sm font-bold text-cafe">${esc(a.cliente_nome)}</p>
-              <p class="text-[11px] text-douradoDark">${'★'.repeat(Math.max(1, Math.min(5, Number(a.nota) || 5)))}</p>
+      box.innerHTML = avaliacoes.map(a => {
+        const nome = a.cliente_nome || 'Cliente';
+        const inicial = esc(nome.trim().charAt(0).toUpperCase() || 'R');
+        const stars = '★'.repeat(Math.max(1, Math.min(5, Number(a.nota) || 5)));
+        const local = [a.item_pedido, a.bairro].filter(Boolean).map(esc).join(' · ') || 'Sorocaba · SP';
+        return `
+          <article class="snap-start shrink-0 w-[300px] sm:w-[340px] bg-white rounded-3xl border border-rosa/35 shadow-sm overflow-hidden flex flex-col">
+            <!-- Cabeçalho estilo Story/Feed do Instagram -->
+            <div class="px-4 py-3 flex items-center justify-between gap-2.5 border-b border-rosa/20">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <div class="p-[2px] rounded-full bg-gradient-to-tr from-dourado via-rosa to-cafe shrink-0">
+                  <div class="w-9 h-9 rounded-full bg-creme text-cafe font-serif font-bold text-sm flex items-center justify-center border-2 border-white">
+                    ${inicial}
+                  </div>
+                </div>
+                <div class="leading-tight min-w-0">
+                  <p class="text-xs font-bold text-cafe truncate">${esc(nome)}</p>
+                  <p class="text-[10px] text-cafe/65 truncate">${local}</p>
+                </div>
+              </div>
+              <span class="text-[11px] text-douradoDark tracking-tight shrink-0" aria-label="${Number(a.nota) || 5} estrelas">${stars}</span>
             </div>
-            ${a.imagem_url ? `<img src="${esc(a.imagem_url)}" alt="Foto de ${esc(a.cliente_nome)}" class="w-12 h-12 rounded-xl object-cover border border-rosa/30" />` : ''}
-          </div>
-          <p class="text-xs text-cafeDark">"${esc(a.comentario)}"</p>
-          ${(a.item_pedido || a.bairro) ? `<p class="text-[10px] text-cafe/60">${[a.item_pedido, a.bairro].filter(Boolean).map(esc).join(' · ')}</p>` : ''}
-        </article>
-      `).join('');
+
+            <!-- Foto do pedido (quando houver) -->
+            ${a.imagem_url
+              ? `<div class="h-44 bg-creme overflow-hidden">
+                   <img src="${esc(a.imagem_url)}" alt="Foto de ${esc(nome)}" class="w-full h-full object-cover" />
+                 </div>`
+              : ''}
+
+            <!-- Legenda / Comentário -->
+            <div class="p-4 flex-1 flex flex-col justify-between gap-2">
+              <p class="text-xs text-cafeDark leading-relaxed">
+                <span class="font-semibold text-cafe">${esc(nome)}</span> "${esc(a.comentario)}"
+              </p>
+              <span class="text-[10px] uppercase tracking-wide text-douradoDark font-semibold">Avaliação verificada</span>
+            </div>
+          </article>
+        `;
+      }).join('');
     }
 
     function openReviewModal() {
