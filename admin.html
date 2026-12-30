@@ -109,6 +109,8 @@
         <button type="button" data-tab="avaliacoes" class="tab-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-creme text-cafe border border-rosa/40 hover:bg-rosa/10 transition inline-flex items-center gap-1.5">
           Avaliações <span id="tabAvBadge" class="px-1.5 py-0.5 text-[10px] rounded-full bg-amber-100 text-amber-900 font-bold">0</span>
         </button>
+        <button type="button" data-tab="empresas" class="tab-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-creme text-cafe border border-rosa/40 hover:bg-rosa/10 transition">Empresas</button>
+        <button type="button" data-tab="orcamentos" class="tab-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-creme text-cafe border border-rosa/40 hover:bg-rosa/10 transition">Orçamentos</button>
         <button type="button" data-tab="usuarios" class="tab-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-creme text-cafe border border-rosa/40 hover:bg-rosa/10 transition">Usuários</button>
       </div>
     </header>
@@ -478,6 +480,185 @@
         <div id="avList" class="space-y-3"></div>
       </section>
 
+      <!-- ==================== ABA: EMPRESAS (PRÉ-CADASTRO B2B) ==================== -->
+      <section id="tab-empresas" class="tab-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <form id="empForm" class="lg:col-span-5 bg-white rounded-3xl border border-rosa/35 p-5 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 id="empFormTitle" class="font-serif text-xl font-bold text-cafe">Nova Empresa (Pré-cadastro)</h2>
+            <button type="button" onclick="resetEmpForm()" class="text-xs text-douradoDark hover:underline">Limpar</button>
+          </div>
+          <input type="hidden" id="empId" />
+
+          <label class="block text-xs font-semibold text-cafe">
+            Nome da empresa *
+            <input id="empNome" type="text" required placeholder="Ex.: Clínica Vila Jardini" class="mt-1 w-full px-3 py-2 rounded-xl border border-rosa/40 bg-creme/30 text-sm" />
+          </label>
+
+          <label class="block text-xs font-semibold text-cafe">
+            Pessoa de contato
+            <input id="empContato" type="text" placeholder="Ex.: Ana (RH / Recepção)" class="mt-1 w-full px-3 py-2 rounded-xl border border-rosa/40 bg-creme/30 text-sm" />
+          </label>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <label class="block text-xs font-semibold text-cafe">
+              E-mail
+              <input id="empEmail" type="email" placeholder="contato@empresa.com.br" class="mt-1 w-full px-3 py-2 rounded-xl border border-rosa/40 bg-creme/30 text-sm" />
+            </label>
+            <label class="block text-xs font-semibold text-cafe">
+              Telefone
+              <input id="empTelefone" type="text" placeholder="(15) 99999-9999" class="mt-1 w-full px-3 py-2 rounded-xl border border-rosa/40 bg-creme/30 text-sm" />
+            </label>
+          </div>
+
+          <label class="inline-flex items-center gap-2 text-xs font-semibold text-cafe cursor-pointer">
+            <input id="empWhatsapp" type="checkbox" checked class="rounded border-rosa/50" />
+            Possui WhatsApp neste telefone
+          </label>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <label class="block sm:col-span-2 text-xs font-semibold text-cafe">
+              Endereço
+              <input id="empEndereco" type="text" placeholder="Rua, número..." class="mt-1 w-full px-3 py-2 rounded-xl border border-rosa/40 bg-creme/30 text-sm" />
+            </label>
+            <label class="block text-xs font-semibold text-cafe">
+              Bairro
+              <input id="empBairro" type="text" placeholder="Vila Jardini" class="mt-1 w-full px-3 py-2 rounded-xl border border-rosa/40 bg-creme/30 text-sm" />
+            </label>
+          </div>
+
+          <label class="block text-xs font-semibold text-cafe">
+            Status do retorno
+            <select id="empStatusRetorno" class="mt-1 w-full px-3 py-2 rounded-xl border border-rosa/40 bg-creme/30 text-sm">
+              <option value="aguardando">Aguardando retorno</option>
+              <option value="retornou">Retornou contato</option>
+              <option value="nao_retornou">Não retornou</option>
+              <option value="fechado">Fechado / Cliente</option>
+            </select>
+          </label>
+
+          <label class="block text-xs font-semibold text-cafe">
+            Observações
+            <textarea id="empObs" rows="2" placeholder="Aniversariantes por mês, melhor horário para falar..." class="mt-1 w-full px-3 py-2 rounded-xl border border-rosa/40 bg-creme/30 text-sm"></textarea>
+          </label>
+
+          <button type="submit" id="empSaveBtn" class="w-full py-2.5 rounded-xl bg-douradoDark text-white text-sm font-semibold hover:opacity-95 transition">
+            Salvar empresa
+          </button>
+        </form>
+
+        <div class="lg:col-span-7 bg-white rounded-3xl border border-rosa/35 p-5 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="font-serif text-xl font-bold text-cafe">Empresas Pré-cadastradas</h2>
+            <div class="flex items-center gap-2">
+              <select id="empFilterRetorno" onchange="renderEmpresas()" class="px-3 py-1.5 rounded-xl border border-rosa/40 text-xs font-semibold bg-creme/40">
+                <option value="todos">Todos os status</option>
+                <option value="aguardando">Aguardando retorno</option>
+                <option value="retornou">Retornou contato</option>
+                <option value="nao_retornou">Não retornou</option>
+                <option value="fechado">Fechado / Cliente</option>
+              </select>
+              <button type="button" onclick="loadEmpresas()" class="px-3 py-1.5 rounded-xl border border-rosa/40 bg-creme text-xs font-semibold text-cafe hover:bg-rosa/10">Atualizar</button>
+            </div>
+          </div>
+          <div id="empList" class="space-y-3"></div>
+        </div>
+      </section>
+
+      <!-- ==================== ABA: ORÇAMENTOS (PDF / E-MAIL / WHATSAPP) ==================== -->
+      <section id="tab-orcamentos" class="tab-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <form id="orcForm" class="lg:col-span-5 bg-white rounded-3xl border border-rosa/35 p-5 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 id="orcFormTitle" class="font-serif text-xl font-bold text-cafe">Novo Orçamento</h2>
+            <button type="button" onclick="resetOrcForm()" class="text-xs text-douradoDark hover:underline">Limpar</button>
+          </div>
+          <input type="hidden" id="orcId" />
+
+          <label class="block text-xs font-semibold text-cafe">
+            Selecionar empresa pré-cadastrada
+            <select id="orcEmpresaSelect" onchange="onSelectOrcEmpresa()" class="mt-1 w-full px-3 py-2 rounded-xl border border-rosa/40 bg-creme/30 text-sm">
+              <option value="">— Preencher manualmente —</option>
+            </select>
+          </label>
+
+          <label class="block text-xs font-semibold text-cafe">
+            Empresa / Cliente *
+            <input id="orcEmpresaNome" type="text" required placeholder="Nome da empresa" class="mt-1 w-full px-3 py-2 rounded-xl border border-rosa/40 bg-creme/30 text-sm" />
+          </label>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <label class="block text-xs font-semibold text-cafe">
+              E-mail
+              <input id="orcEmpresaEmail" type="email" placeholder="contato@empresa.com.br" class="mt-1 w-full px-3 py-2 rounded-xl border border-rosa/40 bg-creme/30 text-sm" />
+            </label>
+            <label class="block text-xs font-semibold text-cafe">
+              Telefone
+              <input id="orcEmpresaTelefone" type="text" placeholder="(15) 99999-9999" class="mt-1 w-full px-3 py-2 rounded-xl border border-rosa/40 bg-creme/30 text-sm" />
+            </label>
+          </div>
+
+          <label class="inline-flex items-center gap-2 text-xs font-semibold text-cafe cursor-pointer">
+            <input id="orcPossuiWhatsapp" type="checkbox" checked class="rounded border-rosa/50" />
+            Possui WhatsApp
+          </label>
+
+          <label class="block text-xs font-semibold text-cafe">
+            Endereço
+            <input id="orcEmpresaEndereco" type="text" placeholder="Rua, número, bairro" class="mt-1 w-full px-3 py-2 rounded-xl border border-rosa/40 bg-creme/30 text-sm" />
+          </label>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <label class="block text-xs font-semibold text-cafe">
+              Mês referência
+              <input id="orcMesRef" type="text" placeholder="Ex.: Jan/2027" class="mt-1 w-full px-3 py-2 rounded-xl border border-rosa/40 bg-creme/30 text-sm" />
+            </label>
+            <label class="block text-xs font-semibold text-cafe">
+              Status
+              <select id="orcStatus" class="mt-1 w-full px-3 py-2 rounded-xl border border-rosa/40 bg-creme/30 text-sm">
+                <option value="rascunho">Rascunho</option>
+                <option value="enviado">Enviado</option>
+                <option value="aprovado">Aprovado</option>
+                <option value="recusado">Recusado</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="rounded-2xl border border-rosa/35 bg-creme/50 p-3 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-cafe">Itens do orçamento</span>
+              <button type="button" onclick="addOrcItemRow()" class="px-2.5 py-1 rounded-lg bg-cafe text-white text-[11px] font-semibold hover:bg-cafeDark">+ Item</button>
+            </div>
+            <div id="orcItemsBox" class="space-y-2"></div>
+            <div class="grid grid-cols-2 gap-2 pt-2 border-t border-rosa/25 items-center text-xs">
+              <label class="font-semibold text-cafe">
+                Desconto (R$)
+                <input id="orcDesconto" type="number" step="0.01" min="0" value="0" oninput="calcOrcTotal()" class="mt-1 w-full px-2.5 py-1.5 rounded-xl border border-rosa/40 bg-white text-xs" />
+              </label>
+              <div class="text-right">
+                <p class="text-[11px] text-cafe/70">Total estimado</p>
+                <p id="orcTotalPreview" class="text-base font-bold text-cafe">R$ 0,00</p>
+              </div>
+            </div>
+          </div>
+
+          <label class="block text-xs font-semibold text-cafe">
+            Observações / condições
+            <textarea id="orcObs" rows="2" placeholder="Pagamento via Pix / recibo simples. Entrega combinada." class="mt-1 w-full px-3 py-2 rounded-xl border border-rosa/40 bg-creme/30 text-sm"></textarea>
+          </label>
+
+          <button type="submit" id="orcSaveBtn" class="w-full py-2.5 rounded-xl bg-douradoDark text-white text-sm font-semibold hover:opacity-95 transition">
+            Salvar orçamento
+          </button>
+        </form>
+
+        <div class="lg:col-span-7 bg-white rounded-3xl border border-rosa/35 p-5 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="font-serif text-xl font-bold text-cafe">Orçamentos Salvos</h2>
+            <button type="button" onclick="loadOrcamentos()" class="px-3 py-1.5 rounded-xl border border-rosa/40 bg-creme text-xs font-semibold text-cafe hover:bg-rosa/10">Atualizar</button>
+          </div>
+          <div id="orcList" class="space-y-3"></div>
+        </div>
+      </section>
+
       <!-- ==================== ABA: USUÁRIOS ==================== -->
       <section id="tab-usuarios" class="tab-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <form id="usrForm" class="lg:col-span-5 bg-white rounded-3xl border border-rosa/35 p-5 shadow-sm space-y-3">
@@ -558,6 +739,8 @@
     const BAN_TABLE = cfg.supabase?.bannersTable || 'rm_banners';
     const MKT_TABLE = cfg.supabase?.marketingTable || 'rm_marketing_posts';
     const AV_TABLE = cfg.supabase?.reviewsTable || 'rm_avaliacoes';
+    const EMP_TABLE = cfg.supabase?.companiesTable || 'rm_empresas';
+    const ORC_TABLE = cfg.supabase?.quotesTable || 'rm_orcamentos_b2b';
     const USR_TABLE = cfg.supabase?.usersTable || 'rm_usuarios';
     const STORAGE_BUCKET = cfg.supabase?.bucket || 'rm-produtos';
     const SITE_URL = (cfg.brand?.siteUrl || 'https://moraesrdo-rdom.github.io/RM_Sabores_Festa/').replace(/\/?$/, '/');
@@ -567,6 +750,8 @@
     const BAN_KEY = 'rm_sabores_festa_banners_v1';
     const MKT_KEY = 'rm_sabores_festa_marketing_v1';
     const AV_KEY = 'rm_sabores_festa_avaliacoes_v1';
+    const EMP_KEY = 'rm_sabores_festa_empresas_v1';
+    const ORC_KEY = 'rm_sabores_festa_orcamentos_b2b_v1';
     const USR_KEY = 'rm_sabores_festa_usuarios_v1';
     const MAX_BANNERS = 8;
 
@@ -579,6 +764,8 @@
     let banners = [];
     let pedidos = [];
     let avaliacoes = [];
+    let empresas = [];
+    let orcamentos = [];
     let usuarios = [];
     let prodStatusFilter = 'todos';
     let modalResolver = null;
@@ -883,6 +1070,7 @@
       toggleSizeBuilder();
       renderHypeTemas();
       renderHypeSabores();
+      renderOrcItems();
       if (!hasSupabase) {
         $('loginNoSbBox').classList.remove('hidden');
         return;
@@ -925,6 +1113,8 @@
       loadBanners();
       loadPedidos();
       loadAvaliacoes();
+      loadEmpresas();
+      loadOrcamentos();
       loadUsuarios();
       if (window.lucide) lucide.createIcons();
     }
@@ -1686,6 +1876,443 @@
       `).join('');
     }
 
+    // ==================== EMPRESAS (PRÉ-CADASTRO B2B) ====================
+    const EMP_STATUS_LABEL = {
+      aguardando: 'Aguardando retorno',
+      retornou: 'Retornou contato',
+      nao_retornou: 'Não retornou',
+      fechado: 'Fechado / Cliente'
+    };
+
+    async function loadEmpresas() {
+      let list = [];
+      if (hasSupabase && !useLocal) {
+        const { data, error } = await sb.from(EMP_TABLE).select('*').order('created_at', { ascending: false });
+        if (!error && Array.isArray(data)) list = data;
+      }
+      if (!list.length) {
+        try { list = JSON.parse(localStorage.getItem(EMP_KEY) || '[]'); } catch {}
+      }
+      empresas = list;
+      populateOrcEmpresaSelect();
+      renderEmpresas();
+    }
+
+    function populateOrcEmpresaSelect() {
+      const sel = $('orcEmpresaSelect');
+      if (!sel) return;
+      const cur = sel.value;
+      sel.innerHTML = `<option value="">— Preencher manualmente —</option>` +
+        empresas.map(e => `<option value="${esc(e.id)}">${esc(e.nome)}${e.bairro ? ` (${esc(e.bairro)})` : ''}</option>`).join('');
+      if (cur) sel.value = cur;
+    }
+
+    function renderEmpresas() {
+      const box = $('empList');
+      const filter = $('empFilterRetorno')?.value || 'todos';
+      const list = empresas.filter(e => filter === 'todos' || (e.status_retorno || 'aguardando') === filter);
+      if (!list.length) {
+        box.innerHTML = '<p class="text-xs text-cafe/60 text-center py-8 border border-dashed border-rosa/40 rounded-2xl">Nenhuma empresa cadastrada neste filtro.</p>';
+        return;
+      }
+      box.innerHTML = list.map(e => {
+        const st = e.status_retorno || 'aguardando';
+        const stColor = st === 'retornou' ? 'bg-blue-100 text-blue-800'
+          : st === 'fechado' ? 'bg-emerald-100 text-emerald-800'
+          : st === 'nao_retornou' ? 'bg-red-100 text-red-800'
+          : 'bg-amber-100 text-amber-900';
+        return `
+          <div class="p-3.5 rounded-2xl border border-rosa/30 bg-creme/35 flex flex-wrap items-start justify-between gap-3 text-xs">
+            <div class="min-w-0 space-y-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <p class="text-sm font-bold text-cafe">${esc(e.nome)}</p>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${stColor}">${esc(EMP_STATUS_LABEL[st] || st)}</span>
+                ${e.possui_whatsapp ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">WhatsApp</span>` : `<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-gray-100 text-gray-600">Sem WhatsApp</span>`}
+              </div>
+              <p class="text-[11px] text-cafe/75">
+                ${e.contato ? `Contato: ${esc(e.contato)} · ` : ''}
+                ${e.email ? `${esc(e.email)} · ` : ''}
+                ${e.telefone ? `${esc(e.telefone)}` : ''}
+              </p>
+              ${(e.endereco || e.bairro) ? `<p class="text-[11px] text-cafe/65">${esc([e.endereco, e.bairro].filter(Boolean).join(' - '))}</p>` : ''}
+              ${e.observacoes ? `<p class="text-[11px] text-cafe/70 italic">${esc(e.observacoes)}</p>` : ''}
+            </div>
+            <div class="flex flex-wrap gap-1.5 shrink-0">
+              <button type="button" onclick="criarOrcamentoDaEmpresa('${esc(e.id)}')" class="px-2.5 py-1.5 rounded-lg bg-cafe text-white text-xs font-semibold hover:bg-cafeDark">Orçamento</button>
+              <button type="button" onclick="editEmpresa('${esc(e.id)}')" class="px-2.5 py-1.5 rounded-lg border border-rosa/50 bg-white text-xs font-semibold text-cafe hover:bg-rosa/10">Editar</button>
+              <button type="button" onclick="deleteEmpresa('${esc(e.id)}')" class="px-2.5 py-1.5 rounded-lg border border-red-200 bg-red-50 text-xs font-semibold text-red-700 hover:bg-red-100">Excluir</button>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    function editEmpresa(id) {
+      const e = empresas.find(x => String(x.id) === String(id));
+      if (!e) return;
+      $('empFormTitle').textContent = 'Editar Empresa';
+      $('empId').value = e.id;
+      $('empNome').value = e.nome || '';
+      $('empContato').value = e.contato || '';
+      $('empEmail').value = e.email || '';
+      $('empTelefone').value = e.telefone || '';
+      $('empWhatsapp').checked = e.possui_whatsapp !== false;
+      $('empEndereco').value = e.endereco || '';
+      $('empBairro').value = e.bairro || '';
+      $('empStatusRetorno').value = e.status_retorno || 'aguardando';
+      $('empObs').value = e.observacoes || '';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function resetEmpForm() {
+      $('empFormTitle').textContent = 'Nova Empresa (Pré-cadastro)';
+      $('empForm').reset();
+      $('empId').value = '';
+      $('empWhatsapp').checked = true;
+      $('empStatusRetorno').value = 'aguardando';
+    }
+
+    $('empForm').addEventListener('submit', async ev => {
+      ev.preventDefault();
+      const btn = $('empSaveBtn');
+      btn.disabled = true;
+      btn.textContent = 'Salvando...';
+      try {
+        const id = $('empId').value || makeUuid();
+        const payload = {
+          id,
+          nome: $('empNome').value.trim(),
+          contato: $('empContato').value.trim(),
+          email: $('empEmail').value.trim().toLowerCase(),
+          telefone: $('empTelefone').value.trim(),
+          possui_whatsapp: $('empWhatsapp').checked,
+          endereco: $('empEndereco').value.trim(),
+          bairro: $('empBairro').value.trim(),
+          status_retorno: $('empStatusRetorno').value,
+          observacoes: $('empObs').value.trim(),
+          ultimo_contato_em: new Date().toISOString()
+        };
+        if (hasSupabase && !useLocal) {
+          const { error } = await sb.from(EMP_TABLE).upsert([payload]).select();
+          if (error) throw error;
+        }
+        const idx = empresas.findIndex(x => String(x.id) === String(id));
+        if (idx >= 0) empresas[idx] = { ...empresas[idx], ...payload };
+        else empresas.unshift({ ...payload, created_at: new Date().toISOString() });
+        localStorage.setItem(EMP_KEY, JSON.stringify(empresas));
+        populateOrcEmpresaSelect();
+        resetEmpForm();
+        renderEmpresas();
+        await showModal('Sucesso', 'Empresa salva com sucesso!');
+      } catch (err) {
+        await showModal('Erro', `Erro ao salvar empresa: ${err.message || err}`);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Salvar empresa';
+      }
+    });
+
+    async function deleteEmpresa(id) {
+      const ok = await askConfirm('Excluir empresa', 'Deseja excluir este pré-cadastro?', 'Excluir');
+      if (!ok) return;
+      try {
+        if (hasSupabase && !useLocal) {
+          const { error } = await sb.from(EMP_TABLE).delete().eq('id', id);
+          if (error) throw error;
+        }
+        empresas = empresas.filter(x => String(x.id) !== String(id));
+        localStorage.setItem(EMP_KEY, JSON.stringify(empresas));
+        populateOrcEmpresaSelect();
+        renderEmpresas();
+      } catch (err) {
+        await showModal('Erro', `Erro ao excluir empresa: ${err.message || err}`);
+      }
+    }
+
+    function criarOrcamentoDaEmpresa(id) {
+      switchTab('orcamentos');
+      resetOrcForm();
+      $('orcEmpresaSelect').value = id;
+      onSelectOrcEmpresa();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==================== ORÇAMENTOS B2B (PDF / E-MAIL / WHATSAPP) ====================
+    function renderOrcItems(rows = [{ desc: 'Kit Aniversariantes do Mês', qtd: 1, unit: 0 }]) {
+      $('orcItemsBox').innerHTML = rows.map(r => `
+        <div class="orc-item-row grid grid-cols-12 gap-1.5 items-center bg-white p-2 rounded-xl border border-rosa/30">
+          <input type="text" value="${esc(r.desc || '')}" placeholder="Descrição do kit/item" class="orc-desc col-span-6 px-2 py-1.5 rounded-lg border border-rosa/40 text-xs" />
+          <input type="number" min="1" step="1" value="${esc(r.qtd ?? 1)}" oninput="calcOrcTotal()" placeholder="Qtd" class="orc-qtd col-span-2 px-2 py-1.5 rounded-lg border border-rosa/40 text-xs text-center" />
+          <input type="number" min="0" step="0.01" value="${esc(r.unit ?? 0)}" oninput="calcOrcTotal()" placeholder="R$" class="orc-unit col-span-3 px-2 py-1.5 rounded-lg border border-rosa/40 text-xs" />
+          <button type="button" onclick="this.closest('.orc-item-row').remove(); calcOrcTotal();" title="Remover item" class="col-span-1 text-center text-xs font-bold text-red-600 hover:text-red-800">×</button>
+        </div>
+      `).join('');
+      calcOrcTotal();
+    }
+
+    function addOrcItemRow() {
+      const box = $('orcItemsBox');
+      const div = document.createElement('div');
+      div.className = 'orc-item-row grid grid-cols-12 gap-1.5 items-center bg-white p-2 rounded-xl border border-rosa/30';
+      div.innerHTML = `
+        <input type="text" value="" placeholder="Descrição do kit/item" class="orc-desc col-span-6 px-2 py-1.5 rounded-lg border border-rosa/40 text-xs" />
+        <input type="number" min="1" step="1" value="1" oninput="calcOrcTotal()" placeholder="Qtd" class="orc-qtd col-span-2 px-2 py-1.5 rounded-lg border border-rosa/40 text-xs text-center" />
+        <input type="number" min="0" step="0.01" value="0" oninput="calcOrcTotal()" placeholder="R$" class="orc-unit col-span-3 px-2 py-1.5 rounded-lg border border-rosa/40 text-xs" />
+        <button type="button" onclick="this.closest('.orc-item-row').remove(); calcOrcTotal();" title="Remover item" class="col-span-1 text-center text-xs font-bold text-red-600 hover:text-red-800">×</button>
+      `;
+      box.appendChild(div);
+    }
+
+    function collectOrcItems() {
+      return Array.from(document.querySelectorAll('#orcItemsBox .orc-item-row')).map(el => ({
+        desc: el.querySelector('.orc-desc')?.value.trim() || '',
+        qtd: Number(el.querySelector('.orc-qtd')?.value || 0),
+        unit: Number(el.querySelector('.orc-unit')?.value || 0)
+      })).filter(i => i.desc && i.qtd > 0);
+    }
+
+    function calcOrcTotal() {
+      const items = collectOrcItems();
+      const sub = items.reduce((s, i) => s + i.qtd * i.unit, 0);
+      const desc = Number($('orcDesconto')?.value || 0);
+      const tot = Math.max(0, sub - desc);
+      if ($('orcTotalPreview')) $('orcTotalPreview').textContent = R(tot);
+      return { sub, desc, tot, items };
+    }
+
+    function onSelectOrcEmpresa() {
+      const id = $('orcEmpresaSelect').value;
+      const e = empresas.find(x => String(x.id) === String(id));
+      if (!e) return;
+      $('orcEmpresaNome').value = e.nome || '';
+      $('orcEmpresaEmail').value = e.email || '';
+      $('orcEmpresaTelefone').value = e.telefone || '';
+      $('orcPossuiWhatsapp').checked = e.possui_whatsapp !== false;
+      $('orcEmpresaEndereco').value = [e.endereco, e.bairro].filter(Boolean).join(' - ');
+    }
+
+    async function loadOrcamentos() {
+      let list = [];
+      if (hasSupabase && !useLocal) {
+        const { data, error } = await sb.from(ORC_TABLE).select('*').order('created_at', { ascending: false });
+        if (!error && Array.isArray(data)) list = data;
+      }
+      if (!list.length) {
+        try { list = JSON.parse(localStorage.getItem(ORC_KEY) || '[]'); } catch {}
+      }
+      orcamentos = list;
+      renderOrcamentos();
+    }
+
+    function renderOrcamentos() {
+      const box = $('orcList');
+      if (!orcamentos.length) {
+        box.innerHTML = '<p class="text-xs text-cafe/60 text-center py-8 border border-dashed border-rosa/40 rounded-2xl">Nenhum orçamento salvo ainda.</p>';
+        return;
+      }
+      box.innerHTML = orcamentos.map(o => `
+        <div class="p-3.5 rounded-2xl border border-rosa/30 bg-creme/35 space-y-2 text-xs">
+          <div class="flex flex-wrap items-start justify-between gap-2">
+            <div>
+              <p class="text-sm font-bold text-cafe">${esc(o.codigo || 'ORC')} · ${esc(o.empresa_nome)}</p>
+              <p class="text-[11px] text-cafe/70">
+                ${o.mes_referencia ? `Ref.: ${esc(o.mes_referencia)} · ` : ''}
+                Total: <strong>${R(o.total)}</strong> · Status: <strong class="capitalize">${esc(o.status || 'rascunho')}</strong>
+              </p>
+              <p class="text-[11px] text-cafe/65">
+                ${o.empresa_email ? `${esc(o.empresa_email)} · ` : ''}${o.empresa_telefone ? `${esc(o.empresa_telefone)}${o.possui_whatsapp ? ' (WhatsApp)' : ''}` : ''}
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" onclick="gerarPdfOrcamento('${esc(o.id)}')" class="px-2.5 py-1.5 rounded-lg bg-cafe text-white font-semibold hover:bg-cafeDark">PDF</button>
+              <button type="button" onclick="enviarOrcamentoWhatsapp('${esc(o.id)}')" class="px-2.5 py-1.5 rounded-lg bg-emerald-700 text-white font-semibold hover:bg-emerald-800">WhatsApp</button>
+              <button type="button" onclick="enviarOrcamentoEmail('${esc(o.id)}')" class="px-2.5 py-1.5 rounded-lg border border-rosa/50 bg-white text-cafe font-semibold hover:bg-rosa/10">E-mail</button>
+              <button type="button" onclick="editOrcamento('${esc(o.id)}')" class="px-2.5 py-1.5 rounded-lg border border-rosa/50 bg-white text-cafe font-semibold hover:bg-rosa/10">Editar</button>
+              <button type="button" onclick="deleteOrcamento('${esc(o.id)}')" class="px-2.5 py-1.5 rounded-lg border border-red-200 bg-red-50 text-red-700 font-semibold hover:bg-red-100">Excluir</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function editOrcamento(id) {
+      const o = orcamentos.find(x => String(x.id) === String(id));
+      if (!o) return;
+      $('orcFormTitle').textContent = `Editar Orçamento (${o.codigo || ''})`;
+      $('orcId').value = o.id;
+      $('orcEmpresaSelect').value = o.empresa_id || '';
+      $('orcEmpresaNome').value = o.empresa_nome || '';
+      $('orcEmpresaEmail').value = o.empresa_email || '';
+      $('orcEmpresaTelefone').value = o.empresa_telefone || '';
+      $('orcPossuiWhatsapp').checked = o.possui_whatsapp !== false;
+      $('orcEmpresaEndereco').value = o.empresa_endereco || '';
+      $('orcMesRef').value = o.mes_referencia || '';
+      $('orcStatus').value = o.status || 'rascunho';
+      $('orcDesconto').value = o.desconto ?? 0;
+      $('orcObs').value = o.observacoes || '';
+      renderOrcItems(Array.isArray(o.itens) && o.itens.length ? o.itens : [{ desc: '', qtd: 1, unit: 0 }]);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function resetOrcForm() {
+      $('orcFormTitle').textContent = 'Novo Orçamento';
+      $('orcForm').reset();
+      $('orcId').value = '';
+      $('orcPossuiWhatsapp').checked = true;
+      $('orcDesconto').value = 0;
+      renderOrcItems([{ desc: 'Kit Aniversariantes do Mês', qtd: 1, unit: 0 }]);
+    }
+
+    $('orcForm').addEventListener('submit', async ev => {
+      ev.preventDefault();
+      const { sub, desc, tot, items } = calcOrcTotal();
+      if (!items.length) return showModal('Aviso', 'Adicione ao menos 1 item válido ao orçamento.');
+      const btn = $('orcSaveBtn');
+      btn.disabled = true;
+      btn.textContent = 'Salvando...';
+      try {
+        const existing = orcamentos.find(x => String(x.id) === String($('orcId').value));
+        const id = $('orcId').value || makeUuid();
+        const codigo = existing?.codigo || `ORC-${String(Date.now()).slice(-5)}`;
+        const payload = {
+          id,
+          codigo,
+          empresa_id: $('orcEmpresaSelect').value || null,
+          empresa_nome: $('orcEmpresaNome').value.trim(),
+          empresa_email: $('orcEmpresaEmail').value.trim().toLowerCase(),
+          empresa_telefone: $('orcEmpresaTelefone').value.trim(),
+          possui_whatsapp: $('orcPossuiWhatsapp').checked,
+          empresa_endereco: $('orcEmpresaEndereco').value.trim(),
+          mes_referencia: $('orcMesRef').value.trim(),
+          itens: items,
+          subtotal: sub,
+          desconto: desc,
+          total: tot,
+          observacoes: $('orcObs').value.trim(),
+          status: $('orcStatus').value
+        };
+        if (hasSupabase && !useLocal) {
+          const { error } = await sb.from(ORC_TABLE).upsert([payload]).select();
+          if (error) throw error;
+        }
+        const idx = orcamentos.findIndex(x => String(x.id) === String(id));
+        if (idx >= 0) orcamentos[idx] = { ...orcamentos[idx], ...payload };
+        else orcamentos.unshift({ ...payload, created_at: new Date().toISOString() });
+        localStorage.setItem(ORC_KEY, JSON.stringify(orcamentos));
+        resetOrcForm();
+        renderOrcamentos();
+        await showModal('Sucesso', `Orçamento ${codigo} salvo com sucesso!`);
+      } catch (err) {
+        await showModal('Erro', `Erro ao salvar orçamento: ${err.message || err}`);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Salvar orçamento';
+      }
+    });
+
+    async function deleteOrcamento(id) {
+      const ok = await askConfirm('Excluir orçamento', 'Deseja excluir este orçamento?', 'Excluir');
+      if (!ok) return;
+      try {
+        if (hasSupabase && !useLocal) {
+          const { error } = await sb.from(ORC_TABLE).delete().eq('id', id);
+          if (error) throw error;
+        }
+        orcamentos = orcamentos.filter(x => String(x.id) !== String(id));
+        localStorage.setItem(ORC_KEY, JSON.stringify(orcamentos));
+        renderOrcamentos();
+      } catch (err) {
+        await showModal('Erro', `Erro ao excluir orçamento: ${err.message || err}`);
+      }
+    }
+
+    function buildOrcTexto(o) {
+      const linhas = (Array.isArray(o.itens) ? o.itens : [])
+        .map(i => `• ${i.qtd}x ${i.desc} — ${R(i.qtd * i.unit)}`).join('\n');
+      return [
+        `Orçamento ${o.codigo || ''} · RM Sabores & Festa`,
+        `Empresa: ${o.empresa_nome}`,
+        o.mes_referencia ? `Referência: ${o.mes_referencia}` : '',
+        '',
+        'Itens:',
+        linhas,
+        '',
+        `Subtotal: ${R(o.subtotal)}`,
+        Number(o.desconto) > 0 ? `Desconto: -${R(o.desconto)}` : '',
+        `Total estimado: ${R(o.total)}`,
+        o.observacoes ? `\nObs.: ${o.observacoes}` : ''
+      ].filter(Boolean).join('\n');
+    }
+
+    function gerarPdfOrcamento(id) {
+      const o = orcamentos.find(x => String(x.id) === String(id));
+      if (!o) return;
+      const win = window.open('', '_blank', 'width=800,height=900');
+      if (!win) return showModal('Pop-up bloqueado', 'Permita pop-ups no navegador para abrir e salvar o PDF.');
+      const rowsHtml = (Array.isArray(o.itens) ? o.itens : []).map(i => `
+        <tr>
+          <td style="padding:8px;border-bottom:1px solid #ead7dc;">${esc(i.desc)}</td>
+          <td style="padding:8px;border-bottom:1px solid #ead7dc;text-align:center;">${esc(i.qtd)}</td>
+          <td style="padding:8px;border-bottom:1px solid #ead7dc;text-align:right;">${R(i.unit)}</td>
+          <td style="padding:8px;border-bottom:1px solid #ead7dc;text-align:right;font-weight:600;">${R(i.qtd * i.unit)}</td>
+        </tr>`).join('');
+      win.document.write(`<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><title>${esc(o.codigo || 'Orçamento')} - RM Sabores & Festa</title></head>
+        <body style="font-family:Inter,Arial,sans-serif;color:#4E3835;padding:32px;max-width:760px;margin:0 auto;">
+          <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #D8A7B1;padding-bottom:16px;margin-bottom:20px;">
+            <div>
+              <h1 style="margin:0;color:#6B4F4B;font-size:22px;">RM Sabores &amp; Festa</h1>
+              <p style="margin:4px 0 0;font-size:12px;color:#8A6236;">Sorocaba · SP · @rm.saboresefesta</p>
+            </div>
+            <div style="text-align:right;font-size:12px;">
+              <strong>Orçamento ${esc(o.codigo || '')}</strong><br/>
+              ${o.mes_referencia ? `Ref.: ${esc(o.mes_referencia)}` : ''}
+            </div>
+          </div>
+          <div style="background:#FDF8F5;border:1px solid #ead7dc;border-radius:12px;padding:12px 16px;font-size:12px;margin-bottom:20px;">
+            <strong>Cliente / Empresa:</strong> ${esc(o.empresa_nome)}<br/>
+            ${o.empresa_email ? `<strong>E-mail:</strong> ${esc(o.empresa_email)}<br/>` : ''}
+            ${o.empresa_telefone ? `<strong>Telefone:</strong> ${esc(o.empresa_telefone)}<br/>` : ''}
+            ${o.empresa_endereco ? `<strong>Endereço:</strong> ${esc(o.empresa_endereco)}` : ''}
+          </div>
+          <table style="width:100%;border-collapse:collapse;font-size:12px;margin-bottom:16px;">
+            <thead><tr style="background:#6B4F4B;color:#fff;">
+              <th style="padding:8px;text-align:left;">Descrição</th>
+              <th style="padding:8px;text-align:center;">Qtd</th>
+              <th style="padding:8px;text-align:right;">Unit.</th>
+              <th style="padding:8px;text-align:right;">Total</th>
+            </tr></thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+          <div style="text-align:right;font-size:13px;line-height:1.7;">
+            Subtotal: ${R(o.subtotal)}<br/>
+            ${Number(o.desconto) > 0 ? `Desconto: -${R(o.desconto)}<br/>` : ''}
+            <strong style="font-size:16px;color:#6B4F4B;">Total estimado: ${R(o.total)}</strong>
+          </div>
+          ${o.observacoes ? `<p style="margin-top:20px;font-size:12px;background:#FDF8F5;padding:12px;border-radius:8px;border:1px solid #ead7dc;"><strong>Observações:</strong> ${esc(o.observacoes)}</p>` : ''}
+          <script>window.onload = function(){ window.print(); };<\/script>
+        </body></html>`);
+      win.document.close();
+    }
+
+    function enviarOrcamentoWhatsapp(id) {
+      const o = orcamentos.find(x => String(x.id) === String(id));
+      if (!o) return;
+      if (!o.possui_whatsapp) return showModal('Sem WhatsApp', 'Esta empresa está marcada como "Sem WhatsApp". Use o envio por e-mail ou telefone.');
+      const digits = String(o.empresa_telefone || '').replace(/\D/g, '');
+      if (digits.length < 10) return showModal('Telefone inválido', 'Cadastre um telefone com DDD para abrir o WhatsApp.');
+      const phone = digits.startsWith('55') ? digits : `55${digits}`;
+      const url = `https://wa.me/${phone}?text=${encodeURIComponent(buildOrcTexto(o))}`;
+      window.open(url, '_blank', 'noopener');
+    }
+
+    function enviarOrcamentoEmail(id) {
+      const o = orcamentos.find(x => String(x.id) === String(id));
+      if (!o) return;
+      if (!o.empresa_email) return showModal('Sem e-mail', 'Cadastre um e-mail na empresa ou no orçamento.');
+      const subj = `Orçamento ${o.codigo || ''} - RM Sabores & Festa`;
+      const body = buildOrcTexto(o);
+      window.location.href = `mailto:${encodeURIComponent(o.empresa_email)}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
+    }
+
     // ==================== USUÁRIOS ====================
     async function loadUsuarios() {
       let list = [];
@@ -1798,3 +2425,4 @@
   </script>
 </body>
 </html>
+
